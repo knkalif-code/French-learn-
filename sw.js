@@ -1,5 +1,5 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v1';
+const VERSION = 'dft2000-v3';
 const SHELL = ['./', './index.html', './core.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
 
