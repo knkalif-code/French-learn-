@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dictionnaire Français Trilingue 2000 — قاموس الفرنسية الثلاثي</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="قاموس الفرنسية الثلاثي: ٢٠٠٠ كلمة بالفرنسية والإنجليزية والعربية مع النطق وثلاثة أمثلة لكل كلمة" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="فرنسي ٢٠٠٠" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) {
+      tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { arabic: ['Tajawal', 'sans-serif'], latin: ['Inter', 'sans-serif'] } } } };
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .ltr { direction: ltr; text-align: left; font-family: 'Inter', 'Tajawal', sans-serif; }
+    .ltr-center { direction: ltr; text-align: center; font-family: 'Inter', sans-serif; }
+    .ctx-token { transition: all 0.16s ease; }
+    .ctx-token:hover { transform: translateY(-1px); }
+    button, .nav-tab, .bottom-tab { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .view-anim { animation: fadeSlide 0.18s ease-out; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
+
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- Top Sticky App Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 text-white flex items-center justify-center font-black text-sm sm:text-base shadow-md ltr-center shrink-0">2000</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-xl font-black text-slate-900 dark:text-white leading-tight truncate">قاموس الفرنسية ٢٠٠٠</h1>
+            <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 ltr">Dictionnaire Français Trilingue 2000 • FR — EN — AR</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="px-2.5 py-1.5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex items-center gap-1" title="سلسلة الأيام المتتالية">
+            <span class="text-sm sm:text-base">🔥</span>
+            <span id="header-streak" class="text-xs sm:text-sm font-black text-amber-700 dark:text-amber-300 ltr">0</span>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-2xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 flex items-center gap-1" title="نقاط الخبرة">
+            <span class="text-sm sm:text-base">⚡</span>
+            <span id="header-xp" class="text-xs sm:text-sm font-black text-violet-700 dark:text-violet-300 ltr">0 XP</span>
+          </div>
+          <div class="hidden sm:block bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-2xl px-3 py-1.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-emerald-900 dark:text-emerald-200">
+              <span>هدف اليوم</span>
+              <span id="header-daily-text" class="ltr text-emerald-700 dark:text-emerald-400">0 / 20</span>
+            </div>
+            <div class="w-24 h-1.5 bg-emerald-200 dark:bg-emerald-900 rounded-full overflow-hidden mt-1">
+              <div id="header-daily-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="open-add-modal-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer" title="إضافة كلمة">+ <span class="hidden sm:inline">إضافة / AI</span></button>
+
+          <button id="open-settings-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer flex items-center gap-1.5" title="الحساب والإعدادات">
+            <span id="header-user-avatar" class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center overflow-hidden">👤</span>
+            <span id="header-user-label" class="hidden sm:inline">الحساب</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="أقسام التطبيق" class="hidden md:flex mt-3 items-center gap-2 overflow-x-auto pb-1">
+        <button data-tab="list" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-indigo-600 text-white shadow-xs"><span>📋</span><span>الكلمات (٢٠٠٠)</span></button>
+        <button data-tab="progress" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><span>🔄</span><span>المراجعة والتقويم</span></button>
+        <button data-tab="paragraphs" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><span>📖</span><span>الفقرات</span></button>
+        <button data-tab="quiz" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><span>🎯</span><span>الاختبار</span></button>
+        <button data-tab="flashcards" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><span>🃏</span><span>البطاقات</span></button>
+        <button data-tab="writing" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"><span>✍️</span><span>الكتابة</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-10">
+    <!-- TAB 1: WORD LIST -->
+    <section id="view-list" class="space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+              قائمة الكلمات الكاملة (<span id="title-total-words">2000</span> كلمة في <span id="title-total-groups">148</span> محوراً)
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              اضغط على <span class="font-bold text-emerald-600 dark:text-emerald-400">«متقنة ✓»</span> لتسجيل الكلمة في إنجاز اليوم وكسب <span class="font-bold text-violet-600 dark:text-violet-400">+15 XP</span>. التصفح مقسم لصفحات لسرعة الأداء.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap text-xs sm:text-sm font-bold">
+            <span class="px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">النتائج المطابقة: <span id="stat-filtered-count" class="text-indigo-600 dark:text-indigo-400 font-black">2000</span></span>
+            <span class="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">المتقنة كلياً: <span id="stat-mastered-count" class="font-black">0</span> / <span id="stat-total-count" class="font-black">2000</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5"><input id="search-input" type="search" placeholder="ابحث بالفرنسية، الإنجليزية، العربية، أو النطق..." class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" /></div>
+          <div class="md:col-span-4"><select id="group-select-dropdown" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer"></select></div>
+          <div class="md:col-span-3">
+            <select id="status-filter" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer">
+              <option value="all">الكل (جميع الحالات)</option>
+              <option value="unmastered">غير متقنة (قيد التعلم)</option>
+              <option value="mastered">متقنة ✓</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="category-family-pills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
+      <div id="words-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
+
+      <div id="words-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800">
+        <p class="text-4xl mb-2">🔍</p>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">لا توجد كلمات مطابقة</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">جرّب مسح عبارة البحث أو اختيار جميع المحاور.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition cursor-pointer">إعادة ضبط الفلاتر</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROGRESS & SMART REVIEW -->
+    <section id="view-progress" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">سلسلة الأيام</span><span class="text-xl sm:text-2xl">🔥</span></div>
+          <p class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 mt-1.5"><span id="prog-streak">0</span> <span class="text-xs sm:text-sm font-bold">يوم</span></p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">أتقن كلمة يومياً للحفاظ عليها</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">إنجاز اليوم</span><span class="text-xl sm:text-2xl">🎯</span></div>
+          <p class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1.5 ltr"><span id="prog-today-count">0</span> / 20</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">الهدف اليومي: ٢٠ كلمة</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">نقاط الخبرة</span><span class="text-xl sm:text-2xl">⚡</span></div>
+          <p class="text-2xl sm:text-3xl font-black text-violet-600 dark:text-violet-400 mt-1.5 ltr"><span id="prog-xp">0</span> XP</p>
+          <p id="prog-level-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-1">المستوى 1</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">الكلمات المتقنة</span><span class="text-xl sm:text-2xl">🏆</span></div>
+          <p class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 mt-1.5 ltr"><span id="prog-total-mastered">0</span> / <span id="prog-total-words">2000</span></p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">رصيد المراجعة والكتابة</p>
+        </div>
+      </div>
+
+      <!-- SMART REVIEW PANEL -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">🔄 نظام المراجعة الخفيف</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">أكد تذكرك للكلمات بأسلوب سريع وممتع: ربط بطاقات، بطاقة خاطفة، أو ٤ خيارات.</p>
+          </div>
+          <div id="rev-summary-pills" class="flex flex-wrap items-center gap-2 text-xs font-bold"></div>
+        </div>
+
+        <div id="rev-launcher" class="space-y-4"></div>
+        <div id="rev-stage" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-4 sm:p-6"></div>
+      </div>
+
+      <!-- CALENDAR & SELECTED DAY -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">تقويم الإنجاز والمراجعة</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">انقر على أي يوم لعرض كلماته أو بدء مراجعتها مباشرة.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="cal-prev-month" type="button" aria-label="الشهر السابق" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">→</button>
+              <span id="cal-month-title" class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400 min-w-[120px] text-center"></span>
+              <button id="cal-next-month" type="button" aria-label="الشهر التالي" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">←</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-slate-400">
+            <div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div>
+          </div>
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span>🔄 = عدد مرات مراجعة اليوم</span>
+            <div class="flex items-center gap-1.5">
+              <span>أقل</span>
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 dark:bg-slate-800 inline-block"></span>
+              <span class="w-3.5 h-3.5 rounded bg-emerald-200 dark:bg-emerald-900 inline-block"></span>
+              <span class="w-3.5 h-3.5 rounded bg-emerald-400 dark:bg-emerald-700 inline-block"></span>
+              <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+              <span>٢٠+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div>
+                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">سجل الكلمات المتقنة بتاريخ:</span>
+                <h4 id="selected-date-label" class="text-lg font-black text-slate-900 dark:text-white ltr mt-0.5"></h4>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="selected-date-rev-badge" class="hidden px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-200 text-[11px] font-black"></span>
+                <span id="selected-date-badge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 text-xs font-black">0 كلمات</span>
+              </div>
+            </div>
+            <div id="selected-date-review-bar" class="hidden"></div>
+            <div id="selected-date-words-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PARAGRAPHS -->
+    <section id="view-paragraphs" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">الفقرات المركبة بالسياق (<span id="para-total">148</span> فقرة — جملة حقيقية لكل كلمة)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              كل محور يضم جملاً حقيقية من القاموس لكل كلمة فيه. <span class="font-bold text-indigo-600 dark:text-indigo-400">انقر على أي كلمة مظللة</span> لسماع نطقها وفحص معناها، أو ابدأ اختبار الفقرة.
+            </p>
+          </div>
+          <div class="flex items-center gap-2"><select id="para-family-filter" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"></select></div>
+        </div>
+      </div>
+
+      <div id="para-word-inspector" class="hidden sticky top-28 z-20 bg-indigo-950 text-white rounded-2xl p-4 shadow-xl border border-indigo-700 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-3 ltr flex-wrap">
+            <span id="insp-fr" class="text-xl font-black text-amber-300"></span>
+            <span id="insp-ipa" class="text-xs text-indigo-200 bg-indigo-900 px-2.5 py-0.5 rounded-full"></span>
+            <span id="insp-en" class="text-sm font-bold text-emerald-300"></span>
+          </div>
+          <p class="text-sm font-bold text-white" id="insp-ar"></p>
+          <p class="text-xs text-indigo-200" id="insp-comp"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="insp-speak-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer ltr">🔊 Listen</button>
+          <button id="insp-master-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">متقنة ✓</button>
+          <button id="insp-close-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-indigo-200 text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div id="para-pagination-top" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
+      <div id="paragraphs-list" class="space-y-6"></div>
+      <div id="para-pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">الاختبارات التفاعلية (٤ أنماط + خلط عشوائي للخيارات)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">اختر أي محور للتدرب على: فهم المعنى، أكمل الفراغ من جملة حقيقية، مطابقة الجملة (EN → FR)، والاستماع السريع.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="quiz-group-select" class="max-w-xs sm:max-w-md rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"></select>
+          <button id="quiz-regenerate-btn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">🔄 توليد جولة جديدة مخلوطة</button>
+        </div>
+      </div>
+      <div id="quiz-stage" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs"></div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <section id="view-flashcards" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">بطاقات التكرار والنطق (×3)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">استمع وكرر النطق ٣ مرات بصوت عالٍ (اضغط «كررتها» بعد كل مرة)، أو اضغط «متقنة ✓» مباشرة.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-group-select" class="max-w-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer"></select>
+          <span id="fc-counter-badge" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-black ltr">1 / 2000</span>
+        </div>
+      </div>
+      <div id="fc-container" class="max-w-4xl mx-auto space-y-6"></div>
+    </section>
+
+    <!-- TAB 6: WRITING (LEVELS 1, 2, 3) -->
+    <section id="view-writing" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">✍️ قسم الكتابة المتدرج</h2>
+            <p id="wr-level-desc" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div id="wr-level-tabs" class="flex flex-wrap items-center gap-2 text-xs font-extrabold"></div>
+        </div>
+        <div id="wr-controls-bar" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800"></div>
+        <div id="wr-stats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+      <div id="wr-stage" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs"></div>
+      <div id="wr-secondary" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs"></div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM APP BAR -->
+  <nav id="mobile-bottom-nav" aria-label="تنقل التطبيق" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 pb-safe shadow-lg">
+    <div class="grid grid-cols-6 gap-0.5 px-1 py-1.5">
+      <button type="button" data-tab="list" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 cursor-pointer"><span class="text-lg leading-none">📋</span><span class="mt-0.5">الكلمات</span></button>
+      <button type="button" data-tab="progress" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">🔄</span><span class="mt-0.5">المراجعة</span></button>
+      <button type="button" data-tab="paragraphs" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">📖</span><span class="mt-0.5">الفقرات</span></button>
+      <button type="button" data-tab="quiz" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">🎯</span><span class="mt-0.5">الاختبار</span></button>
+      <button type="button" data-tab="flashcards" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">🃏</span><span class="mt-0.5">البطاقات</span></button>
+      <button type="button" data-tab="writing" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">✍️</span><span class="mt-0.5">الكتابة</span></button>
+    </div>
+  </nav>
+
+  <!-- MODAL: ACCOUNT & SETTINGS -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات</h3>
+        <button id="close-settings-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Account Card -->
+      <div id="account-card" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3"></div>
+
+      <!-- Appearance & PWA -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="theme-toggle-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+          <span>المظهر (فاتح / داكن)</span>
+          <span id="theme-icon" class="text-base">🌙</span>
+        </button>
+        <button id="install-app-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-extrabold cursor-pointer">
+          <span>تثبيت التطبيق على الجهاز</span>
+          <span>📲</span>
+        </button>
+      </div>
+
+      <!-- Daily Reminder -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-black text-slate-900 dark:text-white">🔔 التذكير اليومي</h4>
+          <span id="notif-status-text" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="reminder-time-input" type="time" value="20:00" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold ltr" />
+          <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تفعيل الإشعارات</button>
+          <button id="test-notif-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">تجربة</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="gcal-btn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">📆 تذكير عبر تقويم جوجل</button>
+          <button id="ics-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">⬇️ ملف تقويم (.ics)</button>
+        </div>
+      </div>
+
+      <!-- Advanced Backup (Secondary) -->
+      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-3.5">
+        <summary class="text-xs font-extrabold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+          <span>💾 نسخ احتياطي يدوي (اختياري مع وجود المزامنة السحابية)</span>
+          <span>▾</span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button id="export-progress-btn" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">📋 نسخ رمز التقدم</button>
+            <button id="import-progress-toggle-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">📥 استيراد رمز</button>
+          </div>
+          <div id="import-box" class="hidden space-y-2">
+            <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 text-xs ltr"></textarea>
+            <button id="confirm-import-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تأكيد الاستيراد</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD WORD / GEMINI -->
+  <div id="add-word-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">إضافة كلمة جديدة أو التوليد عبر Gemini AI</h3>
+        <button id="close-add-modal-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+      <div class="rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 space-y-3">
+        <p class="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">✨ توليد تلقائي بالذكاء الاصطناعي (Gemini API):</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="gemini-key-input" type="password" autocomplete="off" placeholder="أدخل مفتاح Gemini API Key..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs ltr" />
+          <input id="gemini-topic-input" type="text" placeholder="كلمة أو موضوع (مثال: architecture)" class="sm:w-44 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs" />
+          <button id="gemini-generate-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap">توليد كلمة</button>
+        </div>
+      </div>
+      <form id="manual-word-form" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="new-word-group" class="block text-xs font-bold mb-1">المحور الموضوعي</label><select id="new-word-group" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-bold"></select></div>
+          <div><label for="new-word-fr" class="block text-xs font-bold mb-1">الكلمة الفرنسية *</label><input id="new-word-fr" type="text" required placeholder="مثال: découvrir" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm ltr" /></div>
+          <div><label for="new-word-ar" class="block text-xs font-bold mb-1">المعنى بالعربية *</label><input id="new-word-ar" type="text" required placeholder="مثال: يكتشف" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" /></div>
+          <div><label for="new-word-en" class="block text-xs font-bold mb-1">المعنى بالإنجليزية *</label><input id="new-word-en" type="text" required placeholder="مثال: to discover" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm ltr" /></div>
+          <div><label for="new-word-ipa" class="block text-xs font-bold mb-1">النطق الصوتي IPA</label><input id="new-word-ipa" type="text" placeholder="/dekuvʁiʁ/" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm ltr" /></div>
+          <div><label for="new-word-pos" class="block text-xs font-bold mb-1">التصنيف النحوي</label><input id="new-word-pos" type="text" placeholder="فعل • Verbe" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" /></div>
+        </div>
+        <div><label for="new-word-comp" class="block text-xs font-bold mb-1">ملاحظة / مقارنة البنية (فرنسية vs إنجليزية)</label><input id="new-word-comp" type="text" placeholder="شرح الفرق النحوي أو الدلالي..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" /></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-add-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">حفظ الكلمة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ===================================================================
+    // 0. BOOT & DATA
+    // ===================================================================
+    if (!window.DFT_DATA || !window.DFT_CORE) {
+      document.body.innerHTML = '<p style="padding:2rem;text-align:center;font-family:sans-serif">تعذر تحميل ملفات البيانات (data.js / core.js). تأكد من وجودها بجانب index.html.</p>';
+      return;
+    }
+    const CURRICULUM = DFT_CORE.build(DFT_DATA);
+    const FAMILIES = CURRICULUM.families;
+    const GROUP_BY_ID = new Map(CURRICULUM.groups.map((g) => [g.id, g]));
+    const WORD_INDEX = new Map(CURRICULUM.words.map((w) => [w.id, w]));
+    const SENTENCES_LIST = [];
+    CURRICULUM.words.forEach((w) => {
+      (w.examples || []).forEach((ex, i) => {
+        if (ex && ex.fr) SENTENCES_LIST.push({ sid: `${w.id}:${i}`, wid: w.id, idx: i, fr: ex.fr, en: ex.en || '', ar: ex.ar || '', len: ex.fr.length, group: w.group, family: w.family, wordFr: w.fr, wordAr: w.ar });
+      });
+    });
+    const SENTENCES_BY_LEN = SENTENCES_LIST.slice().sort((a, b) => a.len - b.len || (a.sid < b.sid ? -1 : 1));
+    const SENTENCE_BY_ID = new Map(SENTENCES_LIST.map((s) => [s.sid, s]));
+    const $ = (id) => document.getElementById(id);
+    const base = DFT_CORE.base;
+    const DAILY_GOAL = 20;
+    const MASTER_XP = 15;
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function dateStr(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function getTodayDateStr() { return dateStr(new Date()); }
+
+    // ===================================================================
+    // 1. STATE & SAFE PERSISTENCE
+    // ===================================================================
+    const STORAGE_KEY = 'dft2000_complete_v4';
+    const defaultState = {
+      activeTab: 'list', selectedFamily: 'all', selectedGroup: 'all', statusFilter: 'all', searchQuery: '',
+      listPage: 1, pageSize: 24, paraFamily: 'all', paraPage: 1, paraPageSize: 6,
+      masteredMap: {}, bonusDates: {}, xp: 0, repsMap: {}, customWords: [],
+      calendarYear: new Date().getFullYear(), calendarMonth: new Date().getMonth(),
+      selectedCalendarDate: getTodayDateStr(),
+      quizGroupId: 'g001', fcGroupId: 'all', fcIndex: 0,
+      theme: 'light', reminderTime: '20:00', notifEnabled: false, lastNotifDate: '', geminiApiKey: '', updatedAt: 0,
+      writing: {
+        tests: 0, solved: 0, first: 0, streak: 0, best: 0, pts: 0, words: {},
+        level: 1, mode: 'standard',
+        l2Size: 10, l2Source: 'smart', l2Rounds: [], l2Sentences: {}, l2DoneCount: 0,
+        l3Unlocked: false, l3Speed: 'standard', l3Mode: 'flash', l3RoundsDone: 0, l3Pts: 0
+      },
+      review: { words: {}, dayReviews: {}, totalSessions: 0 }
+    };
+    const memoryStore = {};
+    function storageGet() { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return memoryStore[STORAGE_KEY] || null; } }
+    function storageSet(v) { try { localStorage.setItem(STORAGE_KEY, v); } catch (e) { memoryStore[STORAGE_KEY] = v; } }
+
+    function sanitizeWriting(raw) {
+      const out = {
+        tests: 0, solved: 0, first: 0, streak: 0, best: 0, pts: 0, words: {},
+        level: 1, mode: 'standard',
+        l2Size: 10, l2Source: 'smart', l2Rounds: [], l2Sentences: {}, l2DoneCount: 0,
+        l3Unlocked: false, l3Speed: 'standard', l3Mode: 'flash', l3RoundsDone: 0, l3Pts: 0
+      };
+      if (!raw || typeof raw !== 'object') return out;
+      ['tests', 'solved', 'first', 'streak', 'best', 'pts', 'l2DoneCount', 'l3RoundsDone', 'l3Pts'].forEach((k) => {
+        const n = Number(raw[k]); out[k] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+      });
+      if ([1, 2, 3].includes(Number(raw.level))) out.level = Number(raw.level);
+      if (['trace', 'standard', 'dictation'].includes(raw.mode)) out.mode = raw.mode;
+      if ([10, 20].includes(Number(raw.l2Size))) out.l2Size = Number(raw.l2Size);
+      if (['smart', 'mastered', 'all'].includes(raw.l2Source)) out.l2Source = raw.l2Source;
+      out.l3Unlocked = Boolean(raw.l3Unlocked);
+      if (['relaxed', 'standard', 'fast'].includes(raw.l3Speed)) out.l3Speed = raw.l3Speed;
+      if (['flash', 'peek', 'paragraph'].includes(raw.l3Mode)) out.l3Mode = raw.l3Mode;
+      if (raw.words && typeof raw.words === 'object') {
+        Object.keys(raw.words).forEach((id) => {
+          if (!/^(w\d{4}|c[a-z0-9]+)$/i.test(id)) return;
+          const r = raw.words[id]; if (!r || typeof r !== 'object') return;
+          const o = {};
+          ['n', 'a1', 'a2', 'a3', 'f', 'box', 'due', 'last', 'bestMs'].forEach((k) => { const n = Number(r[k]); o[k] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0; });
+          o.box = Math.min(o.box, 4);
+          out.words[id] = o;
+        });
+      }
+      if (Array.isArray(raw.l2Rounds)) {
+        out.l2Rounds = raw.l2Rounds.filter((r) => r && typeof r === 'object' && Array.isArray(r.items)).map((r, i) => ({
+          id: String(r.id || ('r' + (i + 1))),
+          num: Math.max(1, Math.floor(Number(r.num) || (i + 1))),
+          starter: Boolean(r.starter),
+          size: Number(r.size) === 20 ? 20 : 10,
+          source: ['smart', 'mastered', 'all'].includes(r.source) ? r.source : 'smart',
+          items: r.items.filter((sid) => SENTENCE_BY_ID.has(sid)),
+          bestAcc: Math.min(100, Math.max(0, Math.floor(Number(r.bestAcc) || 0))),
+          tries: Math.max(0, Math.floor(Number(r.tries) || 0)),
+          done: Boolean(r.done),
+          lastAt: Math.max(0, Math.floor(Number(r.lastAt) || 0))
+        })).filter((r) => r.items.length > 0);
+      }
+      if (raw.l2Sentences && typeof raw.l2Sentences === 'object') {
+        Object.keys(raw.l2Sentences).forEach((sid) => {
+          if (!SENTENCE_BY_ID.has(sid)) return;
+          const r = raw.l2Sentences[sid]; if (!r || typeof r !== 'object') return;
+          out.l2Sentences[sid] = {
+            status: ['new', 'passed', 'failed'].includes(r.status) ? r.status : 'new',
+            n: Math.max(0, Math.floor(Number(r.n) || 0)),
+            f: Math.max(0, Math.floor(Number(r.f) || 0)),
+            dueIdx: Math.max(0, Math.floor(Number(r.dueIdx) || 0))
+          };
+        });
+      }
+      return out;
+    }
+    function sanitizeReview(raw) {
+      const out = { words: {}, dayReviews: {}, totalSessions: 0 };
+      if (!raw || typeof raw !== 'object') return out;
+      out.totalSessions = Math.max(0, Math.floor(Number(raw.totalSessions) || 0));
+      const okDate = /^\d{4}-\d{2}-\d{2}$/;
+      if (raw.words && typeof raw.words === 'object') {
+        Object.keys(raw.words).forEach((id) => {
+          if (!/^(w\d{4}|c[a-z0-9]+)$/i.test(id)) return;
+          const r = raw.words[id]; if (!r || typeof r !== 'object') return;
+          out.words[id] = {
+            count: Math.max(0, Math.floor(Number(r.count) || 0)),
+            lastDate: okDate.test(String(r.lastDate || '')) ? r.lastDate : '',
+            forgotten: Math.max(0, Math.floor(Number(r.forgotten) || 0))
+          };
+        });
+      }
+      if (raw.dayReviews && typeof raw.dayReviews === 'object') {
+        Object.keys(raw.dayReviews).forEach((d) => {
+          if (!okDate.test(d)) return;
+          const n = Math.floor(Number(raw.dayReviews[d]) || 0);
+          if (n > 0) out.dayReviews[d] = n;
+        });
+      }
+      return out;
+    }
+    function sanitizeState(raw) {
+      const s = Object.assign({}, defaultState);
+      if (!raw || typeof raw !== 'object') return s;
+      Object.keys(defaultState).forEach((k) => {
+        if (raw[k] !== undefined && typeof raw[k] === typeof defaultState[k] && raw[k] !== null) s[k] = raw[k];
+      });
+      const okDate = /^\d{4}-\d{2}-\d{2}$/;
+      const mm = {};
+      if (raw.masteredMap && typeof raw.masteredMap === 'object') {
+        Object.keys(raw.masteredMap).forEach((id) => { if (/^(w\d{4}|c[a-z0-9]+)$/i.test(id) && okDate.test(String(raw.masteredMap[id]))) mm[id] = raw.masteredMap[id]; });
+      }
+      s.masteredMap = mm;
+      s.repsMap = {};
+      if (raw.repsMap && typeof raw.repsMap === 'object') {
+        Object.keys(raw.repsMap).forEach((id) => { const n = Number(raw.repsMap[id]); if (n >= 0 && n <= 3) s.repsMap[id] = n; });
+      }
+      s.bonusDates = raw.bonusDates && typeof raw.bonusDates === 'object' ? raw.bonusDates : {};
+      s.customWords = Array.isArray(raw.customWords)
+        ? raw.customWords.filter((w) => w && typeof w.id === 'string' && typeof w.fr === 'string' && typeof w.ar === 'string' && typeof w.en === 'string').map((w) => ({
+            id: w.id, n: 0, number: '+', family: 'custom', group: GROUP_BY_ID.has(w.group) ? w.group : 'custom',
+            fr: w.fr, en: w.en, ar: w.ar, ipa: w.ipa || '', pr: w.pr || '', liaison: null, pos: w.pos || 'مخصصة', note: w.note || '',
+            lemma: DFT_CORE.lemmaOf(w.fr), verb: /^to\s/i.test(w.en),
+            examples: Array.isArray(w.examples) ? w.examples.filter((x) => x && x.fr).slice(0, 3).map((x) => ({ fr: String(x.fr), en: String(x.en || ''), ar: String(x.ar || '') })) : []
+          }))
+        : [];
+      s.writing = sanitizeWriting(raw.writing);
+      s.review = sanitizeReview(raw.review);
+      s.xp = Math.max(0, Math.floor(Number(s.xp) || 0));
+      s.pageSize = 24; s.paraPageSize = 6;
+      if (!/^\d{2}:\d{2}$/.test(s.reminderTime)) s.reminderTime = '20:00';
+      if (s.calendarMonth < 0 || s.calendarMonth > 11) s.calendarMonth = new Date().getMonth();
+      if (!GROUP_BY_ID.has(s.quizGroupId)) s.quizGroupId = 'g001';
+      return s;
+    }
+    function loadState() {
+      try { const raw = storageGet(); return sanitizeState(raw ? JSON.parse(raw) : null); } catch (e) { return sanitizeState(null); }
+    }
+    let state = loadState();
+    function saveState() {
+      state.updatedAt = Date.now();
+      try { storageSet(JSON.stringify(state)); } catch (e) { console.error('save failed', e); }
+      if (typeof window.dftCloudPush === 'function') window.dftCloudPush(state);
+    }
+    // Called by the cloud layer after loading a newer copy from the account.
+    window.dftApplyCloudState = function (remote) {
+      const key = state.geminiApiKey;
+      state = sanitizeState(remote);
+      state.geminiApiKey = key || '';
+      try { storageSet(JSON.stringify(state)); } catch (e) {}
+      refreshAllUI();
+    };
+
+    const ui = { quiz: null, inspectorId: null, fcRevealed: false, pendingExamples: [], wr: null, wr2: null, wr3: null, wrSearch: '', wrDictShowCue: false, rev: null, revSource: 'smart', revStyle: 'match', authUser: null, lastSyncAt: 0 };
+
+    function getAllWords() { return CURRICULUM.words.concat(state.customWords); }
+    function getWordById(id) { return WORD_INDEX.get(id) || state.customWords.find((w) => w.id === id) || null; }
+    function groupLabel(w) { const g = GROUP_BY_ID.get(w.group); return g ? `محور ${g.number}` : 'مخصصة'; }
+
+    // ===================================================================
+    // 2. MASTERY, STREAK, TOASTS, AUDIO
+    // ===================================================================
+    function getWordsMasteredOnDate(ds) {
+      return Object.keys(state.masteredMap).filter((id) => state.masteredMap[id] === ds).map(getWordById).filter(Boolean);
+    }
+    function calculateStreak() {
+      const dates = new Set(Object.values(state.masteredMap));
+      if (!dates.size) return 0;
+      const c = new Date();
+      if (!dates.has(dateStr(c))) { c.setDate(c.getDate() - 1); if (!dates.has(dateStr(c))) return 0; }
+      let streak = 0;
+      while (dates.has(dateStr(c))) { streak++; c.setDate(c.getDate() - 1); }
+      return streak;
+    }
+    function toggleMasterWord(wordId) {
+      const word = getWordById(wordId);
+      if (!word) return;
+      const today = getTodayDateStr();
+      if (state.masteredMap[wordId]) {
+        delete state.masteredMap[wordId];
+        state.xp = Math.max(0, state.xp - MASTER_XP);
+        showToast(`تم إلغاء إتقان "${word.fr}"`, 'info');
+      } else {
+        state.masteredMap[wordId] = today;
+        state.xp += MASTER_XP;
+        state.selectedCalendarDate = today;
+        const n = getWordsMasteredOnDate(today).length;
+        if (n >= DAILY_GOAL && !state.bonusDates[today]) {
+          state.bonusDates[today] = true; state.xp += 50;
+          showToast('🎉 رائع! أتممت هدف اليوم (٢٠ كلمة) وحصلت على +50 XP إضافية!', 'success');
+        } else {
+          showToast(`✓ أتقنت "${word.fr}"! (+15 XP • إنجاز اليوم ${n}/${DAILY_GOAL})`, 'success');
+        }
+      }
+      saveState();
+      refreshAllUI();
+    }
+    window.dftToast = (m, t) => showToast(m, t);
+    function showToast(msg, type) {
+      const container = $('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700';
+      el.className = `${bg} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold pointer-events-auto transition-all duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      while (container.children.length > 4) container.firstChild.remove();
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    let currentAudio = null;
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+    }
+    function speakQueue(texts, lang, rate) {
+      lang = lang || 'fr-FR';
+      const r = Number(rate) > 0 ? Number(rate) : 0.9;
+      const list = (Array.isArray(texts) ? texts : [texts]).map((t) => String(t).replace(/\([^)]*\)/g, '').replace(/\s*\/\s*/g, ', ').trim()).filter(Boolean);
+      if (!list.length) return;
+      stopSpeech();
+      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          list.forEach((t) => { const u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = r; window.speechSynthesis.speak(u); });
+          return;
+        } catch (e) { /* fall through */ }
+      }
+      try {
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang.slice(0, 2))}&client=tw-ob&q=${encodeURIComponent(list.join('. ').slice(0, 180))}`;
+        currentAudio = new Audio(url);
+        const p = currentAudio.play();
+        if (p && p.catch) p.catch(() => showToast('تعذر تشغيل الصوت على هذا المتصفح.', 'error'));
+      } catch (e) { showToast('تعذر تشغيل الصوت على هذا المتصفح.', 'error'); }
+    }
+    const speakText = (t, l, r) => speakQueue([t], l, r);
+
+    // ===================================================================
+    // 3. HEADER & METRICS
+    // ===================================================================
+    const LEVEL_NAMES = ['متعلم مبتدئ', 'متعلم مثابر', 'متحدث ناشئ', 'متحدث واثق', 'متقن للمفردات', 'خبير لغوي'];
+    function updateHeaderAndMetrics() {
+      const today = getTodayDateStr();
+      const todayCount = getWordsMasteredOnDate(today).length;
+      const totalMastered = Object.keys(state.masteredMap).filter((id) => getWordById(id)).length;
+      const totalWords = getAllWords().length;
+      const streak = calculateStreak();
+      const pct = Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100));
+      const level = Math.floor(state.xp / 150) + 1;
+      $('header-streak').textContent = streak;
+      $('header-xp').textContent = `${state.xp} XP`;
+      if ($('header-daily-text')) $('header-daily-text').textContent = `${todayCount} / ${DAILY_GOAL}`;
+      if ($('header-daily-bar')) $('header-daily-bar').style.width = `${pct}%`;
+      $('title-total-words').textContent = totalWords;
+      $('title-total-groups').textContent = CURRICULUM.groups.length;
+      $('para-total').textContent = CURRICULUM.paragraphs.length;
+      $('stat-total-count').textContent = totalWords;
+      $('stat-mastered-count').textContent = totalMastered;
+      $('prog-streak').textContent = streak;
+      $('prog-today-count').textContent = todayCount;
+      $('prog-xp').textContent = state.xp;
+      $('prog-level-label').textContent = `المستوى ${level} — ${LEVEL_NAMES[Math.min(LEVEL_NAMES.length - 1, level - 1)]}`;
+      $('prog-total-mastered').textContent = totalMastered;
+      $('prog-total-words').textContent = totalWords;
+      syncSettingsToSW();
+    }
+
+    // ===================================================================
+    // 4. TAB 1 — WORD LIST
+    // ===================================================================
+    function renderPaginationBar(containerId, page, totalPages, totalItems, onChange) {
+      const el = $(containerId);
+      if (!totalItems) { el.innerHTML = ''; return; }
+      el.innerHTML = `
+        <div class="text-xs font-bold text-slate-600 dark:text-slate-300">صفحة <span class="font-black text-indigo-600 dark:text-indigo-400 ltr">${page}</span> من <span class="font-black ltr">${totalPages}</span> (إجمالي ${totalItems})</div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-nav="first" ${page <= 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأولى</button>
+          <button type="button" data-nav="prev" ${page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">→ السابقة</button>
+          <button type="button" data-nav="next" ${page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">التالية ←</button>
+          <button type="button" data-nav="last" ${page >= totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأخيرة</button>
+        </div>`;
+      el.querySelectorAll('button[data-nav]').forEach((btn) => {
+        btn.onclick = () => {
+          const d = btn.dataset.nav;
+          if (d === 'first') onChange(1);
+          else if (d === 'prev' && page > 1) onChange(page - 1);
+          else if (d === 'next' && page < totalPages) onChange(page + 1);
+          else if (d === 'last') onChange(totalPages);
+        };
+      });
+    }
+
+    function pillClass(active) {
+      return `px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition cursor-pointer ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`;
+    }
+
+    function renderWordListView() {
+      const pills = $('category-family-pills');
+      pills.innerHTML = '';
+      const addPill = (label, active, onClick) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = pillClass(active); b.textContent = label; b.onclick = onClick; pills.appendChild(b);
+      };
+      addPill(`🌐 جميع الأقسام (${getAllWords().length} كلمة)`, state.selectedFamily === 'all', () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); });
+      FAMILIES.forEach((f) => addPill(`${f.icon} ${f.name}`, state.selectedFamily === f.id, () => { state.selectedFamily = f.id; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); }));
+
+      const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
+      if (state.selectedGroup !== 'all' && !visibleGroups.some((g) => g.id === state.selectedGroup)) state.selectedGroup = 'all';
+      const drop = $('group-select-dropdown');
+      drop.innerHTML = `<option value="all">${state.selectedFamily === 'all' ? `كل المحاور (${CURRICULUM.groups.length} محور)` : 'كل محاور هذا القسم'}</option>` +
+        visibleGroups.map((g) => `<option value="${g.id}" ${state.selectedGroup === g.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('');
+      $('status-filter').value = state.statusFilter;
+      if ($('search-input') !== document.activeElement) $('search-input').value = state.searchQuery;
+
+      const q = base(state.searchQuery.trim());
+      const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
+      const filtered = getAllWords().filter((w) => {
+        if (allowed && !allowed.has(w.group)) return false;
+        if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
+        const m = Boolean(state.masteredMap[w.id]);
+        if (state.statusFilter === 'mastered' && !m) return false;
+        if (state.statusFilter === 'unmastered' && m) return false;
+        if (!q) return true;
+        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
+      });
+      $('stat-filtered-count').textContent = filtered.length;
+
+      const grid = $('words-grid'), emptyEl = $('words-empty-state');
+      if (!filtered.length) {
+        grid.innerHTML = ''; emptyEl.classList.remove('hidden');
+        renderPaginationBar('pagination-top', 1, 1, 0); renderPaginationBar('pagination-bottom', 1, 1, 0);
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
+      const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
+      const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      renderPaginationBar('pagination-top', state.listPage, totalPages, filtered.length, change);
+      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
+
+      grid.innerHTML = pageItems.map((w) => {
+        const md = state.masteredMap[w.id];
+        const ex = w.examples || [];
+        const first = ex[0];
+        const more = ex.slice(1);
+        const liaison = w.liaison ? ` • ربط: <span class="ltr inline-block">${esc(w.liaison.letter)} → [${esc(w.liaison.sound)}]</span>` : '';
+        return `
+        <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 border transition flex flex-col justify-between gap-4 ${md ? 'border-emerald-300 dark:border-emerald-800/80 shadow-xs' : 'border-slate-200 dark:border-slate-800 hover:shadow-md'}">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate max-w-[200px]">#${esc(w.number)} • ${groupLabel(w)} • ${esc(w.pos)}</span>
+              <button type="button" data-act="master" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${md ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">${md ? 'متقنة ✓' : 'تحديد كمتقنة'}</button>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-2 ltr">
+                <h3 class="text-xl sm:text-2xl font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${esc(w.ipa || '')}</span>
+              </div>
+              ${w.pr ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">النطق: <span class="font-bold">${esc(w.pr)}</span>${liaison}</p>` : ''}
+              <p class="text-sm font-bold text-slate-600 dark:text-slate-300 ltr mt-1">${esc(w.en)}</p>
+              <p class="text-lg font-black text-slate-900 dark:text-white mt-1">${esc(w.ar)}</p>
+              ${(() => {
+                const wr = state.writing.words[w.id];
+                const rv = state.review.words[w.id];
+                const parts = [];
+                if (md) parts.push(`تاريخ الإتقان: <span class="ltr">${esc(md)}</span>`);
+                if (wr && wr.n) parts.push(`✍️ ${wr.n} (✓${wr.a1 + wr.a2 + wr.a3} ✗${wr.f})`);
+                if (rv && rv.count) parts.push(`🔄 ${rv.count}`);
+                return parts.length ? `<p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-1 flex flex-wrap gap-x-2">${parts.join(' • ')}</p>` : '';
+              })()}
+              ${w.note ? `<p class="text-[11px] text-slate-500 mt-1">${esc(w.note)}</p>` : ''}
+            </div>
+            ${first ? `
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-100 dark:border-slate-800 space-y-1">
+              <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="0" class="text-start text-xs font-bold text-slate-800 dark:text-slate-200 ltr cursor-pointer block w-full">🔊 ${esc(first.fr)}</button>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 ltr">${esc(first.en)}</p>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">${esc(first.ar)}</p>
+              ${more.length ? `<details class="pt-1"><summary class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">+ ${more.length} أمثلة أخرى</summary>
+                ${more.map((x, k) => `<div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-0.5">
+                  <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${k + 1}" class="text-start text-xs font-bold text-slate-800 dark:text-slate-200 ltr cursor-pointer block w-full">🔊 ${esc(x.fr)}</button>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 ltr">${esc(x.en)}</p>
+                  <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">${esc(x.ar)}</p></div>`).join('')}</details>` : ''}
+            </div>` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer ltr">🔊 FR</button>
+              <button type="button" data-act="speaken" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer ltr">🔊 EN</button>
+            </div>
+            <button type="button" data-act="openfc" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer">بطاقة ×3 ←</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // ===================================================================
+    // 5. TAB 2 — CALENDAR, LOG & SMART REVIEW SYSTEM
+    // ===================================================================
+    const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
+
+    function daysBetween(dsA, dsB) {
+      if (!dsA || !dsB) return 999;
+      const a = new Date(dsA + 'T00:00:00'), b = new Date(dsB + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function getSmartDueReviewWords() {
+      const today = getTodayDateStr();
+      const mastered = getAllWords().filter((w) => state.masteredMap[w.id]);
+      const due = [];
+      mastered.forEach((w) => {
+        const rv = state.review.words[w.id] || { count: 0, lastDate: '', forgotten: 0 };
+        const interval = REVIEW_INTERVALS[Math.min(rv.count, REVIEW_INTERVALS.length - 1)];
+        const refDate = rv.lastDate || state.masteredMap[w.id];
+        const age = daysBetween(refDate, today);
+        if (age >= interval) {
+          const wr = state.writing.words[w.id];
+          const score = age - interval + (rv.forgotten * 3) + (wr ? wr.f * 2 : 0) - rv.count;
+          due.push({ w, score });
+        }
+      });
+      due.sort((a, b) => b.score - a.score);
+      return due.map((x) => x.w);
+    }
+
+    function startReviewSession(source, style, customDate) {
+      const mastered = getAllWords().filter((w) => state.masteredMap[w.id]);
+      if (!mastered.length) { showToast('أتقن بعض الكلمات أولاً لتتمكن من مراجعتها.', 'info'); return; }
+      let pool = [];
+      let label = '';
+      let targetDate = null;
+      if (source === 'day') {
+        targetDate = customDate || state.selectedCalendarDate || getTodayDateStr();
+        pool = getWordsMasteredOnDate(targetDate);
+        if (!pool.length) { showToast('لا توجد كلمات متقنة في هذا التاريخ.', 'info'); return; }
+        label = `مراجعة يوم ${targetDate}`;
+      } else if (source === 'smart') {
+        const due = getSmartDueReviewWords();
+        pool = (due.length ? due : mastered.slice().sort((a, b) => ((state.review.words[a.id] && state.review.words[a.id].count) || 0) - ((state.review.words[b.id] && state.review.words[b.id].count) || 0))).slice(0, 12);
+        label = due.length ? 'مراجعة اليوم الذكية (المستحقة)' : 'مراجعة تنشيطية خفيفة';
+      } else {
+        pool = shuffle(mastered).slice(0, 15);
+        label = 'مراجعة شاملة عشوائية';
+      }
+      ui.revSource = source;
+      ui.revStyle = style;
+      ui.rev = {
+        source, style, label, targetDate,
+        queue: pool.map((w) => w.id),
+        idx: 0, revealed: false, done: false,
+        okIds: [], badIds: [],
+        matchBatch: null, choiceOpts: null, choicePicked: null
+      };
+      if (style === 'match') prepareMatchBatch();
+      else if (style === 'choice') prepareChoiceQuestion();
+      renderProgressCalendarView();
+      const st = $('rev-stage');
+      if (st) st.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function prepareMatchBatch() {
+      const rv = ui.rev; if (!rv) return;
+      const batchIds = rv.queue.slice(rv.idx, rv.idx + 5);
+      if (!batchIds.length) { finishReviewSession(); return; }
+      const words = batchIds.map(getWordById).filter(Boolean);
+      rv.matchBatch = {
+        left: shuffle(words.map((w) => ({ id: w.id, text: w.fr }))),
+        right: shuffle(words.map((w) => ({ id: w.id, text: w.ar }))),
+        matched: {},
+        selLeft: null,
+        selRight: null,
+        wrongPair: null
+      };
+    }
+
+    function prepareChoiceQuestion() {
+      const rv = ui.rev; if (!rv) return;
+      if (rv.idx >= rv.queue.length) { finishReviewSession(); return; }
+      const w = getWordById(rv.queue[rv.idx]);
+      if (!w) { rv.idx++; prepareChoiceQuestion(); return; }
+      const dist = pickDistractors(w, 3, (x) => x.ar);
+      rv.choiceOpts = shuffle([w.ar].concat(dist));
+      rv.choicePicked = null;
+    }
+
+    function recordWordReview(id, remembered) {
+      const today = getTodayDateStr();
+      const cur = state.review.words[id] || { count: 0, lastDate: '', forgotten: 0 };
+      cur.count++;
+      cur.lastDate = today;
+      if (!remembered) cur.forgotten++;
+      state.review.words[id] = cur;
+    }
+
+    function finishReviewSession() {
+      const rv = ui.rev; if (!rv || rv.done) return;
+      rv.done = true;
+      state.review.totalSessions++;
+      if (rv.source === 'day' && rv.targetDate) {
+        state.review.dayReviews[rv.targetDate] = (state.review.dayReviews[rv.targetDate] || 0) + 1;
+      }
+      state.xp += 10;
+      saveState();
+      updateHeaderAndMetrics();
+      renderProgressCalendarView();
+      showToast('✓ تمت المراجعة بنجاح (+10 XP)', 'success');
+    }
+
+    function renderReviewPanel() {
+      const mastered = getAllWords().filter((w) => state.masteredMap[w.id]);
+      const due = getSmartDueReviewWords();
+      const totalDayRevs = Object.values(state.review.dayReviews).reduce((a, b) => a + b, 0);
+      $('rev-summary-pills').innerHTML =
+        `<span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">مستحقة اليوم: ${due.length}</span>` +
+        `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">جلسات المراجعة: ${state.review.totalSessions}</span>` +
+        `<span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">مراجعات الأيام: ${totalDayRevs}</span>`;
+
+      const styles = [
+        { id: 'match', label: '🔗 ربط البطاقات' },
+        { id: 'recall', label: '⚡ بطاقة خاطفة' },
+        { id: 'choice', label: '🎯 ٤ خيارات سريعة' }
+      ];
+      $('rev-launcher').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold text-slate-500">أسلوب المراجعة:</span>
+          ${styles.map((s) => `<button type="button" data-act="revstyle" data-val="${s.id}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${ui.revStyle === s.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${s.label}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" data-act="revstart" data-src="smart" class="text-start p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100/80 transition cursor-pointer">
+            <p class="text-sm font-black text-indigo-800 dark:text-indigo-300">✨ مراجعة اليوم الذكية</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${due.length ? `${due.length} كلمة مستحقة حسب فترات التباعد` : `مراجعة تنشيطية من ${mastered.length} كلمة`}</p>
+          </button>
+          <button type="button" data-act="revstart" data-src="day" class="text-start p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 transition cursor-pointer">
+            <p class="text-sm font-black text-emerald-800 dark:text-emerald-300">📅 مراجعة اليوم المحدد</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 ltr">${esc(state.selectedCalendarDate || getTodayDateStr())} (${getWordsMasteredOnDate(state.selectedCalendarDate || getTodayDateStr()).length} كلمة)</p>
+          </button>
+          <button type="button" data-act="revstart" data-src="all" class="text-start p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+            <p class="text-sm font-black text-slate-800 dark:text-slate-200">🌐 مراجعة شاملة خفيفة</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">١٥ كلمة مختلطة من كل المتقنة (${mastered.length})</p>
+          </button>
+        </div>`;
+
+      const stage = $('rev-stage');
+      const rv = ui.rev;
+      if (!rv) { stage.classList.add('hidden'); stage.innerHTML = ''; return; }
+      stage.classList.remove('hidden');
+
+      if (rv.done) {
+        stage.innerHTML = `<div class="text-center space-y-3 py-4">
+          <p class="text-4xl">🌟</p>
+          <h3 class="text-lg font-black text-slate-900 dark:text-white">أنهيت ${esc(rv.label)}!</h3>
+          <p class="text-xs sm:text-sm text-slate-500">تذكرت ${rv.okIds.length} كلمة بوضوح${rv.badIds.length ? ` • أعدت ${rv.badIds.length}` : ''} • +10 XP</p>
+          <div class="flex justify-center gap-2 pt-2">
+            <button type="button" data-act="revclose" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
+            <button type="button" data-act="revstart" data-src="${esc(rv.source)}" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">جولة أخرى 🔄</button>
+          </div></div>`;
+        return;
+      }
+
+      const header = `<div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+        <div><span class="text-xs font-black text-indigo-600 dark:text-indigo-400">${esc(rv.label)}</span></div>
+        <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-500 ltr">${Math.min(rv.idx + 1, rv.queue.length)} / ${rv.queue.length}</span><button type="button" data-act="revclose" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer">✕</button></div>
+      </div>`;
+
+      if (rv.style === 'match' && rv.matchBatch) {
+        const b = rv.matchBatch;
+        stage.innerHTML = header + `<p class="text-xs font-bold text-slate-500 mb-3 text-center">اختر الكلمة الفرنسية ثم معناها العربي المطابق</p>
+          <div class="grid grid-cols-2 gap-3 max-w-2xl mx-auto">
+            <div class="space-y-2">${b.left.map((item) => {
+              const done = b.matched[item.id];
+              const sel = b.selLeft === item.id;
+              const bad = b.wrongPair && b.wrongPair.l === item.id;
+              return `<button type="button" data-act="revmatch" data-side="l" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-black ltr-center border transition cursor-pointer ${done ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-60' : bad ? 'bg-rose-100 border-rose-500 text-rose-700' : sel ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${esc(item.text)}</button>`;
+            }).join('')}</div>
+            <div class="space-y-2">${b.right.map((item) => {
+              const done = b.matched[item.id];
+              const sel = b.selRight === item.id;
+              const bad = b.wrongPair && b.wrongPair.r === item.id;
+              return `<button type="button" data-act="revmatch" data-side="r" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-bold text-center border transition cursor-pointer ${done ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-60' : bad ? 'bg-rose-100 border-rose-500 text-rose-700' : sel ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${esc(item.text)}</button>`;
+            }).join('')}</div>
+          </div>`;
+        return;
+      }
+
+      const w = getWordById(rv.queue[rv.idx]);
+      if (!w) { finishReviewSession(); return; }
+
+      if (rv.style === 'recall') {
+        stage.innerHTML = header + `<div class="text-center space-y-4 py-2">
+          <h3 class="text-3xl sm:text-4xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(w.fr)}</h3>
+          <p class="text-xs text-slate-500 ltr-center">${esc(w.ipa || '')}</p>
+          <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer ltr">🔊 Listen</button>
+          ${rv.revealed ? `
+            <div class="pt-2 space-y-1"><p class="text-2xl font-black text-slate-900 dark:text-white">${esc(w.ar)}</p><p class="text-sm font-bold text-slate-500 ltr-center">${esc(w.en)}</p></div>
+            <div class="flex justify-center gap-3 pt-2">
+              <button type="button" data-act="revrecall" data-ok="0" class="px-5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-black cursor-pointer">نسيتها ↺</button>
+              <button type="button" data-act="revrecall" data-ok="1" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black cursor-pointer">أتذكرها بوضوح ✓</button>
+            </div>` : `
+            <div><button type="button" data-act="revreveal" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">👁️ كشف المعنى</button></div>`}
+        </div>`;
+        return;
+      }
+
+      // 4-choice quick review
+      stage.innerHTML = header + `<div class="text-center space-y-4 py-2">
+        <div class="flex items-center justify-center gap-2">
+          <h3 class="text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(w.fr)}</h3>
+          <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer ltr">🔊</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto">
+          ${(rv.choiceOpts || []).map((opt, idx) => {
+            let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+            if (rv.choicePicked !== null) {
+              if (opt === w.ar) cls = 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+              else if (idx === rv.choicePicked) cls = 'bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-800 dark:text-rose-200';
+            }
+            return `<button type="button" data-act="revchoice" data-i="${idx}" ${rv.choicePicked !== null ? 'disabled' : ''} class="p-3.5 rounded-xl border text-sm font-bold transition cursor-pointer ${cls}">${esc(opt)}</button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function renderProgressCalendarView() {
+      renderReviewPanel();
+      const y = state.calendarYear, m = state.calendarMonth;
+      $('cal-month-title').textContent = `${ARABIC_MONTHS[m]} ${y}`;
+      const grid = $('calendar-days-grid');
+      grid.innerHTML = '';
+      const firstDay = new Date(y, m, 1).getDay();
+      const dim = new Date(y, m + 1, 0).getDate();
+      const todayStr = getTodayDateStr();
+      const counts = {};
+      Object.values(state.masteredMap).forEach((d) => { counts[d] = (counts[d] || 0) + 1; });
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div class="h-14 rounded-xl"></div>';
+      for (let d = 1; d <= dim; d++) {
+        const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const c = counts[ds] || 0;
+        const rvc = state.review.dayReviews[ds] || 0;
+        let heat = 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300';
+        if (c >= 20) heat = 'bg-emerald-600 text-white font-black';
+        else if (c >= 10) heat = 'bg-emerald-400 dark:bg-emerald-700 text-slate-950 dark:text-white font-extrabold';
+        else if (c >= 1) heat = 'bg-emerald-200 dark:bg-emerald-900/80 text-emerald-950 dark:text-emerald-100 font-bold';
+        const ring = state.selectedCalendarDate === ds ? 'ring-2 ring-indigo-600 border-indigo-600 scale-[1.03]' : ds === todayStr ? 'border-amber-500' : 'border-transparent';
+        html += `<button type="button" data-cal="${ds}" class="h-14 rounded-xl flex flex-col items-center justify-center transition cursor-pointer border ${heat} ${ring}"><span class="text-xs ltr">${d}</span>${c ? `<span class="text-[10px] leading-none mt-0.5 ltr">${c}✓</span>` : ''}${rvc ? `<span class="text-[9px] leading-none mt-0.5 opacity-90 ltr">🔄${rvc}</span>` : ''}</button>`;
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll('button[data-cal]').forEach((b) => { b.onclick = () => { state.selectedCalendarDate = b.dataset.cal; saveState(); renderProgressCalendarView(); }; });
+
+      const sel = state.selectedCalendarDate || todayStr;
+      const dayWords = getWordsMasteredOnDate(sel);
+      const dayRevCount = state.review.dayReviews[sel] || 0;
+      $('selected-date-label').textContent = sel === todayStr ? `${sel} (اليوم)` : sel;
+      $('selected-date-badge').textContent = `${dayWords.length} كلمة متقنة`;
+      const revBadge = $('selected-date-rev-badge');
+      if (dayRevCount > 0) { revBadge.classList.remove('hidden'); revBadge.textContent = `روجع ${dayRevCount}×`; } else { revBadge.classList.add('hidden'); }
+      const revBar = $('selected-date-review-bar');
+      if (dayWords.length) {
+        revBar.classList.remove('hidden');
+        revBar.innerHTML = `<button type="button" data-act="revstart" data-src="day" class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black cursor-pointer transition">🔄 مراجعة كلمات هذا اليوم (${dayWords.length} كلمة)</button>`;
+      } else { revBar.classList.add('hidden'); revBar.innerHTML = ''; }
+
+      const list = $('selected-date-words-list');
+      list.innerHTML = dayWords.length ? dayWords.map((w) => {
+        const rv = state.review.words[w.id];
+        return `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div><div class="flex items-center gap-2 ltr"><span class="text-sm font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</span><span class="text-xs text-slate-500">• ${esc(w.en)}</span></div>
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5">${esc(w.ar)} ${rv && rv.count ? `<span class="text-[10px] text-indigo-500 font-bold">• 🔄 ${rv.count}</span>` : ''}</p></div>
+          <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-2.5 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer ltr">🔊</button>
+        </div>`;
+      }).join('') : `
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-6 text-center border border-dashed border-slate-300 dark:border-slate-700">
+          <p class="text-2xl mb-1">📭</p><p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">لا توجد كلمات مسجلة في هذا التاريخ.</p>
+          <p class="text-xs text-slate-400 mt-1">انتقل إلى قائمة الكلمات واضغط «متقنة ✓» لتسجيل إنجازك اليومي.</p></div>`;
+      if ($('reminder-time-input')) $('reminder-time-input').value = state.reminderTime;
+      updateNotificationStatusText();
+    }
+
+    // ===================================================================
+    // 6. TAB 3 — PARAGRAPHS (real example sentences)
+    // ===================================================================
+    function renderParagraphsView() {
+      const sel = $('para-family-filter');
+      sel.innerHTML = `<option value="all">جميع الأقسام (${CURRICULUM.paragraphs.length} فقرة)</option>` +
+        FAMILIES.map((f) => `<option value="${f.id}" ${state.paraFamily === f.id ? 'selected' : ''}>${f.icon} ${esc(f.name)}</option>`).join('');
+      const paras = state.paraFamily === 'all' ? CURRICULUM.paragraphs : CURRICULUM.paragraphs.filter((p) => p.family === state.paraFamily);
+      const totalPages = Math.max(1, Math.ceil(paras.length / state.paraPageSize));
+      state.paraPage = Math.min(Math.max(1, state.paraPage), totalPages);
+      const pageParas = paras.slice((state.paraPage - 1) * state.paraPageSize, state.paraPage * state.paraPageSize);
+      const change = (p) => { state.paraPage = p; saveState(); renderParagraphsView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      renderPaginationBar('para-pagination-top', state.paraPage, totalPages, paras.length, change);
+      renderPaginationBar('para-pagination-bottom', state.paraPage, totalPages, paras.length, change);
+
+      $('paragraphs-list').innerHTML = pageParas.map((p) => {
+        const mastered = p.words.filter((w) => state.masteredMap[w.id]).length;
+        const frHtml = p.items.map((it) => {
+          const w = WORD_INDEX.get(it.wid);
+          const done = Boolean(state.masteredMap[it.wid]);
+          const cls = done ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200 decoration-emerald-500' : 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/70 dark:text-indigo-200 decoration-indigo-500';
+          const btn = (txt) => `<button type="button" data-act="tok" data-id="${it.wid}" class="ctx-token inline px-1.5 py-0.5 mx-0.5 rounded-lg font-extrabold underline underline-offset-4 cursor-pointer ltr ${cls}">${esc(txt)}</button>`;
+          if (it.tok) return `${esc(it.fr.slice(0, it.tok[0]))}${btn(it.fr.slice(it.tok[0], it.tok[1]))}${esc(it.fr.slice(it.tok[1]))}`;
+          return `${esc(it.fr)} ${btn(w ? `(${w.fr})` : '')}`;
+        }).join(' ');
+        return `
+        <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-black">${esc(p.familyName)}</span>
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">أتقنت ${mastered} من ${p.words.length} كلمة في هذا المحور</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">${esc(p.title)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${esc(p.subtitle)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-act="readpara" data-id="${p.id}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer ltr">🔊 Listen All</button>
+              <button type="button" data-act="paraquiz" data-id="${p.groupId}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-xs cursor-pointer">🎯 اختبر نفسك في هذه الفقرة</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/25 p-4 sm:p-5 border border-indigo-100 dark:border-indigo-900/60">
+            <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-2">النص الفرنسي (انقر على أي كلمة ملونة لفحصها):</p>
+            <p class="text-base sm:text-lg leading-loose text-slate-900 dark:text-slate-100 ltr">${frHtml}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200 dark:border-slate-700">
+              <p class="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">الترجمة العربية</p>
+              <p class="text-sm leading-relaxed text-slate-800 dark:text-slate-200">${esc(p.arText)}</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200 dark:border-slate-700">
+              <p class="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5 ltr">English Translation</p>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 ltr">${esc(p.enText)}</p>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      renderInspector();
+    }
+
+    function openInspector(id) { ui.inspectorId = id; renderInspector(); const w = getWordById(id); if (w) speakText(w.fr, 'fr-FR'); }
+    function renderInspector() {
+      const box = $('para-word-inspector');
+      const w = ui.inspectorId && getWordById(ui.inspectorId);
+      if (!w) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      $('insp-fr').textContent = w.fr;
+      $('insp-ipa').textContent = w.ipa || '';
+      $('insp-en').textContent = w.en;
+      $('insp-ar').textContent = w.ar;
+      const lia = w.liaison ? ` • ربط: ${w.liaison.letter} ← [${w.liaison.sound}]` : '';
+      $('insp-comp').textContent = (w.pr ? `النطق: ${w.pr}` : '') + lia;
+      $('insp-master-btn').textContent = state.masteredMap[w.id] ? 'إلغاء الإتقان' : 'متقنة ✓';
+    }
+
+    // ===================================================================
+    // 7. TAB 4 — QUIZ (4 modes, real sentences)
+    // ===================================================================
+    function populateGroupSelect(el, selected, allLabel) {
+      el.innerHTML = (allLabel ? `<option value="all">${allLabel}</option>` : '') +
+        FAMILIES.map((f) => `<optgroup label="${f.icon} ${esc(f.name)}">${CURRICULUM.groups.filter((g) => g.family === f.id).map((g) => `<option value="${g.id}" ${g.id === selected ? 'selected' : ''}>${esc(g.title)} (${esc(g.subtitle.split('•').pop().trim())})</option>`).join('')}</optgroup>`).join('');
+      if (allLabel && selected === 'all') el.value = 'all';
+    }
+
+    function groupWords(gid) { return getAllWords().filter((w) => w.group === gid); }
+    function pickDistractors(word, count, mapFn, filterFn) {
+      const same = getAllWords().filter((w) => w.id !== word.id && w.family === word.family);
+      const pool = shuffle(same.length >= count * 3 ? same : getAllWords().filter((w) => w.id !== word.id));
+      const out = [], seen = new Set([mapFn(word)]);
+      for (const w of pool) {
+        if (filterFn && !filterFn(w)) continue;
+        const v = mapFn(w);
+        if (!v || seen.has(v)) continue;
+        seen.add(v); out.push(v);
+        if (out.length >= count) break;
+      }
+      return out;
+    }
+
+    function buildQuestion(word, type) {
+      const sentenceWithTok = (word.examples || []).map((ex) => ({ ex, tok: DFT_CORE.findToken(ex.fr, word) })).find((x) => x.tok);
+      if (type === 'cloze' && sentenceWithTok) {
+        const { ex, tok } = sentenceWithTok;
+        const opts = shuffle([word.fr].concat(pickDistractors(word, 3, (w) => w.fr)));
+        return { type, word, prompt: `${ex.fr.slice(0, tok[0])}＿＿＿${ex.fr.slice(tok[1])}`, hint: `${ex.en} — ${ex.ar}`, options: opts, answer: word.fr, ltrOptions: true };
+      }
+      if (type === 'compare' && word.examples && word.examples.length) {
+        const ex = word.examples[Math.floor(Math.random() * word.examples.length)];
+        const others = pickDistractors(word, 3, (w) => (w.examples && w.examples[0] ? w.examples[0].fr : ''), (w) => w.examples && w.examples.length);
+        if (others.length >= 3) return { type, word, prompt: ex.en, hint: ex.ar, options: shuffle([ex.fr].concat(others)), answer: ex.fr, ltrOptions: true };
+      }
+      if (type === 'listen') {
+        return { type, word, prompt: '', options: shuffle([word.ar].concat(pickDistractors(word, 3, (w) => w.ar))), answer: word.ar, ltrOptions: false };
+      }
+      return { type: 'meaning', word, prompt: word.fr, hint: word.ipa || '', options: shuffle([word.ar].concat(pickDistractors(word, 3, (w) => w.ar))), answer: word.ar, ltrOptions: false };
+    }
+
+    function generateQuiz() {
+      const ws = groupWords(state.quizGroupId);
+      if (!ws.length) { ui.quiz = null; return; }
+      const types = ['meaning', 'cloze', 'compare', 'listen'];
+      const questions = shuffle(ws).map((w, i) => buildQuestion(w, types[i % 4]));
+      ui.quiz = { questions: shuffle(questions), idx: 0, score: 0, picked: null, done: false };
+    }
+
+    const TYPE_LABEL = { meaning: '🧠 فهم المعنى', cloze: '✍️ أكمل الفراغ', compare: '🔁 طابق الجملة (EN → FR)', listen: '🎧 الاستماع' };
+
+    function renderQuizView() {
+      populateGroupSelect($('quiz-group-select'), state.quizGroupId);
+      if (!ui.quiz) generateQuiz();
+      const stage = $('quiz-stage');
+      const qz = ui.quiz;
+      if (!qz) { stage.innerHTML = '<p class="text-center text-slate-500">لا توجد كلمات في هذا المحور.</p>'; return; }
+      if (qz.done) {
+        const pct = Math.round((qz.score / qz.questions.length) * 100);
+        stage.innerHTML = `<div class="text-center space-y-4 py-6">
+          <p class="text-5xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '💪'}</p>
+          <h3 class="text-2xl font-black">النتيجة: <span class="ltr">${qz.score} / ${qz.questions.length}</span> (${pct}%)</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">كسبت +${qz.score * 5} XP من هذه الجولة.</p>
+          <button type="button" data-act="quizagain" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">🔄 جولة جديدة</button></div>`;
+        return;
+      }
+      const q = qz.questions[qz.idx];
+      const answered = qz.picked !== null;
+      const header = `<div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-4">
+        <span>${TYPE_LABEL[q.type]}</span><span class="ltr">${qz.idx + 1} / ${qz.questions.length} • ✓ ${qz.score}</span></div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-6"><div class="h-full bg-indigo-600" style="width:${(qz.idx / qz.questions.length) * 100}%"></div></div>`;
+      let body = '';
+      if (q.type === 'meaning') body = `<p class="text-sm font-bold text-slate-500 mb-1">ما معنى هذه الكلمة؟</p><p class="text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr">${esc(q.prompt)}</p><p class="text-xs text-slate-500 ltr mt-1">${esc(q.hint)}</p><button type="button" data-act="quizspeak" class="mt-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer ltr">🔊 Listen</button>`;
+      else if (q.type === 'cloze') body = `<p class="text-sm font-bold text-slate-500 mb-1">اختر الكلمة المناسبة للفراغ:</p><p class="text-xl sm:text-2xl font-black ltr leading-relaxed">${esc(q.prompt)}</p><p class="text-xs text-slate-500 mt-2">${esc(q.hint)}</p>`;
+      else if (q.type === 'compare') body = `<p class="text-sm font-bold text-slate-500 mb-1">أي جملة فرنسية تطابق هذه الجملة؟</p><p class="text-xl font-black ltr">${esc(q.prompt)}</p><p class="text-xs text-slate-500 mt-1">${esc(q.hint)}</p>`;
+      else body = `<p class="text-sm font-bold text-slate-500 mb-2">استمع ثم اختر المعنى الصحيح:</p><button type="button" data-act="quizspeak" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black cursor-pointer ltr">🔊 Play</button>`;
+
+      const opts = q.options.map((o, i) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-slate-50 dark:bg-slate-800';
+        if (answered) {
+          if (o === q.answer) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50';
+          else if (o === qz.picked) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50';
+          else cls = 'border-slate-200 dark:border-slate-700 opacity-60';
+        }
+        return `<button type="button" data-act="quizpick" data-i="${i}" ${answered ? 'disabled' : ''} class="w-full ${q.ltrOptions ? 'ltr' : 'text-start'} px-4 py-3 rounded-2xl border-2 text-sm font-bold transition cursor-pointer ${cls}">${esc(o)}</button>`;
+      }).join('');
+      let foot = '';
+      if (answered) {
+        const w = q.word;
+        foot = `<div class="mt-5 p-4 rounded-2xl ${qz.picked === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/40' : 'bg-rose-50 dark:bg-rose-950/40'} text-sm space-y-1">
+          <p class="font-black">${qz.picked === q.answer ? '✓ إجابة صحيحة!' : '✗ الإجابة الصحيحة: ' + esc(q.answer)}</p>
+          <p class="ltr font-bold">${esc(w.fr)} ${w.ipa ? `<span class="text-xs text-slate-500">${esc(w.ipa)}</span>` : ''} — ${esc(w.en)}</p><p class="font-bold">${esc(w.ar)}</p></div>
+          <div class="mt-4 flex justify-end"><button type="button" data-act="quiznext" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">${qz.idx + 1 >= qz.questions.length ? 'عرض النتيجة' : 'التالي ←'}</button></div>`;
+      }
+      stage.innerHTML = `${header}<div class="mb-5">${body}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${opts}</div>${foot}`;
+    }
+
+    function quizPick(i) {
+      const qz = ui.quiz; if (!qz || qz.picked !== null || qz.done) return;
+      const q = qz.questions[qz.idx];
+      qz.picked = q.options[i];
+      if (qz.picked === q.answer) { qz.score++; state.xp += 5; saveState(); updateHeaderAndMetrics(); }
+      renderQuizView();
+    }
+    function quizNext() {
+      const qz = ui.quiz; if (!qz) return;
+      qz.picked = null; qz.idx++;
+      if (qz.idx >= qz.questions.length) { qz.done = true; showToast(`انتهت الجولة: ${qz.score}/${qz.questions.length}`, 'success'); }
+      renderQuizView();
+      if (!qz.done && qz.questions[qz.idx].type === 'listen') speakText(qz.questions[qz.idx].word.fr, 'fr-FR');
+    }
+
+    // ===================================================================
+    // 8. TAB 5 — FLASHCARDS ×3
+    // ===================================================================
+    function fcList() { return state.fcGroupId === 'all' ? getAllWords() : groupWords(state.fcGroupId); }
+    function renderFlashcardsView() {
+      populateGroupSelect($('fc-group-select'), state.fcGroupId, 'كل الكلمات (٢٠٠٠)');
+      const list = fcList();
+      const box = $('fc-container');
+      if (!list.length) { box.innerHTML = '<p class="text-center text-slate-500">لا توجد كلمات.</p>'; $('fc-counter-badge').textContent = '0 / 0'; return; }
+      state.fcIndex = Math.min(Math.max(0, state.fcIndex), list.length - 1);
+      const w = list[state.fcIndex];
+      const reps = state.repsMap[w.id] || 0;
+      const md = Boolean(state.masteredMap[w.id]);
+      $('fc-counter-badge').textContent = `${state.fcIndex + 1} / ${list.length}`;
+      const dots = [1, 2, 3].map((n) => `<span class="w-4 h-4 rounded-full ${reps >= n ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'} inline-block"></span>`).join('');
+      box.innerHTML = `
+      <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6 text-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-500"><span>#${esc(w.number)} • ${groupLabel(w)}</span><span>${(() => { const wr = state.writing.words[w.id], rv = state.review.words[w.id]; const p = [esc(w.pos)]; if (wr && wr.n) p.push(`✍️ ${wr.n} (✓${wr.a1 + wr.a2 + wr.a3} ✗${wr.f})`); if (rv && rv.count) p.push(`🔄 ${rv.count}`); return p.join(' • '); })()}</span></div>
+        <div class="ltr-center">
+          <h3 class="text-4xl sm:text-5xl font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</h3>
+          <p class="text-sm text-slate-500 mt-2">${esc(w.ipa || '')}</p>
+          ${w.pr ? `<p class="text-sm text-slate-500 mt-1" dir="rtl">${esc(w.pr)}${w.liaison ? ` • ربط: ${esc(w.liaison.letter)} ← [${esc(w.liaison.sound)}]` : ''}</p>` : ''}
+        </div>
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+          <button type="button" data-act="fcspeak" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black cursor-pointer ltr">🔊 Listen</button>
+          <button type="button" data-act="fcrep" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black cursor-pointer">🗣️ كررتها بصوت عالٍ</button>
+          <div class="flex items-center gap-1.5" aria-label="عدد التكرارات">${dots}</div>
+        </div>
+        <div>
+          ${ui.fcRevealed
+            ? `<div class="space-y-2"><p class="text-lg font-bold ltr text-slate-600 dark:text-slate-300">${esc(w.en)}</p><p class="text-2xl font-black">${esc(w.ar)}</p></div>`
+            : `<button type="button" data-act="fcreveal" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-sm font-bold cursor-pointer">👁️ إظهار المعنى</button>`}
+        </div>
+        ${ui.fcRevealed && w.examples && w.examples.length ? `<div class="space-y-2 text-start">${w.examples.map((x, i) => `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-100 dark:border-slate-800">
+            <button type="button" data-act="fcexspeak" data-i="${i}" class="ltr text-sm font-bold block w-full text-start cursor-pointer">🔊 ${esc(x.fr)}</button>
+            <p class="text-xs text-slate-500 ltr">${esc(x.en)}</p><p class="text-sm font-semibold">${esc(x.ar)}</p></div>`).join('')}</div>` : ''}
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" data-act="fcprev" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer">→ السابقة</button>
+          <button type="button" data-act="fcmaster" class="px-5 py-2.5 rounded-xl text-sm font-black cursor-pointer ${md ? 'bg-emerald-600 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'}">${md ? 'متقنة ✓' : 'متقنة ✓؟'}</button>
+          <button type="button" data-act="fcnext" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold cursor-pointer">التالية ←</button>
+        </div>
+      </article>`;
+    }
+    function fcStep(d) {
+      const n = fcList().length; if (!n) return;
+      state.fcIndex = (state.fcIndex + d + n) % n; ui.fcRevealed = false; saveState(); renderFlashcardsView();
+    }
+
+    // ===================================================================
+    // 9. TABS & GLOBAL RENDER
+    // ===================================================================
+    // ===================================================================
+    // 8b. TAB 6 — WRITING (LEVEL 1 WORDS, LEVEL 2 ROUNDS, LEVEL 3 TIMED)
+    // ===================================================================
+    const WR_LADDER = [50, 100, 200, 400];
+    const WR_POINTS = { 1: 3, 2: 2, 3: 1, 0: 0 };
+    let wr3FlashTimer = null;
+    let wr3PeekTimer = null;
+    let wr3ParInterval = null;
+
+    function wrClearTimers() {
+      if (wr3FlashTimer) { clearTimeout(wr3FlashTimer); wr3FlashTimer = null; }
+      if (wr3PeekTimer) { clearTimeout(wr3PeekTimer); wr3PeekTimer = null; }
+      if (wr3ParInterval) { clearInterval(wr3ParInterval); wr3ParInterval = null; }
+    }
+    function wrPool() { return getAllWords().filter((w) => state.masteredMap[w.id]); }
+    function wrNorm(s) {
+      return String(s == null ? '' : s).normalize('NFC').replace(/[’‘`´]/g, "'").toLowerCase().replace(/[.,!?;:«»"()]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function wrColorize(typed, target) {
+      const a = wrNorm(typed), b = wrNorm(target);
+      let html = '';
+      for (let i = 0; i < a.length; i++) {
+        const ok = a[i] === b[i];
+        html += `<span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} font-black">${esc(a[i] === ' ' ? '␣' : a[i])}</span>`;
+      }
+      return html || '—';
+    }
+    function wrColorizeWords(typed, target) {
+      const aw = wrNorm(typed).split(' ').filter(Boolean);
+      const bw = wrNorm(target).split(' ').filter(Boolean);
+      if (!aw.length) return '—';
+      const out = aw.map((w, i) => {
+        const ok = bw[i] === w || bw.includes(w);
+        return `<span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400 underline decoration-rose-400'} font-black">${esc(w)}</span>`;
+      }).join(' ');
+      const diff = bw.length - aw.length;
+      return out + (diff > 0 ? ` <span class="text-xs text-amber-600 font-bold">(ينقص ${diff} كلمة)</span>` : '');
+    }
+    function wrTraceOverlayHtml(typed, target) {
+      const t = wrNorm(typed), b = wrNorm(target);
+      let out = '';
+      for (let i = 0; i < b.length; i++) {
+        const ch = b[i] === ' ' ? ' ' : b[i];
+        if (i < t.length) {
+          const ok = t[i] === b[i];
+          out += `<span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/70 rounded'}">${esc(ch)}</span>`;
+        } else {
+          out += `<span class="text-slate-300 dark:text-slate-600">${esc(ch)}</span>`;
+        }
+      }
+      return out;
+    }
+
+    // ---- LEVEL 1: WORDS ----
+    function wrPick() {
+      const pool = wrPool(); if (!pool.length) return null;
+      const W = state.writing, t = W.tests, last = ui.wr && ui.wr.id;
+      const cand = pool.filter((w) => w.id !== last || pool.length === 1);
+      if (W.mode === 'standard') {
+        const due = cand.filter((w) => W.words[w.id] && W.words[w.id].due <= t);
+        if (due.length) {
+          due.sort((a, b) => (t - W.words[b.id].due) - (t - W.words[a.id].due));
+          const top = due.slice(0, 5);
+          return top[Math.floor(Math.random() * top.length)];
+        }
+        const fresh = shuffle(cand.filter((w) => !W.words[w.id]));
+        if (fresh.length) { fresh.sort((a, b) => (state.masteredMap[a.id] > state.masteredMap[b.id] ? 1 : state.masteredMap[a.id] < state.masteredMap[b.id] ? -1 : 0)); return fresh[0]; }
+        return cand.slice().sort((a, b) => W.words[a.id].due - W.words[b.id].due)[0];
+      }
+      return cand[Math.floor(Math.random() * cand.length)];
+    }
+    function wrNew() {
+      const w = wrPick();
+      ui.wr = w ? { id: w.id, attempt: 1, hidden: false, typed: '', fb: '', done: false, outcome: null, gap: 0, pts: 0, startMs: 0, elapsedMs: 0, typos: 0, isBest: false } : null;
+      if (ui.wr && state.writing.mode === 'dictation') speakText(w.fr, 'fr-FR');
+    }
+    function wrRecord(id, outcome) {
+      const W = state.writing;
+      const before = W.tests; W.tests++;
+      const r = W.words[id] || (W.words[id] = { n: 0, a1: 0, a2: 0, a3: 0, f: 0, box: 0, due: 0, last: 0, bestMs: 0 });
+      const early = r.n > 0 && r.due > before;
+      r.n++; r.last = W.tests;
+      if (outcome === 1) r.a1++; else if (outcome === 2) r.a2++; else if (outcome === 3) r.a3++; else r.f++;
+      let gap;
+      if (outcome === 0) { r.box = 0; gap = 10; r.due = W.tests + gap; }
+      else if (early) { gap = Math.max(0, r.due - W.tests); }
+      else if (outcome === 1) { r.box = Math.min(r.box + 1, 4); gap = WR_LADDER[r.box - 1]; r.due = W.tests + gap; }
+      else if (outcome === 2) { r.box = Math.max(r.box, 1); gap = 25; r.due = W.tests + gap; }
+      else { r.box = Math.max(r.box - 1, 0); gap = 15; r.due = W.tests + gap; }
+      let bonus = 0;
+      if (outcome > 0) { W.solved++; W.streak++; if (W.streak > W.best) W.best = W.streak; if (W.streak % 10 === 0) bonus = 10; } else { W.streak = 0; }
+      if (outcome === 1) W.first++;
+      const pts = WR_POINTS[outcome] + bonus;
+      W.pts += pts; state.xp += pts;
+      return { gap, pts, bonus };
+    }
+    function wrFinish(outcome) {
+      const r = ui.wr; if (!r || r.done) return;
+      const mode = state.writing.mode;
+      if (mode === 'standard') {
+        const info = wrRecord(r.id, outcome);
+        r.done = true; r.outcome = outcome; r.gap = info.gap; r.pts = info.pts;
+        if (info.bonus) showToast('🔥 ١٠ إجابات ناجحة متتالية: +10 نقاط!', 'success');
+      } else {
+        r.done = true; r.outcome = outcome; r.pts = 0; r.gap = 0;
+        if (mode === 'trace' && outcome > 0 && r.startMs) {
+          r.elapsedMs = Date.now() - r.startMs;
+          const rec = state.writing.words[r.id] || (state.writing.words[r.id] = { n: 0, a1: 0, a2: 0, a3: 0, f: 0, box: 0, due: 0, last: 0, bestMs: 0 });
+          if (!rec.bestMs || r.elapsedMs < rec.bestMs) { rec.bestMs = r.elapsedMs; r.isBest = true; }
+        }
+      }
+      saveState(); updateHeaderAndMetrics(); renderWritingView();
+    }
+    function wrCheck() {
+      const mode = state.writing.mode;
+      if (state.writing.level === 2) { wr2Check(); return; }
+      if (state.writing.level === 3) { wr3Check(); return; }
+      const r = ui.wr; if (!r || r.done) return;
+      if (mode === 'standard' && !r.hidden) return;
+      const inp = $('wr-input'); const typed = inp ? inp.value : '';
+      r.typed = typed;
+      if (!wrNorm(typed)) { showToast('اكتب الكلمة أولاً', 'info'); return; }
+      const w = getWordById(r.id); if (!w) return;
+      if (wrNorm(typed) === wrNorm(w.fr)) { wrFinish(r.attempt); return; }
+      if (mode === 'trace') { showToast('أكمل مطابقة الحروف بدقة', 'info'); return; }
+      if (r.attempt >= 3) { wrFinish(0); return; }
+      let fb = `<p class="text-sm font-bold text-rose-600 dark:text-rose-400">✗ ليست صحيحة — المحاولة ${r.attempt} من ٣</p><p class="ltr text-lg mt-1">${wrColorize(typed, w.fr)}</p>`;
+      if (r.attempt === 2) { const n = wrNorm(w.fr); fb += `<p class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-2 ltr">💡 ${esc(n.slice(0, 2))}${'•'.repeat(Math.max(0, n.length - 2))} (${n.length})</p>`; }
+      r.attempt++; r.fb = fb;
+      renderWritingView();
+    }
+    function wrFocus() { setTimeout(() => { const i = $('wr-input'); if (i) i.focus(); }, 60); }
+
+    // ---- LEVEL 2: 6,000 SENTENCES (DUOLINGO-STYLE PERSISTENT ROUNDS) ----
+    function wr2EligibleList(source) {
+      if (source === 'mastered') {
+        const m = SENTENCES_BY_LEN.filter((s) => state.masteredMap[s.wid]);
+        return m;
+      }
+      if (source === 'smart') {
+        const m = SENTENCES_BY_LEN.filter((s) => state.masteredMap[s.wid]);
+        const rest = SENTENCES_BY_LEN.filter((s) => !state.masteredMap[s.wid]);
+        return m.concat(rest);
+      }
+      return SENTENCES_BY_LEN;
+    }
+    function wr2GenerateNextRound() {
+      const W = state.writing;
+      const num = W.l2Rounds.length + 1;
+      const size = W.l2Size || 10;
+      const source = W.l2Source || 'smart';
+      const pool = wr2EligibleList(source);
+      if (!pool.length) return null;
+      const usedInPrev = new Set();
+      W.l2Rounds.forEach((r) => r.items.forEach((sid) => usedInPrev.add(sid)));
+
+      let items = [];
+      const isStarter = num <= 3;
+      if (isStarter) {
+        const starterPool = pool.filter((s) => !usedInPrev.has(s.sid) && s.len <= 24);
+        const fallbackPool = pool.filter((s) => !usedInPrev.has(s.sid));
+        items = (starterPool.length >= size ? starterPool : fallbackPool).slice(0, size).map((s) => s.sid);
+      } else {
+        const nFail = Math.round(size * 0.25);
+        const nOld = Math.round(size * 0.15);
+        const failed = pool.filter((s) => {
+          const rec = W.l2Sentences[s.sid];
+          return rec && rec.status === 'failed' && (rec.dueIdx <= W.l2DoneCount);
+        });
+        const old = shuffle(pool.filter((s) => W.l2Sentences[s.sid] && W.l2Sentences[s.sid].status === 'passed'));
+        const fresh = pool.filter((s) => !W.l2Sentences[s.sid] && !usedInPrev.has(s.sid));
+        const picked = new Set();
+        failed.slice(0, nFail).forEach((s) => { items.push(s.sid); picked.add(s.sid); });
+        old.slice(0, nOld).forEach((s) => { if (!picked.has(s.sid)) { items.push(s.sid); picked.add(s.sid); } });
+        for (let i = 0; i < fresh.length && items.length < size; i++) {
+          if (!picked.has(fresh[i].sid)) { items.push(fresh[i].sid); picked.add(fresh[i].sid); }
+        }
+        if (items.length < size) {
+          const extra = shuffle(pool);
+          for (let i = 0; i < extra.length && items.length < size; i++) {
+            if (!picked.has(extra[i].sid)) { items.push(extra[i].sid); picked.add(extra[i].sid); }
+          }
+        }
+      }
+      if (!items.length) return null;
+      const round = { id: 'r' + Date.now() + '_' + num, num, starter: isStarter, size, source, items, bestAcc: 0, tries: 0, done: false, lastAt: 0 };
+      W.l2Rounds.push(round);
+      saveState();
+      return round;
+    }
+    function wr2OpenRound(roundId) {
+      const round = state.writing.l2Rounds.find((r) => r.id === roundId);
+      if (!round) return;
+      ui.wr2 = { roundId: round.id, idx: 0, okCount: 0, hidden: false, attempt: 1, typed: '', fb: '', done: false, roundDone: false, startMs: 0, elapsedMs: 0 };
+      if (state.writing.mode === 'dictation') {
+        const s = SENTENCE_BY_ID.get(round.items[0]);
+        if (s) speakText(s.fr, 'fr-FR');
+      }
+      renderWritingView();
+    }
+    function wr2FinishSentence(ok) {
+      const r2 = ui.wr2; if (!r2 || r2.done) return;
+      const W = state.writing;
+      const round = W.l2Rounds.find((r) => r.id === r2.roundId); if (!round) return;
+      const sid = round.items[r2.idx];
+      r2.done = true; r2.ok = ok;
+      if (W.mode === 'standard') {
+        W.l2DoneCount++;
+        const rec = W.l2Sentences[sid] || { status: 'new', n: 0, f: 0, dueIdx: 0 };
+        rec.n++;
+        if (ok && r2.attempt === 1) { rec.status = 'passed'; r2.okCount++; state.xp += 4; }
+        else if (ok) { rec.status = 'failed'; rec.dueIdx = W.l2DoneCount + 10; r2.okCount++; state.xp += 2; }
+        else { rec.status = 'failed'; rec.f++; rec.dueIdx = W.l2DoneCount + 10; }
+        W.l2Sentences[sid] = rec;
+      } else {
+        if (ok) r2.okCount++;
+        if (W.mode === 'trace' && r2.startMs) r2.elapsedMs = Date.now() - r2.startMs;
+      }
+      saveState(); updateHeaderAndMetrics(); renderWritingView();
+    }
+    function wr2Next() {
+      const r2 = ui.wr2; if (!r2) return;
+      const W = state.writing;
+      const round = W.l2Rounds.find((r) => r.id === r2.roundId); if (!round) return;
+      if (r2.idx + 1 >= round.items.length) {
+        r2.roundDone = true;
+        if (W.mode === 'standard') {
+          const acc = Math.round((100 * r2.okCount) / round.items.length);
+          round.tries++; round.done = true; round.lastAt = Date.now();
+          if (acc > round.bestAcc) round.bestAcc = acc;
+          const completedCount = W.l2Rounds.filter((x) => x.done).length;
+          if (completedCount >= 5 && !W.l3Unlocked) { W.l3Unlocked = true; showToast('🎉 فتحت المستوى الثالث! (أتممت ٥ جولات)', 'success'); }
+          if (round.num === W.l2Rounds.length) wr2GenerateNextRound();
+          saveState();
+        }
+        renderWritingView();
+        return;
+      }
+      r2.idx++; r2.hidden = false; r2.attempt = 1; r2.typed = ''; r2.fb = ''; r2.done = false; r2.startMs = 0; r2.elapsedMs = 0;
+      if (W.mode === 'dictation') {
+        const s = SENTENCE_BY_ID.get(round.items[r2.idx]);
+        if (s) speakText(s.fr, 'fr-FR');
+      }
+      renderWritingView();
+    }
+    function wr2Check() {
+      const r2 = ui.wr2; if (!r2 || r2.done) return;
+      const W = state.writing;
+      if (W.mode === 'standard' && !r2.hidden) return;
+      const round = W.l2Rounds.find((r) => r.id === r2.roundId); if (!round) return;
+      const s = SENTENCE_BY_ID.get(round.items[r2.idx]); if (!s) return;
+      const inp = $('wr-input'); const typed = inp ? inp.value : '';
+      r2.typed = typed;
+      if (!wrNorm(typed)) { showToast('اكتب الجملة أولاً', 'info'); return; }
+      if (wrNorm(typed) === wrNorm(s.fr)) { wr2FinishSentence(true); return; }
+      if (W.mode === 'trace') { showToast('طابق الجملة بالكامل كما في السطر الشفاف', 'info'); return; }
+      if (r2.attempt >= 3) { wr2FinishSentence(false); return; }
+      r2.fb = `<p class="text-sm font-bold text-rose-600 dark:text-rose-400">✗ ليست مطابقة — المحاولة ${r2.attempt} من ٣</p><p class="ltr text-base mt-1 leading-relaxed">${wrColorizeWords(typed, s.fr)}</p>`;
+      r2.attempt++;
+      renderWritingView();
+    }
+
+    // ---- LEVEL 3: FLASH TIMER + PEEK + MINI PARAGRAPH ----
+    function wr3Pool() {
+      const W = state.writing;
+      const passed = Object.keys(W.l2Sentences).filter((sid) => W.l2Sentences[sid].status === 'passed').map((sid) => SENTENCE_BY_ID.get(sid)).filter(Boolean);
+      if (passed.length >= 5) return passed;
+      return SENTENCES_BY_LEN.slice(0, 120);
+    }
+    function wr3StartRound() {
+      wrClearTimers();
+      const W = state.writing;
+      const mode = W.l3Mode || 'flash';
+      let items = [];
+      if (mode === 'paragraph') {
+        const p = CURRICULUM.paragraphs[Math.floor(Math.random() * CURRICULUM.paragraphs.length)];
+        items = p.items.slice(0, 3).map((it) => `${it.wid}:0`).filter((sid) => SENTENCE_BY_ID.has(sid));
+        if (!items.length) items = shuffle(wr3Pool()).slice(0, 3).map((s) => s.sid);
+      } else {
+        items = shuffle(wr3Pool()).slice(0, 8).map((s) => s.sid);
+      }
+      ui.wr3 = { mode, items, idx: 0, phase: mode === 'peek' ? 'write' : 'view', peekOpen: false, peekUsed: false, attempt: 1, typed: '', fb: '', done: false, roundDone: false, okCount: 0, speedBonus: 0, writeStartMs: 0, parMs: 12000, flashLeftMs: 0 };
+      wr3BeginItem();
+      renderWritingView();
+    }
+    function wr3BeginItem() {
+      wrClearTimers();
+      const r3 = ui.wr3; if (!r3 || r3.roundDone) return;
+      const s = SENTENCE_BY_ID.get(r3.items[r3.idx]); if (!s) return;
+      const sp = state.writing.l3Speed || 'standard';
+      const perChar = sp === 'relaxed' ? 180 : sp === 'fast' ? 95 : 130;
+      const baseMs = sp === 'relaxed' ? 2200 : sp === 'fast' ? 1100 : 1600;
+      const flashMs = Math.min(8000, baseMs + s.len * perChar);
+      r3.parMs = Math.max(7000, s.len * 450);
+      r3.attempt = 1; r3.typed = ''; r3.fb = ''; r3.done = false; r3.peekUsed = false; r3.peekOpen = false;
+      if (r3.mode === 'peek') {
+        r3.phase = 'write'; r3.writeStartMs = Date.now();
+        speakText(s.fr, 'fr-FR');
+      } else {
+        r3.phase = 'view'; r3.flashLeftMs = flashMs;
+        wr3FlashTimer = setTimeout(() => {
+          if (ui.wr3 && ui.wr3.phase === 'view') {
+            ui.wr3.phase = 'write'; ui.wr3.writeStartMs = Date.now();
+            renderWritingView();
+          }
+        }, flashMs);
+      }
+    }
+    function wr3Check() {
+      const r3 = ui.wr3; if (!r3 || r3.done || r3.phase !== 'write') return;
+      const s = SENTENCE_BY_ID.get(r3.items[r3.idx]); if (!s) return;
+      const inp = $('wr-input'); const typed = inp ? inp.value : '';
+      r3.typed = typed;
+      if (!wrNorm(typed)) { showToast('اكتب الجملة أولاً', 'info'); return; }
+      if (wrNorm(typed) === wrNorm(s.fr)) {
+        wrClearTimers();
+        const elapsed = Date.now() - r3.writeStartMs;
+        const fastBonus = (!r3.peekUsed && elapsed <= r3.parMs) ? 3 : 0;
+        r3.done = true; r3.ok = true; r3.okCount++; r3.speedBonus += fastBonus;
+        const pts = (r3.attempt === 1 ? 5 : 3) + fastBonus;
+        state.writing.l3Pts += pts; state.xp += pts;
+        saveState(); updateHeaderAndMetrics(); renderWritingView();
+        return;
+      }
+      if (r3.attempt >= 3) {
+        wrClearTimers();
+        r3.done = true; r3.ok = false;
+        renderWritingView();
+        return;
+      }
+      r3.fb = `<p class="text-sm font-bold text-rose-600 dark:text-rose-400">✗ المحاولة ${r3.attempt} من ٣</p><p class="ltr text-base mt-1">${wrColorizeWords(typed, s.fr)}</p>`;
+      r3.attempt++;
+      renderWritingView();
+    }
+
+    // ---- SHARED RENDER FOR TAB 6 ----
+    function renderWritingView() {
+      const W = state.writing, pool = wrPool();
+      const lvl = W.level || 1;
+      const descs = {
+        1: 'المستوى ١: تدريب الكلمات المتقنة — التقييم الرسمي بالوضع القياسي، مع التتبع الشفاف والإملاء الصوتي كأداتي تدريب.',
+        2: 'المستوى ٢: مسار الـ ٦٠٠٠ جملة بجولات محفوظة (٦٠٪ جديدة / ٢٥٪ فاشلة / ١٥٪ قديمة).',
+        3: 'المستوى ٣: تحدي الذاكرة والسرعة (وميض مرن، نظرة خاطفة، وفقرة مصغّرة).'
+      };
+      $('wr-level-desc').textContent = descs[lvl];
+
+      const l2Completed = W.l2Rounds.filter((r) => r.done).length;
+      const l3Open = W.l3Unlocked || l2Completed >= 5;
+      $('wr-level-tabs').innerHTML = [
+        { id: 1, label: 'المستوى ١ • الكلمات' },
+        { id: 2, label: 'المستوى ٢ • الجمل (٦٠٠٠)' },
+        { id: 3, label: `المستوى ٣ • التحدي ${l3Open ? '⚡' : '🔒'}` }
+      ].map((t) => `<button type="button" data-act="wrlvl" data-val="${t.id}" class="px-3 py-2 rounded-xl cursor-pointer transition ${lvl === t.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${t.label}</button>`).join('');
+
+      const modes = [
+        { id: 'trace', label: '👻 تتبّع شفاف (تدريب)' },
+        { id: 'standard', label: '✍️ قياسي (تقييم رسمي)' },
+        { id: 'dictation', label: '🎧 إملاء صوتي (تدريب)' }
+      ];
+      let controlsHtml = '';
+      if (lvl === 1 || lvl === 2) {
+        controlsHtml = `<div class="flex flex-wrap items-center gap-1.5">${modes.map((m) => `<button type="button" data-act="wrmode" data-val="${m.id}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${W.mode === m.id ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${m.label}</button>`).join('')}</div>`;
+      }
+      if (lvl === 2) {
+        controlsHtml += `<div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <select id="wr2-size-sel" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 cursor-pointer"><option value="10" ${W.l2Size === 10 ? 'selected' : ''}>١٠ جمل / جولة</option><option value="20" ${W.l2Size === 20 ? 'selected' : ''}>٢٠ جملة / جولة</option></select>
+          <select id="wr2-src-sel" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 cursor-pointer"><option value="smart" ${W.l2Source === 'smart' ? 'selected' : ''}>ذكي: المتقنة أولاً ثم الكل</option><option value="mastered" ${W.l2Source === 'mastered' ? 'selected' : ''}>جمل المتقنة فقط</option><option value="all" ${W.l2Source === 'all' ? 'selected' : ''}>كل الـ ٦٠٠٠ جملة</option></select>
+        </div>`;
+      }
+      if (lvl === 3) {
+        controlsHtml = `<div class="flex flex-wrap items-center gap-1.5">
+          ${[{ id: 'flash', l: '⚡ الوميض المرن' }, { id: 'peek', l: '👁️ تذكّر + نظرة خاطفة' }, { id: 'paragraph', l: '📄 فقرة مصغّرة (٣ جمل)' }].map((m) => `<button type="button" data-act="wr3mode" data-val="${m.id}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${W.l3Mode === m.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${m.l}</button>`).join('')}
+        </div>
+        <div class="flex items-center gap-1.5 text-xs font-bold">
+          <span class="text-slate-500">السرعة:</span>
+          ${[{ id: 'relaxed', l: 'مريح' }, { id: 'standard', l: 'قياسي' }, { id: 'fast', l: 'سريع' }].map((s) => `<button type="button" data-act="wr3speed" data-val="${s.id}" class="px-2.5 py-1 rounded-lg cursor-pointer ${W.l3Speed === s.id ? 'bg-amber-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${s.l}</button>`).join('')}
+        </div>`;
+      }
+      $('wr-controls-bar').innerHTML = controlsHtml;
+
+      const tile = (label, val, sub) => `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-center"><p class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">${label}</p><p class="text-lg sm:text-xl font-black ltr text-indigo-700 dark:text-indigo-300">${val}</p>${sub ? `<p class="text-[10px] text-slate-400 ltr">${sub}</p>` : ''}</div>`;
+
+      // Bind level 2 selects if present
+      if ($('wr2-size-sel')) $('wr2-size-sel').onchange = (e) => { W.l2Size = Number(e.target.value) === 20 ? 20 : 10; saveState(); renderWritingView(); };
+      if ($('wr2-src-sel')) $('wr2-src-sel').onchange = (e) => { W.l2Source = e.target.value; saveState(); renderWritingView(); };
+
+      const stage = $('wr-stage'), sec = $('wr-secondary');
+
+      // ================= RENDER LEVEL 1 =================
+      if (lvl === 1) {
+        const acc = W.tests ? Math.round((100 * W.solved) / W.tests) : 0, first = W.tests ? Math.round((100 * W.first) / W.tests) : 0;
+        const newCnt = pool.filter((w) => !W.words[w.id]).length;
+        const dueCnt = pool.filter((w) => W.words[w.id] && W.words[w.id].due <= W.tests).length;
+        $('wr-stats').innerHTML = tile('الدقة (قياسي)', `${acc}%`, `${W.solved}/${W.tests}`) + tile('من أول مرة', `${first}%`, `${W.first}/${W.tests}`) +
+          tile('متتالية 🔥', W.streak, `الأفضل ${W.best}`) + tile('الاختبارات', W.tests, '') + tile('النقاط', W.pts, '') + tile('كلماتك', pool.length, `جديدة ${newCnt} • مستحقة ${dueCnt}`);
+
+        if (!pool.length) {
+          ui.wr = null;
+          stage.innerHTML = `<div class="text-center space-y-3 py-6"><p class="text-4xl">📝</p><h3 class="text-lg font-black">لا توجد كلمات متقنة بعد</h3><p class="text-sm text-slate-500">يعمل المستوى الأول على الكلمات التي أتقنتها فقط. حدّد بعض الكلمات كمتقنة ثم عد.</p><button type="button" data-act="wrgolist" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold cursor-pointer">الذهاب إلى قائمة الكلمات</button></div>`;
+          sec.innerHTML = ''; return;
+        }
+        if (!ui.wr || !getWordById(ui.wr.id)) wrNew();
+        const r = ui.wr, w = getWordById(r.id), rec = W.words[r.id] || {};
+        const cue = `<p class="text-2xl font-black">${esc(w.ar)}</p><p class="text-sm text-slate-500 ltr-center">${esc(w.en)}</p>`;
+        let body = '';
+        if (r.done) {
+          body = `<div class="text-center space-y-3">
+            <p class="text-5xl">${r.outcome > 0 ? '✅' : '❌'}</p>
+            <p class="text-base font-black ${r.outcome > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${W.mode === 'standard' ? (r.outcome === 1 ? 'ممتاز! من المحاولة الأولى' : r.outcome > 0 ? `صحيحة في المحاولة ${r.outcome}` : 'لم تنجح هذه المرة') + ` • +${r.pts} نقاط` : (W.mode === 'trace' ? `أكملت التتبّع في ${(r.elapsedMs / 1000).toFixed(2)} ث ${r.isBest ? '🏆 رقم قياسي جديد!' : ''}` : '✓ إجابة صوتية صحيحة (تدريب)')}</p>
+            <h3 class="text-4xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(w.fr)}</h3>
+            <p class="text-sm text-slate-500 ltr-center">${esc(w.ipa || '')}</p>${cue}
+            ${rec.n ? `<p class="text-xs text-slate-500">هذه الكلمة: اختُبرت ${rec.n} • من أول مرة ${rec.a1} • فشل ${rec.f}${rec.bestMs ? ` • أسرع تتبع ${(rec.bestMs / 1000).toFixed(2)}ث` : ''}</p>` : ''}
+            <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrnext" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">التالية ←</button></div></div>`;
+        } else if (W.mode === 'trace') {
+          body = `<div class="text-center space-y-4">
+            <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">وضع التتبّع الشفاف — اكتب فوق الحروف الشفافة بأسرع ما يمكن</p>
+            ${cue}
+            <div class="ltr-center text-3xl sm:text-4xl font-black tracking-wide py-2 select-none" id="wr-trace-guide">${wrTraceOverlayHtml(r.typed, w.fr)}</div>
+            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-emerald-400 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none" />
+            <div class="flex items-center justify-center gap-3 text-xs font-bold text-slate-500"><span id="wr-trace-timer" class="ltr">⏱️ 0.0s</span>${rec.bestMs ? `<span class="ltr">🏆 الأفضل: ${(rec.bestMs / 1000).toFixed(2)}s</span>` : ''}</div>
+            <div class="flex justify-center gap-2"><button type="button" data-act="wrspeak" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrnext" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">تخطي ←</button></div>
+          </div>`;
+        } else if (W.mode === 'dictation') {
+          body = `<div class="text-center space-y-4">
+            <p class="text-xs font-bold text-violet-600 dark:text-violet-400">🎧 وضع الإملاء الصوتي — استمع جيداً ثم اكتب الكلمة</p>
+            <div class="flex justify-center gap-2">
+              <button type="button" data-act="wrspeak" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer ltr">🔊 استماع</button>
+              <button type="button" data-act="wrspeak_slow" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer">🐢 بطيء</button>
+              <button type="button" data-act="wrdictcue" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'تلميح المعنى'}</button>
+            </div>
+            ${ui.wrDictShowCue ? cue : ''}
+            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none focus:border-indigo-500" />
+            <div class="min-h-[2.5rem]">${r.fb || ''}</div>
+            <div class="flex justify-center gap-2"><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">إظهار الحل</button></div>
+          </div>`;
+        } else if (!r.hidden) {
+          body = `<div class="text-center space-y-3">
+            <p class="text-xs font-bold text-slate-500">انظر إلى الكلمة جيداً ثم اضغط «إخفاء»</p>
+            <h3 class="text-4xl sm:text-5xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(w.fr)}</h3>
+            <p class="text-sm text-slate-500 ltr-center">${esc(w.ipa || '')}</p>${w.pr ? `<p class="text-sm text-slate-500">${esc(w.pr)}</p>` : ''}${cue}
+            <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrhide" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">🙈 إخفاء ثم اكتب</button></div></div>`;
+        } else {
+          const dots = [1, 2, 3].map((n) => `<span class="w-3.5 h-3.5 rounded-full inline-block ${n < r.attempt ? 'bg-rose-500' : n === r.attempt ? 'bg-indigo-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>`).join('');
+          body = `<div class="text-center space-y-4">
+            <p class="text-xs font-bold text-slate-500">اكتب الكلمة بالفرنسية كما حفظتها</p>${cue}
+            <div class="flex items-center justify-center gap-2"><span class="text-xs font-bold text-slate-500">المحاولة</span>${dots}</div>
+            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none focus:border-indigo-500" />
+            <div class="min-h-[3rem]">${r.fb || ''}</div>
+            <div class="flex flex-wrap items-center justify-center gap-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">لا أتذكرها</button></div></div>`;
+        }
+        stage.innerHTML = body;
+        if (!r.done && (W.mode !== 'standard' || r.hidden)) wrFocus();
+        if (W.mode === 'trace' && !r.done && $('wr-input')) {
+          const inp = $('wr-input');
+          inp.oninput = () => {
+            if (!r.startMs && inp.value.length) r.startMs = Date.now();
+            r.typed = inp.value;
+            const g = $('wr-trace-guide'); if (g) g.innerHTML = wrTraceOverlayHtml(r.typed, w.fr);
+            const tEl = $('wr-trace-timer'); if (tEl && r.startMs) tEl.textContent = `⏱️ ${((Date.now() - r.startMs) / 1000).toFixed(1)}s`;
+            if (wrNorm(r.typed) === wrNorm(w.fr)) wrFinish(1);
+          };
+        }
+
+        const q = base(ui.wrSearch.trim());
+        const tested = Object.keys(W.words).map((id) => ({ id, r: W.words[id], w: getWordById(id) })).filter((x) => x.w && (!q || base(`${x.w.fr} ${x.w.ar}`).includes(q)))
+          .sort((a, b) => (b.r.f / Math.max(1, b.r.n)) - (a.r.f / Math.max(1, a.r.n)) || b.r.n - a.r.n).slice(0, 30);
+        sec.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h3 class="text-base font-black">📊 سجل كلمات الكتابة (${Object.keys(W.words).length})</h3><input id="wr-word-search" type="search" value="${esc(ui.wrSearch)}" placeholder="بحث في السجل..." class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs" /></div>` +
+          (tested.length ? tested.map((x) => `<div class="flex items-center justify-between gap-3 py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"><div><span class="ltr inline-block font-black text-indigo-700 dark:text-indigo-400">${esc(x.w.fr)}</span> <span class="text-xs text-slate-500">${esc(x.w.ar)}</span></div><span class="text-xs font-bold text-slate-600 dark:text-slate-300">اختبار ${x.r.n} • <span class="text-emerald-600">✓${x.r.a1 + x.r.a2 + x.r.a3}</span> • <span class="text-rose-600">✗${x.r.f}</span>${x.r.bestMs ? ` • ${(x.r.bestMs / 1000).toFixed(1)}ث` : ''}</span></div>`).join('') : '<p class="text-sm text-slate-500">لا توجد نتائج مسجلة بعد.</p>');
+        if ($('wr-word-search')) $('wr-word-search').oninput = (e) => { ui.wrSearch = e.target.value; renderWritingView(); };
+        return;
+      }
+
+      // ================= RENDER LEVEL 2 =================
+      if (lvl === 2) {
+        if (!W.l2Rounds.length) wr2GenerateNextRound();
+        const passedCnt = Object.values(W.l2Sentences).filter((x) => x.status === 'passed').length;
+        const failedCnt = Object.values(W.l2Sentences).filter((x) => x.status === 'failed').length;
+        $('wr-stats').innerHTML = tile('الجولات المنجزة', l2Completed, `من ${W.l2Rounds.length} متاحة`) + tile('جمل مجتازة', passedCnt, 'من ٦٠٠٠') + tile('قيد المراجعة', failedCnt, 'تعود بعد ١٠') + tile('محاولات الجمل', W.l2DoneCount, '') + tile('طول الجولة', W.l2Size, 'جملة') + tile('المستوى ٣', l3Open ? 'مفتوح ⚡' : `${l2Completed}/5`, l3Open ? 'جاهز' : 'للمتقدم');
+
+        const r2 = ui.wr2;
+        if (!r2) {
+          stage.innerHTML = `<div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-black">🗺️ مسار الجولات المحفوظة</h3>
+              <button type="button" data-act="wr2newround" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer">+ جولة جديدة</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${W.l2Rounds.map((rd) => {
+                const stars = rd.done ? (rd.bestAcc >= 90 ? '⭐⭐⭐' : rd.bestAcc >= 70 ? '⭐⭐' : '⭐') : '🔓';
+                return `<div class="p-4 rounded-2xl border ${rd.done ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/30'} flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-black">جولة ${rd.num} ${rd.starter ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">تأسيسية</span>' : ''}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">${rd.items.length} جملة • ${rd.done ? `أفضل تقييم: ${rd.bestAcc}%` : 'لم تُنجز بعد'}</p>
+                  </div>
+                  <button type="button" data-act="wr2open" data-id="${esc(rd.id)}" class="px-3.5 py-2 rounded-xl ${rd.done ? 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700' : 'bg-indigo-600 text-white'} text-xs font-black cursor-pointer">${stars} ${rd.done ? 'إعادة' : 'ابدأ'}</button>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+          sec.innerHTML = '';
+          return;
+        }
+
+        const round = W.l2Rounds.find((r) => r.id === r2.roundId);
+        if (!round) { ui.wr2 = null; renderWritingView(); return; }
+        if (r2.roundDone) {
+          const acc = Math.round((100 * r2.okCount) / round.items.length);
+          stage.innerHTML = `<div class="text-center space-y-3 py-6">
+            <p class="text-5xl">${acc >= 80 ? '🏆' : '👏'}</p>
+            <h3 class="text-xl font-black">أنهيت الجولة ${round.num}!</h3>
+            <p class="text-sm text-slate-500">النتيجة: ${r2.okCount} من ${round.items.length} (${acc}%)${W.mode !== 'standard' ? ' • وضع تدريب جانبي' : ''}</p>
+            <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2exit" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">العودة للمسار</button><button type="button" data-act="wr2open" data-id="${esc(round.id)}" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">إعادة الجولة 🔄</button></div></div>`;
+          sec.innerHTML = ''; return;
+        }
+
+        const s = SENTENCE_BY_ID.get(round.items[r2.idx]);
+        const head = `<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800"><span class="text-xs font-black text-indigo-600">جولة ${round.num} • ${r2.idx + 1} / ${round.items.length}</span><button type="button" data-act="wr2exit" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">المسار ✕</button></div>`;
+        const sCue = `<p class="text-xl font-black">${esc(s.ar)}</p><p class="text-xs text-slate-500 ltr-center">${esc(s.en)}</p>`;
+        if (r2.done) {
+          stage.innerHTML = head + `<div class="text-center space-y-3"><p class="text-4xl">${r2.ok ? '✅' : '❌'}</p><h3 class="text-2xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s.fr)}</h3>${sCue}<div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2next" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">التالية ←</button></div></div>`;
+        } else if (W.mode === 'trace') {
+          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-emerald-600">تتبّع الجملة الشفافة</p>${sCue}<div id="wr-trace-guide" class="ltr-center text-xl sm:text-2xl font-black leading-relaxed select-none">${wrTraceOverlayHtml(r2.typed, s.fr)}</div><input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-emerald-400 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2next" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">تخطي ←</button></div></div>`;
+        } else if (W.mode === 'dictation') {
+          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-violet-600">🎧 إملاء صوتي للجملة</p><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer ltr">🔊 استماع</button><button type="button" data-act="wr2speak_slow" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer">🐢 بطيء</button><button type="button" data-act="wrdictcue" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'المعنى'}</button></div>${ui.wrDictShowCue ? sCue : ''}<input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="min-h-[2.5rem]">${r2.fb || ''}</div><div class="flex justify-center gap-2"><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">إظهار الحل</button></div></div>`;
+        } else if (!r2.hidden) {
+          stage.innerHTML = head + `<div class="text-center space-y-3"><p class="text-xs font-bold text-slate-500">اقرأ الجملة جيداً ثم اضغط «إخفاء»</p><h3 class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s.fr)}</h3>${sCue}<div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2hide" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">🙈 إخفاء ثم اكتب</button></div></div>`;
+        } else {
+          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-slate-500">المحاولة ${r2.attempt} من ٣</p>${sCue}<input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="min-h-[2.5rem]">${r2.fb || ''}</div><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">لا أتذكرها</button></div></div>`;
+        }
+        if (!r2.done && (W.mode !== 'standard' || r2.hidden)) wrFocus();
+        if (W.mode === 'trace' && !r2.done && $('wr-input')) {
+          const inp = $('wr-input');
+          inp.oninput = () => {
+            if (!r2.startMs && inp.value.length) r2.startMs = Date.now();
+            r2.typed = inp.value;
+            const g = $('wr-trace-guide'); if (g) g.innerHTML = wrTraceOverlayHtml(r2.typed, s.fr);
+            if (wrNorm(r2.typed) === wrNorm(s.fr)) wr2FinishSentence(true);
+          };
+        }
+        sec.innerHTML = '';
+        return;
+      }
+
+      // ================= RENDER LEVEL 3 =================
+      $('wr-stats').innerHTML = tile('جولات التحدي', W.l3RoundsDone, '') + tile('نقاط التحدي', W.l3Pts, '') + tile('جمل المستوى ٢', Object.values(W.l2Sentences).filter((x) => x.status === 'passed').length, 'متاحة للتحدي') + tile('السرعة', W.l3Speed, '') + tile('النمط', W.l3Mode, '') + tile('الحالة', l3Open ? 'مفتوح ⚡' : 'مقفل 🔒', '');
+      if (!l3Open) {
+        stage.innerHTML = `<div class="text-center space-y-3 py-6"><p class="text-4xl">🔒</p><h3 class="text-lg font-black">المستوى الثالث للمتقدمين</h3><p class="text-sm text-slate-500">يُفتح تلقائياً بعد إتمام ٥ جولات في المستوى الثاني (أتممت ${l2Completed} من ٥).</p><button type="button" data-act="wr3unlock" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-black cursor-pointer">فتح مبكر الآن (اختياري)</button></div>`;
+        sec.innerHTML = ''; return;
+      }
+      const r3 = ui.wr3;
+      if (!r3) {
+        stage.innerHTML = `<div class="text-center space-y-4 py-6"><p class="text-4xl">⚡</p><h3 class="text-lg font-black">مستعد لجولة تحدي؟</h3><p class="text-sm text-slate-500">الوميض المرن يخفي الجملة بعد ثوانٍ، ومؤقت الكتابة يمنحك مكافأة سرعة إضافية دون أن يُفشلك.</p><button type="button" data-act="wr3start" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">ابدأ جولة التحدي ⚡</button></div>`;
+        sec.innerHTML = ''; return;
+      }
+      if (r3.roundDone) {
+        stage.innerHTML = `<div class="text-center space-y-3 py-6"><p class="text-5xl">🔥</p><h3 class="text-xl font-black">أنهيت جولة التحدي!</h3><p class="text-sm text-slate-500">صحيحة: ${r3.okCount} من ${r3.items.length} • مكافأة السرعة: +${r3.speedBonus} XP</p><div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr3start" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">جولة جديدة ⚡</button></div></div>`;
+        sec.innerHTML = ''; return;
+      }
+      const s3 = SENTENCE_BY_ID.get(r3.items[r3.idx]);
+      const head3 = `<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800"><span class="text-xs font-black text-amber-600">تحدي ${r3.idx + 1} / ${r3.items.length}</span><button type="button" data-act="wr3exit" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">إنهاء ✕</button></div>`;
+      if (r3.done) {
+        stage.innerHTML = head3 + `<div class="text-center space-y-3"><p class="text-4xl">${r3.ok ? '✅' : '❌'}</p><h3 class="text-2xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s3.fr)}</h3><p class="text-lg font-bold">${esc(s3.ar)}</p><button type="button" data-act="wr3next" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">التالية ←</button></div>`;
+      } else if (r3.phase === 'view') {
+        stage.innerHTML = head3 + `<div class="text-center space-y-4"><p class="text-xs font-bold text-amber-600">⏱️ ركّز! ستختفي الجملة تلقائياً خلال ${(r3.flashLeftMs / 1000).toFixed(1)} ث</p><h3 class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s3.fr)}</h3><p class="text-lg font-bold">${esc(s3.ar)}</p><button type="button" data-act="wr3skipview" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">جاهز للكتابة الآن ←</button></div>`;
+      } else {
+        stage.innerHTML = head3 + `<div class="text-center space-y-4">
+          <p class="text-lg font-black">${esc(s3.ar)}</p>
+          ${r3.peekOpen ? `<p class="text-xl font-black text-amber-600 ltr-center">${esc(s3.fr)}</p>` : ''}
+          <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r3.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-indigo-400 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" />
+          <div class="min-h-[2rem]">${r3.fb || ''}</div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" data-act="wr3speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button>
+            ${r3.mode === 'peek' ? `<button type="button" data-act="wr3peek" class="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-black cursor-pointer">👁️ نظرة خاطفة (٢ث)</button>` : ''}
+            <button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button>
+          </div></div>`;
+        wrFocus();
+      }
+      sec.innerHTML = '';
+    }
+
+    const TABS = ['list', 'progress', 'paragraphs', 'quiz', 'flashcards', 'writing'];
+    function switchTab(tab) {
+      state.activeTab = TABS.includes(tab) ? tab : 'list';
+      TABS.forEach((t) => {
+        const view = $('view-' + t);
+        if (view) {
+          view.classList.toggle('hidden', t !== state.activeTab);
+          if (t === state.activeTab) { view.classList.remove('view-anim'); void view.offsetWidth; view.classList.add('view-anim'); }
+        }
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = 'nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ' +
+          (active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+      });
+      document.querySelectorAll('.bottom-tab').forEach((btn) => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = 'bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold cursor-pointer ' +
+          (active ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50' : 'text-slate-500 dark:text-slate-400');
+      });
+      saveState();
+      refreshAllUI();
+    }
+    function renderAccountCard() {
+      const card = $('account-card'); if (!card) return;
+      const u = ui.authUser;
+      const syncTxt = ui.lastSyncAt ? new Date(ui.lastSyncAt).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }) : 'متصل';
+      if (u) {
+        const name = u.displayName || (u.email ? u.email.split('@')[0] : 'مستخدم');
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" class="w-11 h-11 rounded-full border border-indigo-200 shrink-0" />` : `<div class="w-11 h-11 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black shrink-0">${esc(name[0] || 'U')}</div>`}
+              <div class="min-w-0">
+                <p class="text-sm font-black text-slate-900 dark:text-white truncate">${esc(name)}</p>
+                <p class="text-xs text-slate-500 ltr truncate">${esc(u.email || '')}</p>
+                <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">☁️ المزامنة مفعّلة (${esc(syncTxt)})</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="acct-sync-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">☁️ مزامنة الآن</button>
+            <button type="button" id="acct-signout-btn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold cursor-pointer">تسجيل الخروج</button>
+          </div>`;
+        $('acct-sync-btn').onclick = () => { if (typeof window.dftSyncNow === 'function') window.dftSyncNow(state); };
+        $('acct-signout-btn').onclick = () => { if (typeof window.dftSignOut === 'function') window.dftSignOut(); };
+      } else {
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-black text-slate-900 dark:text-white">حفظ التقدم في السحابة</p>
+              <p class="text-xs text-slate-500 mt-0.5">سجّل دخولك بحساب Google لمزامنة كلماتك وجولاتك بين الأجهزة.</p>
+            </div>
+            <button type="button" id="acct-signin-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black cursor-pointer">دخول بـ Google</button>
+          </div>`;
+        $('acct-signin-btn').onclick = () => {
+          if (typeof window.dftSignIn === 'function') window.dftSignIn();
+          else showToast('تعذر تحميل خدمات Google. تحقق من الاتصال.', 'info');
+        };
+      }
+    }
+    function refreshAllUI() {
+      updateHeaderAndMetrics();
+      try {
+        const t = state.activeTab;
+        if (t === 'list') renderWordListView();
+        else if (t === 'progress') renderProgressCalendarView();
+        else if (t === 'paragraphs') renderParagraphsView();
+        else if (t === 'quiz') renderQuizView();
+        else if (t === 'flashcards') renderFlashcardsView();
+        else if (t === 'writing') renderWritingView();
+      } catch (e) { console.error(e); showToast('حدث خطأ أثناء العرض. أعد تحميل الصفحة.', 'error'); }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      $('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // ===================================================================
+    // 10. NOTIFICATIONS, CALENDAR REMINDERS, PWA
+    // ===================================================================
+    let swReg = null;
+    function updateNotificationStatusText() {
+      const el = $('notif-status-text');
+      if (!('Notification' in window)) { el.textContent = 'متصفحك لا يدعم الإشعارات. استخدم «تقويم جوجل» أو ملف .ics للتذكير.'; return; }
+      if (Notification.permission === 'granted' && state.notifEnabled) el.textContent = `✓ الإشعارات مفعّلة — تذكير يومي الساعة ${state.reminderTime} (يعمل أفضل بعد تثبيت التطبيق).`;
+      else if (Notification.permission === 'denied') el.textContent = '⚠️ الإشعارات محظورة من إعدادات المتصفح. فعّلها من أيقونة القفل بجانب الرابط أو استخدم التقويم.';
+      else el.textContent = 'اضغط «تفعيل الإشعارات» ثم ثبّت التطبيق. للتذكير المضمون حتى والتطبيق مغلق استخدم التقويم.';
+    }
+    function settingsPayload() {
+      const today = getTodayDateStr();
+      return { enabled: Boolean(state.notifEnabled), time: state.reminderTime, goal: DAILY_GOAL, todayCount: getWordsMasteredOnDate(today).length, todayStr: today, streak: calculateStreak(), lastNotified: state.lastNotifDate };
+    }
+    function syncSettingsToSW() {
+      try {
+        const target = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swReg && swReg.active);
+        if (target) target.postMessage({ type: 'SETTINGS', payload: settingsPayload() });
+      } catch (e) {}
+    }
+    async function showNotif(title, body) {
+      const opts = { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'dft-daily', data: { url: './index.html' } };
+      try {
+        if (swReg && swReg.showNotification) { await swReg.showNotification(title, opts); return true; }
+        if ('Notification' in window && Notification.permission === 'granted') { new Notification(title, opts); return true; }
+      } catch (e) { console.error(e); }
+      return false;
+    }
+    function checkReminder() {
+      if (!state.notifEnabled || !('Notification' in window) || Notification.permission !== 'granted') return;
+      const now = new Date(), today = getTodayDateStr();
+      if (state.lastNotifDate === today) return;
+      const [h, m] = state.reminderTime.split(':').map(Number);
+      const due = new Date(); due.setHours(h, m, 0, 0);
+      if (now < due) return;
+      const n = getWordsMasteredOnDate(today).length;
+      if (n >= DAILY_GOAL) { state.lastNotifDate = today; saveState(); return; }
+      const streak = calculateStreak();
+      showNotif('وقت مراجعة الفرنسية 🇫🇷', streak ? `سلسلتك ${streak} يوماً 🔥 — أنجزت ${n}/${DAILY_GOAL} اليوم.` : `أنجزت ${n}/${DAILY_GOAL} اليوم. ابدأ الآن!`).then((ok) => { if (ok) { state.lastNotifDate = today; saveState(); syncSettingsToSW(); } });
+    }
+    async function enableNotifications() {
+      if (!('Notification' in window)) { showToast('متصفحك لا يدعم الإشعارات.', 'error'); return; }
+      try {
+        const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+        if (perm !== 'granted') { showToast('لم يتم منح إذن الإشعارات.', 'error'); updateNotificationStatusText(); return; }
+        state.notifEnabled = true; state.reminderTime = $('reminder-time-input').value || state.reminderTime; saveState();
+        if (swReg && 'periodicSync' in swReg) { try { await swReg.periodicSync.register('dft-daily', { minInterval: 12 * 60 * 60 * 1000 }); } catch (e) {} }
+        syncSettingsToSW(); updateNotificationStatusText(); checkReminder();
+        showToast('✓ تم تفعيل الإشعارات اليومية', 'success');
+      } catch (e) { showToast('تعذر تفعيل الإشعارات.', 'error'); }
+    }
+    function reminderParts() {
+      const [h, m] = (state.reminderTime || '20:00').split(':').map(Number);
+      const first = new Date(); first.setHours(h, m, 0, 0);
+      if (first < new Date()) first.setDate(first.getDate() + 1);
+      const end = new Date(first.getTime() + 15 * 60000);
+      const fmt = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+      return { start: fmt(first), end: fmt(end) };
+    }
+    const REMINDER_TITLE = 'مراجعة الفرنسية 🇫🇷 — ٢٠ كلمة اليوم';
+    const REMINDER_DESC = 'افتح قاموس الفرنسية الثلاثي وأتقن ٢٠ كلمة للحفاظ على سلسلتك اليومية.';
+    function openGoogleCalendar() {
+      const p = reminderParts();
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(REMINDER_TITLE)}&details=${encodeURIComponent(REMINDER_DESC)}&dates=${p.start}/${p.end}&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}`;
+      window.open(url, '_blank', 'noopener');
+    }
+    function downloadIcs() {
+      const p = reminderParts();
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DFT2000//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+        `UID:dft2000-daily-${Date.now()}@local`, `DTSTAMP:${stamp}`, `DTSTART:${p.start}`, `DTEND:${p.end}`, 'RRULE:FREQ=DAILY',
+        `SUMMARY:${REMINDER_TITLE}`, `DESCRIPTION:${REMINDER_DESC}`, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', `DESCRIPTION:${REMINDER_TITLE}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'french-daily-reminder.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast('📆 افتح الملف لإضافة التذكير اليومي لتقويمك', 'success');
+    }
+
+    let deferredInstall = null;
+    function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+    function setupPwa() {
+      if (isStandalone()) $('install-app-btn').classList.add('hidden');
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('install-app-btn').classList.remove('hidden'); });
+      window.addEventListener('appinstalled', () => { deferredInstall = null; $('install-app-btn').classList.add('hidden'); showToast('✓ تم تثبيت التطبيق', 'success'); });
+      $('install-app-btn').onclick = async () => {
+        if (deferredInstall) {
+          deferredInstall.prompt();
+          try { await deferredInstall.userChoice; } catch (e) {}
+          deferredInstall = null;
+        } else {
+          showToast('من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» (آيفون: زر المشاركة ثم إضافة إلى الشاشة الرئيسية). يتطلب فتح الموقع عبر https.', 'info');
+        }
+      };
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        navigator.serviceWorker.register('sw.js').then((reg) => { swReg = reg; return navigator.serviceWorker.ready; })
+          .then((reg) => { swReg = reg; syncSettingsToSW(); }).catch((e) => console.warn('SW registration failed', e));
+      }
+    }
+
+    // ===================================================================
+    // 11. EXPORT / IMPORT, ADD WORD, GEMINI
+    // ===================================================================
+    function exportProgress() {
+      const payload = JSON.stringify({ v: 4, masteredMap: state.masteredMap, bonusDates: state.bonusDates, xp: state.xp, repsMap: state.repsMap, customWords: state.customWords, reminderTime: state.reminderTime, writing: state.writing });
+      const fallback = () => { $('import-box').classList.remove('hidden'); $('import-textarea').value = payload; $('import-textarea').select(); showToast('انسخ الرمز يدوياً من الصندوق أدناه', 'info'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(payload).then(() => showToast('📋 تم نسخ رمز التقدم', 'success')).catch(fallback);
+      else fallback();
+    }
+    function importProgress() {
+      try {
+        const raw = JSON.parse($('import-textarea').value.trim());
+        if (!raw || typeof raw !== 'object' || !raw.masteredMap) throw new Error('bad');
+        const clean = sanitizeState(Object.assign({}, defaultState, raw));
+        state.masteredMap = clean.masteredMap; state.repsMap = clean.repsMap; state.bonusDates = clean.bonusDates;
+        state.xp = clean.xp; state.customWords = clean.customWords; state.reminderTime = clean.reminderTime; state.writing = clean.writing; state.review = clean.review;
+        saveState(); $('import-box').classList.add('hidden'); $('import-textarea').value = '';
+        showToast('✓ تم استيراد التقدم بنجاح', 'success'); refreshAllUI();
+      } catch (e) { showToast('رمز غير صالح. تأكد من نسخه كاملاً.', 'error'); }
+    }
+
+    function openAddModal() {
+      $('new-word-group').innerHTML = '<option value="custom">مخصصة (خارج المحاور)</option>' + CURRICULUM.groups.map((g) => `<option value="${g.id}">${esc(g.title)}</option>`).join('');
+      $('gemini-key-input').value = state.geminiApiKey || '';
+      ui.pendingExamples = [];
+      $('add-word-modal').classList.remove('hidden');
+    }
+    function closeAddModal() { $('add-word-modal').classList.add('hidden'); }
+
+    function submitNewWord(ev) {
+      ev.preventDefault();
+      const fr = $('new-word-fr').value.trim(), ar = $('new-word-ar').value.trim(), en = $('new-word-en').value.trim();
+      if (!fr || !ar || !en) return;
+      if (getAllWords().some((w) => base(w.fr) === base(fr))) { showToast('هذه الكلمة موجودة مسبقاً في القاموس.', 'error'); return; }
+      const gid = $('new-word-group').value;
+      state.customWords.push({
+        id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), n: 0, number: '+', family: 'custom',
+        group: GROUP_BY_ID.has(gid) ? gid : 'custom', fr, en, ar, ipa: $('new-word-ipa').value.trim(), pr: '', liaison: null,
+        pos: $('new-word-pos').value.trim() || 'مخصصة', note: $('new-word-comp').value.trim(), lemma: DFT_CORE.lemmaOf(fr), verb: /^to\s/i.test(en),
+        examples: ui.pendingExamples.slice(0, 3)
+      });
+      saveState(); $('manual-word-form').reset(); ui.pendingExamples = []; closeAddModal();
+      showToast(`✓ تمت إضافة "${fr}"`, 'success'); refreshAllUI();
+    }
+
+    async function generateWithGemini() {
+      const key = $('gemini-key-input').value.trim(), topic = $('gemini-topic-input').value.trim();
+      if (!key || !topic) { showToast('أدخل المفتاح والكلمة/الموضوع أولاً.', 'error'); return; }
+      state.geminiApiKey = key; saveState();
+      const btn = $('gemini-generate-btn'); btn.disabled = true; btn.textContent = '...';
+      try {
+        const prompt = `Give one useful French vocabulary entry related to: "${topic}". Reply ONLY with JSON (no markdown): {"fr":"","ipa":"/.../","en":"","ar":"","pos":"Arabic grammatical label","note":"short Arabic note comparing French vs English usage","examples":[{"fr":"","en":"","ar":""},{"fr":"","en":"","ar":""},{"fr":"","en":"","ar":""}]}. The 3 examples must be natural, real-life sentences using the word.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const text = (((data.candidates || [])[0] || {}).content || {}).parts;
+        const raw = (text || []).map((p) => p.text || '').join('').replace(/```json|```/g, '').trim();
+        const j = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+        $('new-word-fr').value = j.fr || ''; $('new-word-ipa').value = j.ipa || ''; $('new-word-en').value = j.en || '';
+        $('new-word-ar').value = j.ar || ''; $('new-word-pos').value = j.pos || ''; $('new-word-comp').value = j.note || '';
+        ui.pendingExamples = Array.isArray(j.examples) ? j.examples.filter((x) => x && x.fr).map((x) => ({ fr: String(x.fr), en: String(x.en || ''), ar: String(x.ar || '') })) : [];
+        showToast('✨ تم التوليد — راجع الحقول ثم احفظ', 'success');
+      } catch (e) { showToast('فشل التوليد. تحقق من المفتاح والاتصال.', 'error'); }
+      finally { btn.disabled = false; btn.textContent = 'توليد كلمة'; }
+    }
+
+    // ===================================================================
+    // 12. EVENTS (delegated)
+    // ===================================================================
+    document.addEventListener('click', (ev) => {
+      const el = ev.target.closest('[data-act]');
+      if (!el) return;
+      const act = el.dataset.act, id = el.dataset.id, w = id ? getWordById(id) : null;
+      switch (act) {
+        case 'master': toggleMasterWord(id); break;
+        case 'speakfr': if (w) speakText(w.fr, 'fr-FR'); break;
+        case 'speaken': if (w) speakText(w.en, 'en-US'); break;
+        case 'speakex': if (w && w.examples[+el.dataset.i]) speakText(w.examples[+el.dataset.i].fr, 'fr-FR'); break;
+        case 'openfc': { const idx = getAllWords().findIndex((x) => x.id === id); state.fcGroupId = 'all'; state.fcIndex = Math.max(0, idx); ui.fcRevealed = false; switchTab('flashcards'); break; }
+        case 'tok': openInspector(id); break;
+        case 'readpara': { const p = CURRICULUM.paragraphs.find((x) => x.id === id); if (p) speakQueue(p.items.map((i) => i.fr), 'fr-FR'); break; }
+        case 'paraquiz': state.quizGroupId = id; ui.quiz = null; switchTab('quiz'); break;
+        case 'quizpick': quizPick(+el.dataset.i); break;
+        case 'quiznext': quizNext(); break;
+        case 'quizagain': ui.quiz = null; renderQuizView(); break;
+        case 'quizspeak': if (ui.quiz && !ui.quiz.done) speakText(ui.quiz.questions[ui.quiz.idx].word.fr, 'fr-FR'); break;
+        case 'fcspeak': { const l = fcList(); if (l[state.fcIndex]) speakText(l[state.fcIndex].fr, 'fr-FR'); break; }
+        case 'fcexspeak': { const l = fcList(), x = l[state.fcIndex]; if (x && x.examples[+el.dataset.i]) speakText(x.examples[+el.dataset.i].fr, 'fr-FR'); break; }
+        case 'fcreveal': ui.fcRevealed = true; renderFlashcardsView(); break;
+        case 'fcrep': {
+          const l = fcList(), x = l[state.fcIndex]; if (!x) break;
+          const n = Math.min(3, (state.repsMap[x.id] || 0) + 1); state.repsMap[x.id] = n; saveState();
+          if (n === 3) { showToast('✓ كررتها ٣ مرات! اضغط «متقنة» إن حفظتها.', 'success'); }
+          renderFlashcardsView(); break;
+        }
+        case 'fcmaster': { const l = fcList(), x = l[state.fcIndex]; if (x) toggleMasterWord(x.id); break; }
+        case 'fcprev': fcStep(-1); break;
+        case 'fcnext': fcStep(1); break;
+        case 'wrhide': if (ui.wr) { ui.wr.hidden = true; renderWritingView(); } break;
+        case 'wrcheck': wrCheck(); break;
+        case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR'); break; }
+        case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR', 0.65); break; }
+        case 'wrdictcue': ui.wrDictShowCue = !ui.wrDictShowCue; renderWritingView(); break;
+        case 'wrgiveup': if (ui.wr && !ui.wr.done) wrFinish(0); break;
+        case 'wrnext': wrNew(); renderWritingView(); break;
+        case 'wrgolist': switchTab('list'); break;
+        case 'wrlvl': wrClearTimers(); state.writing.level = Number(el.dataset.val) || 1; saveState(); renderWritingView(); break;
+        case 'wrmode': state.writing.mode = el.dataset.val; if (state.writing.level === 1) wrNew(); saveState(); renderWritingView(); break;
+        case 'wr2newround': { const nr = wr2GenerateNextRound(); if (nr) wr2OpenRound(nr.id); else showToast('لا توجد جمل متاحة لهذا الفلتر.', 'info'); break; }
+        case 'wr2open': wr2OpenRound(el.dataset.id); break;
+        case 'wr2exit': ui.wr2 = null; renderWritingView(); break;
+        case 'wr2hide': if (ui.wr2) { ui.wr2.hidden = true; renderWritingView(); } break;
+        case 'wr2giveup': if (ui.wr2 && !ui.wr2.done) wr2FinishSentence(false); break;
+        case 'wr2next': wr2Next(); break;
+        case 'wr2speak': case 'wr2speak_slow': {
+          const rd = ui.wr2 && state.writing.l2Rounds.find((r) => r.id === ui.wr2.roundId);
+          const s = rd && SENTENCE_BY_ID.get(rd.items[ui.wr2.idx]);
+          if (s) speakText(s.fr, 'fr-FR', act === 'wr2speak_slow' ? 0.65 : 0.9);
+          break;
+        }
+        case 'wr3unlock': state.writing.l3Unlocked = true; saveState(); renderWritingView(); break;
+        case 'wr3mode': state.writing.l3Mode = el.dataset.val; saveState(); renderWritingView(); break;
+        case 'wr3speed': state.writing.l3Speed = el.dataset.val; saveState(); renderWritingView(); break;
+        case 'wr3start': wr3StartRound(); break;
+        case 'wr3exit': wrClearTimers(); ui.wr3 = null; renderWritingView(); break;
+        case 'wr3skipview': if (ui.wr3 && ui.wr3.phase === 'view') { wrClearTimers(); ui.wr3.phase = 'write'; ui.wr3.writeStartMs = Date.now(); renderWritingView(); } break;
+        case 'wr3speak': { const s = ui.wr3 && SENTENCE_BY_ID.get(ui.wr3.items[ui.wr3.idx]); if (s) speakText(s.fr, 'fr-FR'); break; }
+        case 'wr3peek': if (ui.wr3 && !ui.wr3.peekOpen) { ui.wr3.peekOpen = true; ui.wr3.peekUsed = true; renderWritingView(); wr3PeekTimer = setTimeout(() => { if (ui.wr3) { ui.wr3.peekOpen = false; renderWritingView(); } }, 2000); } break;
+        case 'wr3next': if (ui.wr3) { if (ui.wr3.idx + 1 >= ui.wr3.items.length) { ui.wr3.roundDone = true; state.writing.l3RoundsDone++; saveState(); renderWritingView(); } else { ui.wr3.idx++; wr3BeginItem(); renderWritingView(); } } break;
+        case 'revstyle': ui.revStyle = el.dataset.val; renderProgressCalendarView(); break;
+        case 'revstart': startReviewSession(el.dataset.src, ui.revStyle); break;
+        case 'revclose': ui.rev = null; renderProgressCalendarView(); break;
+        case 'revreveal': if (ui.rev) { ui.rev.revealed = true; renderProgressCalendarView(); } break;
+        case 'revrecall': if (ui.rev) {
+          const ok = el.dataset.ok === '1';
+          const wid = ui.rev.queue[ui.rev.idx];
+          recordWordReview(wid, ok);
+          if (ok) ui.rev.okIds.push(wid); else { ui.rev.badIds.push(wid); ui.rev.queue.push(wid); }
+          ui.rev.idx++; ui.rev.revealed = false;
+          if (ui.rev.idx >= ui.rev.queue.length) finishReviewSession(); else { saveState(); renderProgressCalendarView(); }
+        } break;
+        case 'revchoice': if (ui.rev && ui.rev.choicePicked === null) {
+          const i = +el.dataset.i, wid = ui.rev.queue[ui.rev.idx], ww = getWordById(wid);
+          ui.rev.choicePicked = i;
+          const ok = ww && ui.rev.choiceOpts[i] === ww.ar;
+          recordWordReview(wid, ok);
+          if (ok) ui.rev.okIds.push(wid); else ui.rev.badIds.push(wid);
+          renderProgressCalendarView();
+          setTimeout(() => { if (ui.rev) { ui.rev.idx++; prepareChoiceQuestion(); renderProgressCalendarView(); } }, 650);
+        } break;
+        case 'revmatch': if (ui.rev && ui.rev.matchBatch) {
+          const b = ui.rev.matchBatch, side = el.dataset.side, mid = el.dataset.id;
+          b.wrongPair = null;
+          if (side === 'l') b.selLeft = (b.selLeft === mid ? null : mid); else b.selRight = (b.selRight === mid ? null : mid);
+          if (b.selLeft && b.selRight) {
+            if (b.selLeft === b.selRight) {
+              b.matched[b.selLeft] = true;
+              const ww = getWordById(b.selLeft); if (ww) speakText(ww.fr, 'fr-FR');
+              recordWordReview(b.selLeft, true); ui.rev.okIds.push(b.selLeft);
+              b.selLeft = null; b.selRight = null;
+              if (Object.keys(b.matched).length >= b.left.length) {
+                ui.rev.idx += b.left.length;
+                setTimeout(() => { if (ui.rev) { prepareMatchBatch(); renderProgressCalendarView(); } }, 350);
+              }
+            } else {
+              b.wrongPair = { l: b.selLeft, r: b.selRight };
+              b.selLeft = null; b.selRight = null;
+            }
+          }
+          renderProgressCalendarView();
+        } break;
+      }
+    });
+
+    document.querySelectorAll('.nav-tab, .bottom-tab').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+    $('open-settings-btn').onclick = () => { renderAccountCard(); updateNotificationStatusText(); $('settings-modal').classList.remove('hidden'); };
+    $('close-settings-btn').onclick = () => $('settings-modal').classList.add('hidden');
+    $('settings-modal').addEventListener('click', (e) => { if (e.target === $('settings-modal')) $('settings-modal').classList.add('hidden'); });
+    $('theme-toggle-btn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
+
+    let searchTimer = null;
+    $('search-input').oninput = (e) => { clearTimeout(searchTimer); const v = e.target.value; searchTimer = setTimeout(() => { state.searchQuery = v; state.listPage = 1; saveState(); renderWordListView(); }, 150); };
+    $('group-select-dropdown').onchange = (e) => { state.selectedGroup = e.target.value; state.listPage = 1; saveState(); renderWordListView(); };
+    $('status-filter').onchange = (e) => { state.statusFilter = e.target.value; state.listPage = 1; saveState(); renderWordListView(); };
+    $('reset-filters-btn').onclick = () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.statusFilter = 'all'; state.searchQuery = ''; state.listPage = 1; saveState(); renderWordListView(); };
+
+    $('cal-prev-month').onclick = () => { state.calendarMonth--; if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; } saveState(); renderProgressCalendarView(); };
+    $('cal-next-month').onclick = () => { state.calendarMonth++; if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; } saveState(); renderProgressCalendarView(); };
+    $('export-progress-btn').onclick = exportProgress;
+    $('import-progress-toggle-btn').onclick = () => $('import-box').classList.toggle('hidden');
+    $('confirm-import-btn').onclick = importProgress;
+    $('reminder-time-input').onchange = (e) => { if (e.target.value) { state.reminderTime = e.target.value; state.lastNotifDate = ''; saveState(); syncSettingsToSW(); updateNotificationStatusText(); } };
+    $('enable-notif-btn').onclick = enableNotifications;
+    $('test-notif-btn').onclick = async () => {
+      if (!('Notification' in window)) { showToast('متصفحك لا يدعم الإشعارات.', 'error'); return; }
+      if (Notification.permission !== 'granted') { await enableNotifications(); if (Notification.permission !== 'granted') return; }
+      const ok = await showNotif('تجربة الإشعار 🔔', 'الإشعارات تعمل بنجاح!');
+      if (!ok) showToast('تعذر عرض الإشعار.', 'error');
+    };
+    $('gcal-btn').onclick = openGoogleCalendar;
+    $('ics-btn').onclick = downloadIcs;
+
+    $('para-family-filter').onchange = (e) => { state.paraFamily = e.target.value; state.paraPage = 1; saveState(); renderParagraphsView(); };
+    $('insp-speak-btn').onclick = () => { const w = getWordById(ui.inspectorId); if (w) speakText(w.fr, 'fr-FR'); };
+    $('insp-master-btn').onclick = () => { if (ui.inspectorId) toggleMasterWord(ui.inspectorId); };
+    $('insp-close-btn').onclick = () => { ui.inspectorId = null; renderInspector(); };
+
+    $('quiz-group-select').onchange = (e) => { state.quizGroupId = e.target.value; saveState(); ui.quiz = null; renderQuizView(); };
+    $('quiz-regenerate-btn').onclick = () => { ui.quiz = null; renderQuizView(); };
+    $('fc-group-select').onchange = (e) => { state.fcGroupId = e.target.value; state.fcIndex = 0; ui.fcRevealed = false; saveState(); renderFlashcardsView(); };
+
+    $('open-add-modal-btn').onclick = openAddModal;
+    $('close-add-modal-btn').onclick = closeAddModal;
+    $('cancel-add-modal-btn').onclick = closeAddModal;
+    $('add-word-modal').addEventListener('click', (e) => { if (e.target === $('add-word-modal')) closeAddModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAddModal(); $('settings-modal').classList.add('hidden'); }
+      if (e.key === 'Enter' && e.target && e.target.id === 'wr-input') { e.preventDefault(); wrCheck(); }
+    });
+    $('manual-word-form').addEventListener('submit', submitNewWord);
+    $('gemini-generate-btn').onclick = generateWithGemini;
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminder(); updateHeaderAndMetrics(); } });
+    setInterval(checkReminder, 30000);
+
+    // ===================================================================
+    // 13. INIT
+    // ===================================================================
+    window.addEventListener('error', (e) => console.error('App error:', e.message));
+    applyTheme();
+    setupPwa();
+    window.dftSetAuthUi = function (user) {
+      ui.authUser = user || null;
+      const av = $('header-user-avatar'), lbl = $('header-user-label');
+      if (av && lbl) {
+        if (user) {
+          const name = user.displayName || (user.email ? user.email.split('@')[0] : 'حساب');
+          lbl.textContent = name.split(' ')[0];
+          av.innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="" class="w-full h-full object-cover" />` : esc(name[0].toUpperCase());
+        } else {
+          lbl.textContent = 'الحساب';
+          av.textContent = '👤';
+        }
+      }
+      renderAccountCard();
+    };
+    window.dftSetAuthUi(null);
+    switchTab(TABS.includes(state.activeTab) ? state.activeTab : 'list');
+    setTimeout(checkReminder, 1500);
+  })();
+  </script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQTnpVp_Tk2FbtF_cT-XKdK2ih22CVQGE",
+      authDomain: "coffee-spark-ai-barista-d30db.firebaseapp.com",
+      projectId: "coffee-spark-ai-barista-d30db",
+      storageBucket: "coffee-spark-ai-barista-d30db.firebasestorage.app",
+      messagingSenderId: "1003694170016",
+      appId: "1:1003694170016:web:9b1528f17dfd608d4c8ec5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let currentUser = null;
+    let pushTimer = null;
+
+    function cloudPayload(state) {
+      const copy = JSON.parse(JSON.stringify(state));
+      delete copy.geminiApiKey; // never leave the device
+      return copy;
+    }
+    function progressRef(uid) { return doc(db, 'users', uid, 'data', 'progress'); }
+
+    async function pushNow(state) {
+      if (!currentUser) return;
+      try {
+        await setDoc(progressRef(currentUser.uid), { state: cloudPayload(state), updatedAt: state.updatedAt || Date.now() });
+      } catch (e) { console.warn('cloud save failed', e); }
+    }
+    window.dftCloudPush = function (state) {
+      if (!currentUser) return;
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => pushNow(state), 1000);
+    };
+
+    // Newer copy wins: cloud newer -> load it; local newer -> upload it.
+    async function syncOnLogin(user) {
+      currentUser = user;
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem('dft2000_complete_v4') || 'null') || {}; } catch (e) {}
+      const localTime = Number(local.updatedAt) || 0;
+      try {
+        const snap = await getDoc(progressRef(user.uid));
+        const remote = snap.exists() ? snap.data() : null;
+        if (remote && remote.state && Number(remote.updatedAt) > localTime) {
+          window.dftApplyCloudState(remote.state);
+          window.dftToast && window.dftToast('☁️ تم تحميل تقدمك من الحساب', 'success');
+        } else if (localTime > 0) {
+          await pushNow(local);
+          window.dftToast && window.dftToast('☁️ تم حفظ تقدمك في الحساب', 'success');
+        }
+      } catch (e) {
+        console.warn('sync failed', e);
+        window.dftToast && window.dftToast('تعذر المزامنة الآن. التقدم محفوظ على هذا الجهاز.', 'error');
+      }
+    }
+
+    window.dftSyncNow = async function (st) {
+      if (!currentUser) return;
+      await pushNow(st);
+      window.dftToast && window.dftToast('☁️ تمت المزامنة مع حسابك', 'success');
+    };
+    window.dftSignIn = async function () {
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e && e.code === 'auth/popup-blocked') {
+          try { await signInWithRedirect(auth, provider); }
+          catch (err) { window.dftToast && window.dftToast('فشل تسجيل الدخول: ' + (err.code || err.message), 'error'); }
+        } else if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+          window.dftToast && window.dftToast('فشل تسجيل الدخول: ' + (e.code || e.message), 'error');
+        }
+      }
+    };
+    window.dftSignOut = function () { return signOut(auth); };
+
+    getRedirectResult(auth).catch((e) => {
+      window.dftToast && window.dftToast('فشل تسجيل الدخول: ' + (e.code || e.message), 'error');
+    });
+    onAuthStateChanged(auth, (user) => {
+      window.dftSetAuthUi && window.dftSetAuthUi(user);
+      if (user) syncOnLogin(user);
+      else currentUser = null;
+    });
+  </script>
+</body>
+</html>
