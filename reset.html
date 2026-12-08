@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إصلاح التحديث</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0f2a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center}
+.box{max-width:420px;background:#161a3d;border:1px solid #3b3f86;border-radius:20px;padding:28px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;margin-top:16px}
+#log{font-size:14px;color:#c4b5fd;margin-top:14px;line-height:1.8}</style></head>
+<body><div class="box"><h2>🔧 إصلاح مشكلة التحديث</h2>
+<p>يحذف هذا الإجراء ذاكرة التطبيق المؤقتة القديمة فقط، ثم يفتح أحدث نسخة.<br><b>تقدمك وكلماتك المتقنة لن تُمس.</b></p>
+<button id="go">ابدأ الإصلاح</button><div id="log"></div></div>
+<script>
+document.getElementById('go').onclick = async function () {
+  var log = document.getElementById('log'); var out = [];
+  try {
+    if ('serviceWorker' in navigator) { var regs = await navigator.serviceWorker.getRegistrations(); for (var r of regs) await r.unregister(); out.push('✓ حُذفت ' + regs.length + ' خدمة قديمة'); }
+    if (window.caches) { var keys = await caches.keys(); for (var k of keys) await caches.delete(k); out.push('✓ حُذفت ' + keys.length + ' ذاكرة مؤقتة'); }
+  } catch (e) { out.push('تعذر جزء من الإصلاح: ' + e.message); }
+  log.innerHTML = out.join('<br>') + '<br>جارٍ فتح التطبيق...';
+  setTimeout(function () { location.href = './index.html?fresh=' + Date.now(); }, 1200);
+};
+</script></body></html>

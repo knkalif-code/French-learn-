@@ -1,10 +1,11 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v13';
+const VERSION = 'dft2000-v14';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
+  // 'reload' bypasses the browser HTTP cache so a fresh copy of every file is stored
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -12,6 +13,38 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== META).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
+
+const APP_FILE = /(?:\/|\.html|\.js|\.webmanifest|\.json)$/i;
+
+async function networkFirst(req) {
+  const cache = await caches.open(VERSION);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    // always revalidate with the server so updates appear on the very next load
+    const res = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res && res.ok) cache.put(req.url, res.clone()).catch(() => {});
+    return res;
+  } catch (err) {
+    clearTimeout(timer);
+    const cached = await cache.match(req.url, { ignoreSearch: true });
+    if (cached) return cached;
+    if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
+    return Response.error();
+  }
+}
+
+async function cacheFirst(req) {
+  const cache = await caches.open(VERSION);
+  const cached = await cache.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  try {
+    const res = await fetch(req);
+    if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (err) { return Response.error(); }
+}
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -23,23 +56,8 @@ self.addEventListener('fetch', (e) => {
   const sameOrigin = url.origin === self.location.origin;
   const cdn = /cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
   if (!sameOrigin && !cdn) return;
-
-  e.respondWith(
-    caches.open(VERSION).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: sameOrigin });
-      const network = fetch(req)
-        .then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
-          return res;
-        })
-        .catch(() => null);
-      if (cached) return cached;
-      const res = await network;
-      if (res) return res;
-      if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
-      return Response.error();
-    })
-  );
+  if (sameOrigin && (req.mode === 'navigate' || APP_FILE.test(url.pathname))) { e.respondWith(networkFirst(req)); return; }
+  e.respondWith(cacheFirst(req));
 });
 
 /* ---- reminders ---- */
