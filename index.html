@@ -33,19 +33,12 @@
     details > summary::-webkit-details-marker { display: none; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes sheetUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
-    .view-anim { animation: fadeSlide 0.18s ease-out; }
     .sheet-anim { animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
-    /* Cosmic Dark Glassmorphic Theme */
-    html.dark body {
-      background:
-        radial-gradient(ellipse 80% 50% at 85% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-        radial-gradient(ellipse 70% 45% at 10% 100%, rgba(139, 92, 246, 0.16), transparent 55%),
-        #070b19 !important;
-      background-attachment: fixed !important;
-      color: #f1f5f9;
-    }
+    /* Dark theme: the living background layer (#app-bg) replaces the old body gradient */
+    html.dark { background: #070a1f; }
+    html.dark body { background: transparent !important; color: #f1f5f9; }
     html.dark header {
       background: rgba(9, 13, 31, 0.85) !important;
       border-bottom-color: rgba(139, 92, 246, 0.2) !important;
@@ -61,10 +54,8 @@
     }
     html.dark .dark\:bg-slate-900,
     html.dark .bg-white.dark\:bg-slate-900 {
-      background: rgba(17, 23, 49, 0.78) !important;
+      background: rgba(17, 23, 49, 0.74) !important;
       border-color: rgba(139, 92, 246, 0.2) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.65);
     }
     html.dark .dark\:bg-slate-950 {
@@ -75,14 +66,6 @@
     html.dark .dark\:bg-slate-800\/50 {
       background-color: rgba(30, 39, 78, 0.68) !important;
       border-color: rgba(139, 92, 246, 0.18) !important;
-    }
-    html.dark .bottom-tab.text-indigo-600,
-    html.dark .bottom-tab.dark\:text-indigo-400 {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(139, 92, 246, 0.22));
-      border: 1px solid rgba(139, 92, 246, 0.42);
-      border-radius: 1rem;
-      color: #c4b5fd !important;
-      box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
     }
     html.dark .nav-tab.bg-indigo-600 {
       background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
@@ -120,18 +103,40 @@
         radial-gradient(circle at 20% 60%, rgba(245, 158, 11, 0.45), transparent 55%),
         linear-gradient(135deg, #4c1d95 0%, #831843 55%, #1e1b4b 100%);
     }
-    .ring-circle { transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    /* ===== Visual system v13: living backgrounds, icons, avatars ===== */
-    #app-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #070a1f; display: none; }
+    
+    /* v13: Pulsing Avatar Ring, Fiery Streak Aura, Live Backgrounds & Ritual Trace */
+    @keyframes avatarRingSpin {
+      0% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.55)); }
+      50% { transform: rotate(180deg) scale(1.03); filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.75)); }
+      100% { transform: rotate(360deg) scale(1); filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.55)); }
+    }
+    .avatar-pulse-ring {
+      background: conic-gradient(from 0deg, #6366f1, #ec4899, #f59e0b, #10b981, #38bdf8, #6366f1);
+      animation: avatarRingSpin 5s linear infinite;
+    }
+    @keyframes fireAuraPulse {
+      0%, 100% { box-shadow: 0 0 14px var(--fire-glow, rgba(249,115,22,0.45)), inset 0 0 12px var(--fire-glow-soft, rgba(249,115,22,0.12)); }
+      50% { box-shadow: 0 0 28px var(--fire-glow, rgba(249,115,22,0.75)), inset 0 0 20px var(--fire-glow-soft, rgba(249,115,22,0.22)); }
+    }
+    .streak-fire-card {
+      animation: fireAuraPulse 2.4s ease-in-out infinite;
+    }
+    .ring-circle { transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* ===== v15 visual system: living background, icons, avatars, sliding tab bar ===== */
+    #app-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #070a1f; display: none; contain: strict; }
     html.dark #app-bg { display: block; }
     #app-bg .ab-grad { position: absolute; inset: 0; background: var(--ab-grad, linear-gradient(160deg,#0b0f2a 0%,#1a1040 55%,#0b1a33 100%)); transition: background .8s ease; }
-    #app-bg .ab-img { position: absolute; inset: -48px; background: var(--ab-img, none) center / cover no-repeat; filter: blur(26px) saturate(1.25); opacity: var(--ab-img-op, 0); transition: opacity .8s ease; }
+    #app-bg .ab-img { position: absolute; inset: -48px; background: var(--ab-img, none) center / cover no-repeat; filter: blur(26px) saturate(1.25); opacity: var(--ab-img-op, 0); transition: opacity .6s ease; }
+    #app-bg.bg-custom .ab-img { inset: 0; filter: saturate(1.1); }
     #app-bg .ab-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,10,31,.25) 0%, rgba(7,10,31,.9) 100%); }
-    #app-bg .ab-blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: abFloat 22s ease-in-out infinite; will-change: transform; }
-    #app-bg .b1 { width: 60vmax; height: 60vmax; background: #7c3aed; top: -22vmax; right: -18vmax; opacity: .55; }
-    #app-bg .b2 { width: 50vmax; height: 50vmax; background: #06b6d4; bottom: -20vmax; left: -16vmax; opacity: .38; animation-delay: -7s; }
-    #app-bg .b3 { width: 34vmax; height: 34vmax; background: #ec4899; top: 38%; left: 32%; opacity: .2; animation-delay: -13s; }
-    @keyframes abFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(4vmax,-3vmax) scale(1.08); } }
+    #app-bg.bg-custom .ab-img::after { background: linear-gradient(180deg, rgba(7,10,31,.55) 0%, rgba(7,10,31,.82) 100%); }
+    /* blobs are plain radial gradients (no filter: blur) so they cost almost nothing on phones */
+    #app-bg .ab-blob { position: absolute; border-radius: 50%; animation: abFloat 26s ease-in-out infinite; will-change: transform; }
+    #app-bg .b1 { width: 110vmax; height: 110vmax; background: radial-gradient(circle, rgba(124,58,237,.55) 0%, transparent 62%); top: -52vmax; right: -48vmax; }
+    #app-bg .b2 { width: 100vmax; height: 100vmax; background: radial-gradient(circle, rgba(6,182,212,.42) 0%, transparent 62%); bottom: -50vmax; left: -46vmax; animation-delay: -9s; }
+    #app-bg .b3 { width: 70vmax; height: 70vmax; background: radial-gradient(circle, rgba(236,72,153,.24) 0%, transparent 62%); top: 28%; left: 18%; animation-delay: -16s; }
+    @keyframes abFloat { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4vmax,-3vmax,0) scale(1.06); } }
     #app-bg .ab-stars { position: absolute; inset: 0; opacity: .8; animation: abTwinkle 7s ease-in-out infinite;
       background-image:
         radial-gradient(1.2px 1.2px at 20px 30px, rgba(255,255,255,.9), transparent),
@@ -142,30 +147,44 @@
         radial-gradient(1px 1px at 260px 240px, rgba(165,243,252,.8), transparent);
       background-size: 340px 280px; }
     @keyframes abTwinkle { 0%,100% { opacity: .45; } 50% { opacity: .95; } }
-    html.dark body { background: transparent !important; }
-    html.dark .bg-white { background-color: rgba(18,21,46,.62) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    html.dark.app-paused #app-bg .ab-blob, html.dark.app-paused #app-bg .ab-stars { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { #app-bg .ab-blob, #app-bg .ab-stars { animation: none; } }
     html.dark .bg-slate-50 { background-color: transparent !important; }
     html.dark .border-slate-200, html.dark .dark\:border-slate-800 { border-color: rgba(167,139,250,.2) !important; }
-    html.dark .shadow-xs, html.dark .shadow-sm, html.dark .shadow-md, html.dark .shadow-lg { box-shadow: 0 12px 40px -14px rgba(124,58,237,.45) !important; }
-    html.dark header { background: rgba(10,12,32,.6) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    html.dark #mobile-bottom-nav { background: rgba(10,12,32,.78) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-color: rgba(167,139,250,.22) !important; box-shadow: 0 -10px 40px -12px rgba(124,58,237,.35) !important; }
-    #mobile-bottom-nav .bottom-tab { transition: all .25s ease; }
-    #mobile-bottom-nav .bottom-tab .ico-wrap svg { width: 1.3rem; height: 1.3rem; }
-    #mobile-bottom-nav .bottom-tab .ico-wrap { width: 2.3rem; height: 2.3rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: all .25s ease; }
-    #mobile-bottom-nav .bottom-tab.is-on .ico-wrap { background: linear-gradient(135deg,#7c3aed,#06b6d4); box-shadow: 0 0 22px rgba(124,58,237,.7); color: #fff; }
-    .ico-wrap { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+    html.dark header { background: rgba(10,12,32,.62) !important; }
+    body.profile-mode header { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+
+    /* icons + avatars */
+    .ico-wrap { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
     .ico-wrap svg { width: 1.15em; height: 1.15em; }
     .avatar-svg { display: block; width: 100%; height: 100%; }
-    html.dark .bottom-tab.text-indigo-600, html.dark .bottom-tab.dark\:text-indigo-400 { background: transparent !important; }
-    html.dark .bg-white.text-indigo-900, html.dark .bg-white.text-indigo-900 { background-color: #ffffff !important; }
-    html:not(.dark) #profile-hero { background: linear-gradient(135deg,#4f46e5,#7c3aed 55%,#06b6d4); border-radius: 1.5rem; padding: .5rem; box-shadow: 0 16px 40px -16px rgba(79,70,229,.6); }
-    body.profile-mode header { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
-    body.profile-mode header > div { background: transparent; }
+
+    /* ===== bottom tab bar: one gradient card slides to the tapped section (iOS style) ===== */
+    #mobile-bottom-nav .tab-track { position: relative; }
+    #mobile-bottom-nav .tab-pill {
+      position: absolute; top: 0; left: 0; z-index: 0; border-radius: 1rem; pointer-events: none;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      box-shadow: 0 8px 22px -6px rgba(124,58,237,.65), inset 0 1px 0 rgba(255,255,255,.28);
+      transform: translate3d(var(--pill-x, 0px), 0, 0);
+      transition: transform .46s cubic-bezier(.3, 1.28, .5, 1);
+      will-change: transform;
+    }
+    #mobile-bottom-nav .tab-pill.no-anim { transition: none; }
+    #mobile-bottom-nav .bottom-tab { position: relative; z-index: 1; color: #64748b; -webkit-tap-highlight-color: transparent; transition: color .25s ease, transform .15s ease; }
+    html.dark #mobile-bottom-nav .bottom-tab { color: #94a3b8; }
+    #mobile-bottom-nav .bottom-tab.is-on, html.dark #mobile-bottom-nav .bottom-tab.is-on { color: #fff; }
+    #mobile-bottom-nav .bottom-tab:active { transform: scale(.92); }
+    #mobile-bottom-nav .bottom-tab .ico-wrap svg { width: 1.35rem; height: 1.35rem; }
+    html.dark #mobile-bottom-nav { background: rgba(10,12,32,.82) !important; border-color: rgba(167,139,250,.22) !important; box-shadow: 0 -10px 40px -12px rgba(124,58,237,.35) !important; }
+
+    /* views: cheap fade (opacity + tiny lift, runs on the compositor) */
+    @keyframes viewIn { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+    .view-anim { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
-
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
 
   <!-- Top Sticky App Header -->
@@ -173,7 +192,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
       <div class="flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 text-white flex items-center justify-center font-black text-sm shadow-md ltr-center shrink-0">2000</div>
+          <div class="w-10 h-10 rounded-2xl text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden" aria-label="2000"><svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 12c4-2 8-1 11 1v17c-3-2-7-3-11-1z" fill="#fff" fill-opacity=".92"/><path d="M31 12c-4-2-8-1-11 1v17c3-2 7-3 11-1z" fill="#fff" fill-opacity=".7"/><path d="M20 4l1.4 2.9 3.2.5-2.3 2.2.5 3.2L20 11.2l-2.8 1.6.5-3.2-2.3-2.2 3.2-.5z" fill="#fde68a"/></svg></div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-lg font-black text-slate-900 dark:text-white leading-tight truncate">فرنسي ٢٠٠٠</h1>
             <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 ltr">Dictionnaire Français Trilingue</p>
@@ -399,13 +418,16 @@
 
     <!-- TAB 4: PROFILE & QUICK PROGRESS INDEX (SEPARATE FROM TECH SETTINGS) -->
     <section id="view-profile" class="hidden space-y-5">
-      <div id="profile-hero" class="overflow-hidden"></div>
+      <div id="profile-hero" class="rounded-3xl overflow-hidden border border-slate-200 dark:border-indigo-500/25 bg-white dark:bg-slate-900 shadow-lg"></div>
 
       <!-- Level Card with Gold Star Medal Badge -->
       <div id="profile-level-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-indigo-500/20 shadow-sm"></div>
 
       <!-- 3 Circular Progress Rings: Streak, Mastered, Daily Goal -->
       <div id="profile-rings-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4"></div>
+
+      <!-- Permanent Streak Season Badges -->
+      <div id="profile-seasons-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-indigo-500/20 shadow-sm space-y-3"></div>
 
       <!-- Quick Progress Index -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-indigo-500/20 shadow-sm space-y-4">
@@ -425,11 +447,12 @@
 
   <!-- MOBILE BOTTOM APP BAR (4 CLEAN TABS) -->
   <nav id="mobile-bottom-nav" aria-label="تنقل التطبيق" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 pb-safe shadow-lg">
-    <div class="grid grid-cols-4 gap-1 px-2 py-1.5">
-      <button type="button" data-tab="learn" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 cursor-pointer"><span class="text-lg leading-none">📚</span><span class="mt-0.5">التعلّم</span></button>
-      <button type="button" data-tab="practice" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">🎯</span><span class="mt-0.5">التدريب</span></button>
-      <button type="button" data-tab="progress" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">📅</span><span class="mt-0.5">السجل</span></button>
-      <button type="button" data-tab="profile" class="bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold text-slate-500 dark:text-slate-400 cursor-pointer"><span class="text-lg leading-none">👤</span><span class="mt-0.5">حسابي</span></button>
+    <div class="tab-track grid grid-cols-4 gap-1 px-2 py-1.5">
+      <span class="tab-pill no-anim" aria-hidden="true"></span>
+      <button type="button" data-tab="learn" class="bottom-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold cursor-pointer"><span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 22h13v-4"/></svg></span><span class="mt-0.5">التعلّم</span></button>
+      <button type="button" data-tab="practice" class="bottom-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold cursor-pointer"><span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="mt-0.5">التدريب</span></button>
+      <button type="button" data-tab="progress" class="bottom-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold cursor-pointer"><span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="mt-0.5">السجل</span></button>
+      <button type="button" data-tab="profile" class="bottom-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold cursor-pointer"><span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="mt-0.5">حسابي</span></button>
     </div>
   </nav>
 
@@ -455,51 +478,24 @@
     </div>
   </div>
 
-  <!-- MODAL: EDIT PROFILE (NAME, AVATAR, BANNER) -->
-  <div id="profile-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
-    <div class="sheet-anim bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/30 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
-        <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">تخصيص الملف الشخصي</h3>
-        <button id="prof-edit-close" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black flex items-center justify-center cursor-pointer">✕</button>
+  <!-- MODAL: WORD MASTERY RITUAL (3-STEP ACTIVE MASTERY) -->
+  <div id="ritual-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-anim bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/35 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2"><span>✨</span><span>طقس إتقان الكلمة</span></h3>
+          <p id="ritual-step-label" class="text-[11px] font-bold text-indigo-500 dark:text-indigo-300 mt-0.5"></p>
+        </div>
+        <button id="ritual-close-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black flex items-center justify-center cursor-pointer">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-5 flex-1">
-        <div class="space-y-3">
-          <div>
-            <label for="prof-edit-name" class="block text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-1">الاسم المعروض</label>
-            <input id="prof-edit-name" type="text" maxlength="40" placeholder="اكتب اسمك هنا..." class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="prof-edit-bio" class="block text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-1">العبارة التعريفية</label>
-            <input id="prof-edit-bio" type="text" maxlength="60" placeholder="مستمر في التعلّم" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">الصورة الشخصية (الأفاتار)</span>
-            <label class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer">
-              📤 رفع صورة
-              <input id="prof-avatar-upload" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div id="prof-avatar-choices" class="flex flex-wrap items-center gap-2"></div>
-        </div>
-
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">خلفية البطاقة</span>
-            <label class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-black cursor-pointer">
-              🖼️ رفع خلفية
-              <input id="prof-banner-upload" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div id="prof-banner-choices" class="grid grid-cols-3 gap-2"></div>
+      <div class="px-5 pt-3 shrink-0">
+        <div class="grid grid-cols-3 gap-2">
+          <div id="ritual-bar-1" class="h-1.5 rounded-full bg-indigo-500 transition-all"></div>
+          <div id="ritual-bar-2" class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 transition-all"></div>
+          <div id="ritual-bar-3" class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 transition-all"></div>
         </div>
       </div>
-      <div class="px-5 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 shrink-0">
-        <button id="prof-edit-cancel" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-black cursor-pointer">إلغاء</button>
-        <button id="prof-edit-save" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-xs font-black shadow-md cursor-pointer">حفظ التغييرات</button>
-      </div>
+      <div id="ritual-body" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
     </div>
   </div>
 
@@ -507,12 +503,49 @@
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v14</span></h3>
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v15</span></h3>
         <button id="close-settings-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
       </div>
 
       <!-- Account Card -->
       <div id="account-card" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3"></div>
+
+      <!-- Profile & Identity (Single Place) -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3.5">
+        <h4 class="text-sm font-black text-slate-900 dark:text-white">👤 الهوية الشخصية</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="set-prof-name" class="block text-[11px] font-bold text-slate-500 mb-1">الاسم المعروض</label>
+            <input id="set-prof-name" type="text" maxlength="40" placeholder="اسمك..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
+          </div>
+          <div>
+            <label for="set-prof-bio" class="block text-[11px] font-bold text-slate-500 mb-1">العبارة التعريفية</label>
+            <input id="set-prof-bio" type="text" maxlength="60" placeholder="مستمر في التعلّم" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-500">الأفاتار (دقة عالية ٤٠٠×٤٠٠)</span>
+            <label class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black cursor-pointer">
+              📤 رفع صورة
+              <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="set-avatar-choices" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Live App Background -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-black text-slate-900 dark:text-white">🌌 خلفية التطبيق الحيّة</h4>
+          <label class="px-3 py-1 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black cursor-pointer">
+            🖼️ رفع خلفية
+            <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div id="set-appbg-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
 
       <!-- Appearance & PWA -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -610,12 +643,12 @@
     </div>
   </div>
 
-  <script>window.DFT_BUILD="14";</script>
-  <script src="packs.js?v=14"></script>
-  <script src="data.js?v=14"></script>
-  <script src="core.js?v=14"></script>
-  <script>
-  /* ===== Visual system v13 helpers (global) ===== */
+  <script>window.DFT_BUILD="15";</script>
+  <script src="packs.js?v=15"></script>
+  <script src="data.js?v=15"></script>
+  <script src="core.js?v=15"></script>
+    <script>
+  /* ===== v15 visual helpers (global): line icons, illustrated avatars, living background ===== */
   (function () {
     const P = {
       book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 22h13v-4"/>',
@@ -640,12 +673,6 @@
       play: '<path d="M7 4l13 8-13 8z"/>',
       star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
     };
-    window.icon = function (name, cls) {
-      return `<span class="ico-wrap ${cls || ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg></span>`;
-    };
-    const EMO = [['🔥','flame'],['⚡','bolt'],['🎯','target'],['🏆','trophy'],['📚','book'],['🧩','puzzle'],['📖','reader'],['🎧','headphones'],['✍','pen'],['🔄','refresh'],['👤','user'],['📅','chart'],['⚙','gear'],['✏','edit'],['☁','cloud'],['👑','crown'],['⭐','star'],['🗂','layers'],['📷','camera']];
-
-    /* ---- Avatars: illustrated portraits (SVG), no emoji ---- */
     const AV = {
       av1: { bg: ['#6366f1', '#a855f7'], skin: '#f2c7a5', hair: '#2b1d14', style: 'short' },
       av2: { bg: ['#0ea5e9', '#22d3ee'], skin: '#d9a77c', hair: '#111827', style: 'long' },
@@ -672,85 +699,127 @@
       return `<svg class="avatar-svg ${cls || ''}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></linearGradient><radialGradient id="${g}s" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#${g})"/><circle cx="20" cy="18" r="34" fill="url(#${g}s)"/><path d="M12 100c0-22 16-34 38-34s38 12 38 34z" fill="#0f172a" fill-opacity=".85"/><path d="M28 100c0-16 9-26 22-26s22 10 22 26z" fill="${a.skin}" fill-opacity=".0"/><ellipse cx="50" cy="48" rx="19" ry="22" fill="${a.skin}"/>${hair}${a.style === 'long' ? `<path d="M31 58c-2 14 2 22 6 26" stroke="${H}" stroke-width="5" fill="none" opacity=".9"/>` : ''}<ellipse cx="43" cy="48" rx="2.2" ry="2.8" fill="#1f2937"/><ellipse cx="57" cy="48" rx="2.2" ry="2.8" fill="#1f2937"/><circle cx="44" cy="47" r=".8" fill="#fff"/><circle cx="58" cy="47" r=".8" fill="#fff"/>${smile}${beard}${extra}</svg>`;
     };
 
-    /* ---- Emoji → icon, applied to any rendered text ---- */
-    function iconify(root) {
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-      const todo = [];
-      while (w.nextNode()) {
-        const n = w.currentNode, p = n.parentNode;
-        if (!p || (p.closest && p.closest('script,style,option,textarea,input,.ico-wrap'))) continue;
-        const t = n.nodeValue.replace(/^\s+/, '');
-        for (const [e, name] of EMO) {
-          if (t.startsWith(e) || t.startsWith(e + '\uFE0F')) { todo.push([n, e, name, t]); break; }
-        }
-      }
-      todo.forEach(([n, e, name, t]) => {
-        const rest = t.slice(e.length).replace(/^\uFE0F/, '').replace(/^\s+/, '');
-        const holder = document.createElement('span');
-        holder.innerHTML = icon(name, 'align-[-0.2em]');
-        n.parentNode.insertBefore(holder.firstChild, n);
-        n.nodeValue = rest ? rest + ' ' : '';
-        if (!rest) n.nodeValue = '';
-      });
-    }
-    let timer = null;
-    function scheduleIconify() { clearTimeout(timer); timer = setTimeout(() => iconify(document.body), 40); }
-
-    /* ---- Live background: follows banner preset, full-screen avatar on profile ---- */
-    const PBG = {
-      nebula: 'radial-gradient(120% 80% at 80% 0%, #3b0764 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #0e7490 0%, transparent 55%), linear-gradient(160deg,#07071a,#17103d 60%,#070b22)',
-      aurora: 'radial-gradient(100% 70% at 20% 0%, #0f766e 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, #7c3aed 0%, transparent 55%), linear-gradient(170deg,#04111f,#0b1b33 60%,#06121c)',
-      alpine: 'radial-gradient(120% 70% at 50% 0%, #fb7185 0%, transparent 55%), radial-gradient(100% 60% at 0% 100%, #1e3a8a 0%, transparent 60%), linear-gradient(180deg,#1b1640,#0c1a33 70%,#050b18)',
-      ocean: 'radial-gradient(110% 80% at 100% 0%, #22d3ee 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #1d4ed8 0%, transparent 60%), linear-gradient(170deg,#031a2e,#06254a 60%,#041429)',
-      sunset: 'radial-gradient(120% 80% at 50% 110%, #f97316 0%, transparent 55%), radial-gradient(100% 70% at 100% 0%, #be185d 0%, transparent 60%), linear-gradient(180deg,#2a0f2e,#14082a 70%,#0a0618)'
+    Object.assign(P, {
+      volume: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+      sparkles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+      eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      eyeoff: '<path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.3 7.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+      unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+      shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+      medal: '<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.2 6 3h4l2 4 2-4h4l-2.5 7.2"/>',
+      upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+      download: '<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+      image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/>',
+      moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+      link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+      bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+      clipboard: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+      alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
+      checkcircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+      xcircle: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+      chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+      drop: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+      mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+      ghost: '<path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/>',
+      file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+      note: '<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+      map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+      box: '<path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+      inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+      save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
+      palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+      timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9v5l3 2M9.5 2.5h5"/>',
+      help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.3"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+      thumb: '<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 10h6a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/>'
+    });
+    window.icon = function (name, cls) {
+      return `<span class="ico-wrap ${cls || ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg></span>`;
     };
-    function readVisual() {
-      try { return JSON.parse(localStorage.getItem('dft2000_complete_v4') || 'null') || {}; } catch (e) { return {}; }
-    }
-    function syncBg() {
-      const s = readVisual();
-      const root = document.documentElement.style;
-      const preset = PBG[s.bannerPreset] ? s.bannerPreset : 'nebula';
-      root.setProperty('--ab-grad', PBG[preset]);
-      const profileOn = !document.getElementById('view-profile').classList.contains('hidden');
-      document.body.classList.toggle('profile-mode', profileOn);
-      const img = s.avatar === 'custom' && s.avatarCustom ? `url("${s.avatarCustom}")` : 'none';
-      root.setProperty('--ab-img', profileOn ? img : 'none');
-      root.setProperty('--ab-img-op', profileOn && img !== 'none' ? '1' : '0');
-    }
 
-    function boot() {
-      const bg = document.createElement('div');
-      bg.id = 'app-bg'; bg.setAttribute('aria-hidden', 'true');
-      bg.innerHTML = '<div class="ab-grad"></div><div class="ab-img"></div><div class="ab-blob b1"></div><div class="ab-blob b2"></div><div class="ab-blob b3"></div><div class="ab-stars"></div>';
-      document.body.prepend(bg);
-      // bottom nav: screenshot order + icons
-      const nav = document.getElementById('mobile-bottom-nav');
-      if (nav) {
-        const order = ['learn', 'practice', 'progress', 'profile'];
-        const labels = { profile: 'حسابي', progress: 'المستوى', practice: 'التدريب', learn: 'التعلّم' };
-        const icons = { profile: 'user', progress: 'chart', practice: 'target', learn: 'book' };
-        order.forEach((t) => {
-          const b = nav.querySelector(`[data-tab="${t}"]`);
-          if (!b) return;
-          b.parentNode.appendChild(b);
-          b.innerHTML = `${icon(icons[t], 'w-8 h-8')}<span class="mt-0.5">${labels[t]}</span>`;
-        });
-        (nav.querySelectorAll('.bottom-tab')).forEach((b) => b.classList.toggle('is-on', b.classList.contains('text-indigo-600')));
-        new MutationObserver(() => (nav.querySelectorAll('.bottom-tab')).forEach((b) => b.classList.toggle('is-on', b.classList.contains('text-indigo-600')))).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    /* ---- emoji -> unified line icons (one visual style everywhere) ---- */
+    const EMO = [
+      ['🔊','volume'],['🔄','refresh'],['⚡','bolt'],['🔥','flame'],['✨','sparkles'],['🎉','sparkles'],['🌌','sparkles'],
+      ['☁','cloud'],['👁','eye'],['🙈','eyeoff'],['🏆','trophy'],['🏅','medal'],['👑','crown'],['🎧','headphones'],
+      ['⭐','star'],['🌟','star'],['🔒','lock'],['🔓','unlock'],['🎯','target'],['✍','pen'],['✏','edit'],['📝','note'],
+      ['📚','book'],['📘','book'],['📖','reader'],['🧩','puzzle'],['📅','calendar'],['📆','calendar'],['📊','chart'],
+      ['📋','clipboard'],['👤','user'],['👏','thumb'],['✅','checkcircle'],['❌','xcircle'],['🔍','search'],
+      ['🖼','image'],['📷','camera'],['🌙','moon'],['☀','sun'],['🔔','bell'],['🌐','globe'],['🌍','globe'],['🔗','link'],
+      ['🧠','bulb'],['💡','bulb'],['🛡','shield'],['⚙','gear'],['📤','upload'],['📥','download'],['📲','download'],
+      ['💾','save'],['📦','box'],['📭','inbox'],['💬','chat'],['💧','drop'],['🗣','mic'],['👻','ghost'],['📄','file'],
+      ['🗺','map'],['⚠','alert'],['🎨','palette'],['⏱','timer'],['❓','help'],['➕','plus'],['🐢','hourglass'],['🗂','layers']
+    ];
+    const EMO_MAP = new Map(EMO);
+    const EMO_RE = new RegExp('(' + EMO.map((x) => x[0]).sort((a, b) => b.length - a.length).join('|') + ')\\uFE0F?', 'g');
+    const SKIP_SEL = 'script,style,textarea,input,svg,.ico-wrap,[data-no-icon]';
+    function iconifyText(node) {
+      const v = node.nodeValue;
+      if (!v || !EMO_RE.test(v)) { EMO_RE.lastIndex = 0; return; }
+      EMO_RE.lastIndex = 0;
+      const p = node.parentNode;
+      if (!p || (p.closest && p.closest(SKIP_SEL))) return;
+      if (p.nodeName === 'OPTION') {            // <option> cannot hold an svg: drop the emoji, keep the label
+        node.nodeValue = v.replace(EMO_RE, '').replace(/^\s+/, ''); EMO_RE.lastIndex = 0; return;
       }
-      // logo
-      document.querySelectorAll('header .ltr-center').forEach((el) => {
-        if (el.textContent.trim() === '2000') el.innerHTML = '<svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 12c4-2 8-1 11 1v17c-3-2-7-3-11-1z" fill="#fff" fill-opacity=".92"/><path d="M31 12c-4-2-8-1-11 1v17c3-2 7-3 11-1z" fill="#fff" fill-opacity=".7"/><path d="M20 4l1.4 2.9 3.2.5-2.3 2.2.5 3.2L20 11.2l-2.8 1.6.5-3.2-2.3-2.2 3.2-.5z" fill="#fde68a"/></svg>';
-      });
-      const obs = new MutationObserver(scheduleIconify);
-      obs.observe(document.body, { childList: true, subtree: true });
-      const pv = document.getElementById('view-profile');
-      if (pv) new MutationObserver(syncBg).observe(pv, { attributes: true, attributeFilter: ['class'] });
-      setInterval(syncBg, 700);
-      syncBg(); scheduleIconify();
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = EMO_RE.exec(v))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+        const holder = document.createElement('span');
+        holder.innerHTML = icon(EMO_MAP.get(m[1]), 'align-[-0.2em]');
+        frag.appendChild(holder.firstChild);
+        last = m.index + m[0].length;
+      }
+      EMO_RE.lastIndex = 0;
+      if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+      p.replaceChild(frag, node);
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+    function iconify(root) {
+      if (!root) return;
+      if (root.nodeType === 3) { iconifyText(root); return; }
+      if (root.nodeType !== 1 || (root.closest && root.closest(SKIP_SEL))) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const list = [];
+      while (w.nextNode()) list.push(w.currentNode);
+      list.forEach(iconifyText);
+    }
+    window.dftIconify = iconify;
+
+    /* ---- boot: living background layer + observer (batched, runs before paint) ---- */
+    const pending = new Set();
+    let scheduled = false;
+    function flush() {
+      scheduled = false;
+      const items = Array.from(pending); pending.clear();
+      items.forEach((n) => { if (n.isConnected) iconify(n); });
+    }
+    function schedule() {
+      if (scheduled || !pending.size) return;
+      scheduled = true;
+      (window.requestAnimationFrame || setTimeout)(flush);
+    }
+    function boot() {
+      if (!document.getElementById('app-bg')) {
+        const bg = document.createElement('div');
+        bg.id = 'app-bg'; bg.setAttribute('aria-hidden', 'true');
+        bg.innerHTML = '<div class="ab-grad"></div><div class="ab-img"></div><div class="ab-blob b1"></div><div class="ab-blob b2"></div><div class="ab-blob b3"></div><div class="ab-stars"></div>';
+        document.body.prepend(bg);
+      }
+      new MutationObserver((muts) => {
+        for (const m of muts) m.addedNodes.forEach((n) => { if (n.nodeType === 1 || n.nodeType === 3) pending.add(n); });
+        schedule();
+      }).observe(document.body, { childList: true, subtree: true });
+      iconify(document.body);
+    }
+    if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', () => iconify(document.body));
   })();
   </script>
 
@@ -798,7 +867,7 @@
     // ===================================================================
     const STORAGE_KEY = 'dft2000_complete_v4';
     const defaultState = {
-      activeTab: 'learn', learnSub: 'list', avatar: '🦊', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', bannerPreset: 'nebula', bannerCustom: '', quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', statusFilter: 'all', searchQuery: '',
+      activeTab: 'learn', learnSub: 'list', avatar: 'av1', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', appBg: 'nebula', appBgCustom: '', streakSeasonsDone: [], quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', statusFilter: 'all', searchQuery: '',
       listPage: 1, pageSize: 24, paraFamily: 'all', paraPage: 1, paraPageSize: 6,
       masteredMap: {}, bonusDates: {}, xp: 0, repsMap: {}, customWords: [],
       calendarYear: new Date().getFullYear(), calendarMonth: new Date().getMonth(),
@@ -933,14 +1002,18 @@
       if (!['sec1','sec2','read','listen','writing','review','sec4','dom'].includes(s.quizSection)) s.quizSection = 'sec1';
       if (!['short','medium','long'].includes(s.quizPackFilter)) s.quizPackFilter = 'short';
       if (!['list','fc'].includes(s.learnSub)) s.learnSub = 'list';
-      if (typeof s.avatar !== 'string' || !s.avatar) s.avatar = '🦊';
+      { const LEG = { '🦊': 'av1', '🦉': 'av2', '🦁': 'av3', '🐼': 'av4', '🚀': 'av5', '🎓': 'av6', '🌟': 'av7', '🧠': 'av8' };
+        if (typeof s.avatar !== 'string' || !s.avatar) s.avatar = 'av1';
+        else if (LEG[s.avatar]) s.avatar = LEG[s.avatar]; }
       if (!raw.themeV11) { s.theme = 'dark'; s.themeV11 = true; }
       else { s.theme = raw.theme === 'light' ? 'light' : 'dark'; s.themeV11 = true; }
       if (typeof raw.profileName === 'string') s.profileName = raw.profileName.slice(0, 40);
       if (typeof raw.profileBio === 'string' && raw.profileBio.trim()) s.profileBio = raw.profileBio.slice(0, 60);
       if (typeof raw.avatarCustom === 'string' && raw.avatarCustom.startsWith('data:image/')) s.avatarCustom = raw.avatarCustom;
-      if (['nebula', 'aurora', 'alpine', 'ocean', 'sunset', 'custom'].includes(raw.bannerPreset)) s.bannerPreset = raw.bannerPreset;
-      if (typeof raw.bannerCustom === 'string' && raw.bannerCustom.startsWith('data:image/')) s.bannerCustom = raw.bannerCustom;
+      { const BGM = { stars: 'nebula', water: 'ocean' }; const rb = BGM[raw.appBg] || raw.appBg;
+        if (['nebula', 'aurora', 'alpine', 'ocean', 'sunset', 'custom'].includes(rb)) s.appBg = rb; }
+      if (typeof raw.appBgCustom === 'string' && raw.appBgCustom.startsWith('data:image/')) s.appBgCustom = raw.appBgCustom;
+      s.streakSeasonsDone = Array.isArray(raw.streakSeasonsDone) ? raw.streakSeasonsDone.filter((x) => ['s1','s2','s3','s4'].includes(x)) : [];
       s.quizProgress = raw.quizProgress && typeof raw.quizProgress === 'object' ? raw.quizProgress : {};
       if (!['read','listen'].includes(s.quizReadMode)) s.quizReadMode = 'read';
       s.customPacks = Array.isArray(raw.customPacks) ? raw.customPacks.filter((p) => p && p.pack && Array.isArray(p.items)) : [];
@@ -976,15 +1049,7 @@
     function getWordsMasteredOnDate(ds) {
       return Object.keys(state.masteredMap).filter((id) => state.masteredMap[id] === ds).map(getWordById).filter(Boolean);
     }
-    function calculateStreak() {
-      const dates = new Set(Object.values(state.masteredMap));
-      if (!dates.size) return 0;
-      const c = new Date();
-      if (!dates.has(dateStr(c))) { c.setDate(c.getDate() - 1); if (!dates.has(dateStr(c))) return 0; }
-      let streak = 0;
-      while (dates.has(dateStr(c))) { streak++; c.setDate(c.getDate() - 1); }
-      return streak;
-    }
+    function calculateStreak() { return calculateStreakInfo().streak; }
     function toggleMasterWord(wordId) {
       const word = getWordById(wordId);
       if (!word) return;
@@ -1049,7 +1114,81 @@
     // ===================================================================
     // 3. HEADER & METRICS
     // ===================================================================
-    const LEVEL_NAMES = ['متعلم مبتدئ', 'متعلم مثابر', 'متحدث ناشئ', 'متحدث واثق', 'متقن للمفردات', 'خبير لغوي'];
+    const LEVEL_NAMES = [
+      'مبتدئ فضولي', 'مستكشف الحروف', 'صائد المفردات', 'طالب مثابر', 'بنّاء الجمل',
+      'قارئ ناشئ', 'متمرّس النطق', 'قارئ واثق', 'صاحب السياق', 'متقن الأنماط',
+      'متحدث واثق', 'محاور متقدّم', 'كاتب متمكّن', 'قارئ متعمّق', 'فصيح التعبير',
+      'متحدث طليق', 'باحث لغوي', 'أستاذ المفردات', 'خبير لغوي', 'أيقونة الفرنسية'
+    ];
+    function levelXpReq(L) { return Math.round((150 * Math.pow(L, 1.35)) / 10) * 10; }
+    function computeLevelInfo(xp) {
+      let lvl = 1, rem = Math.max(0, Math.floor(xp || 0));
+      while (lvl < 20) {
+        const req = levelXpReq(lvl);
+        if (rem < req) return { level: lvl, xpInLevel: rem, levelSpan: req, toNext: req - rem, pct: Math.round((rem / req) * 100) };
+        rem -= req;
+        lvl++;
+      }
+      const req = levelXpReq(20);
+      return { level: 20, xpInLevel: Math.min(rem, req), levelSpan: req, toNext: 0, pct: 100 };
+    }
+    const STREAK_SEASONS = [
+      { id: 's1', name: 'مثابر الشهر', days: 30, color: '#f97316', glow: 'rgba(249,115,22,0.55)', glowSoft: 'rgba(249,115,22,0.16)', label: 'الفصل ١' },
+      { id: 's2', name: 'فارس الاستمرار', days: 60, color: '#f43f5e', glow: 'rgba(244,63,94,0.55)', glowSoft: 'rgba(244,63,94,0.16)', label: 'الفصل ٢' },
+      { id: 's3', name: 'حارس الشعلة', days: 120, color: '#a855f7', glow: 'rgba(168,85,247,0.55)', glowSoft: 'rgba(168,85,247,0.16)', label: 'الفصل ٣' },
+      { id: 's4', name: 'سيّد المواظبة', days: 240, color: '#38bdf8', glow: 'rgba(56,189,248,0.55)', glowSoft: 'rgba(56,189,248,0.16)', label: 'الفصل ٤' },
+    ];
+    function calculateStreakInfo() {
+      const activeSet = new Set(Object.values(state.masteredMap));
+      Object.keys(state.bonusDates || {}).forEach((d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) activeSet.add(d); });
+      if (!activeSet.size) return { streak: 0, shields: 0, maxShields: 1, season: STREAK_SEASONS[0], seasonIdx: 0, seasonPct: 0 };
+      const sorted = Array.from(activeSet).sort();
+      const today = getTodayDateStr();
+      const toMs = (s) => new Date(s + 'T00:00:00').getTime();
+      const dayMs = 86400000;
+      let streak = 0, shields = 0, consec = 0;
+      let prev = null;
+      sorted.forEach((ds) => {
+        if (!prev) {
+          streak = 1; consec = 1;
+        } else {
+          const diff = Math.round((toMs(ds) - toMs(prev)) / dayMs);
+          if (diff === 1) {
+            streak++; consec++;
+          } else if (diff === 2 && shields > 0) {
+            shields--; streak++; consec++;
+          } else if (diff > 1) {
+            streak = 1; consec = 1; shields = 0;
+          }
+          const maxS = streak >= 14 ? 2 : 1;
+          if (consec >= 7 && consec % 7 === 0 && shields < maxS) shields++;
+        }
+        prev = ds;
+      });
+      const gapToToday = Math.round((toMs(today) - toMs(prev)) / dayMs);
+      if (gapToToday === 2 && shields > 0) {
+        shields--;
+      } else if (gapToToday > 1) {
+        streak = 0; shields = 0;
+      }
+      // Permanently record completed seasons (never revoked!)
+      if (!Array.isArray(state.streakSeasonsDone)) state.streakSeasonsDone = [];
+      let changed = false;
+      STREAK_SEASONS.forEach((sn) => {
+        if (streak >= sn.days && !state.streakSeasonsDone.includes(sn.id)) {
+          state.streakSeasonsDone.push(sn.id);
+          changed = true;
+        }
+      });
+      if (changed) try { saveState(); } catch (e) {}
+      let seasonIdx = STREAK_SEASONS.findIndex((sn) => streak < sn.days);
+      if (seasonIdx === -1) seasonIdx = STREAK_SEASONS.length - 1;
+      const season = STREAK_SEASONS[seasonIdx];
+      const prevCap = seasonIdx > 0 ? STREAK_SEASONS[seasonIdx - 1].days : 0;
+      const span = Math.max(1, season.days - prevCap);
+      const seasonPct = streak >= season.days ? 100 : Math.min(100, Math.round(((Math.max(0, streak - prevCap)) / span) * 100));
+      return { streak, shields, maxShields: streak >= 14 ? 2 : 1, season, seasonIdx, seasonPct };
+    }
     function updateHeaderAndMetrics() {
       const today = getTodayDateStr();
       const todayCount = getWordsMasteredOnDate(today).length;
@@ -1057,7 +1196,7 @@
       const totalWords = getAllWords().length;
       const streak = calculateStreak();
       const pct = Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100));
-      const level = Math.floor(state.xp / 150) + 1;
+      const lvlInfo = computeLevelInfo(state.xp); const level = lvlInfo.level;
       $('header-streak').textContent = streak;
       $('header-xp').textContent = `${state.xp} XP`;
       if ($('header-daily-text')) $('header-daily-text').textContent = `${todayCount} / ${DAILY_GOAL}`;
@@ -1160,7 +1299,10 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate max-w-[200px]">#${esc(w.number)} • ${groupLabel(w)} • ${esc(w.pos)}</span>
-              <button type="button" data-act="master" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${md ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">${md ? 'متقنة ✓' : 'تحديد كمتقنة'}</button>
+              <div class="flex items-center gap-1.5">
+                ${!md ? `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-2.5 py-1.5 rounded-xl text-xs font-black bg-indigo-600/90 hover:bg-indigo-600 text-white shadow-xs transition cursor-pointer" title="أتقن الكلمة عبر الطقس">✨ طقس الإتقان</button>` : ''}
+                <button type="button" data-act="master" data-id="${esc(w.id)}" class="px-2.5 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${md ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">${md ? 'متقنة ✓' : 'أعرفها'}</button>
+              </div>
             </div>
             <div>
               <div class="flex items-baseline justify-between gap-2 ltr">
@@ -1638,6 +1780,52 @@
         : `أتممت هدف اليوم بالكامل (${todayDone} / ${DAILY_GOAL}) 🎉`;
       const box = $('daily-plan-list');
       if (!plan.words.length) {
+        box.innerHTML = `<div class="text-center py-8 space-y-2"><p class="text-4xl">🏆</p><p class="text-base font-black text-emerald-500">أحسنت! أكملت ٢٠ كلمة اليوم.</p></div>`;
+        return;
+      }
+      box.innerHTML = plan.words.map((w) => {
+        const fam = FAMILIES.find((f) => f.id === w.family);
+        const exs = Array.isArray(w.examples) ? w.examples.slice(0, 3) : [];
+        const md = Boolean(state.masteredMap[w.id]);
+        return `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • #${esc(w.number)}</span>
+            <div class="flex items-center gap-1.5">
+              ${md
+                ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black">مُتقنة ✓</span>`
+                : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer">✨ طقس الإتقان</button>
+                   <button type="button" data-act="dailymaster" data-id="${esc(w.id)}" class="px-2.5 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-700/80 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">أعرفها ✓</button>`}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 ltr">
+            <span class="text-xl font-black text-indigo-600 dark:text-indigo-300">${esc(w.fr)}</span>
+            <span class="text-xs text-slate-500">${esc(w.ipa || '')}</span>
+          </div>
+          <p class="text-base font-black text-slate-900 dark:text-white">${esc(w.ar)} <span class="text-xs font-bold text-slate-500 ltr">(${esc(w.en)})</span></p>
+          ${exs.length ? `<div class="space-y-1.5 pt-2 border-t border-slate-200/70 dark:border-slate-700">${exs.map((ex, idx) => `
+            <div class="text-xs text-slate-600 dark:text-slate-300">
+              <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${idx}" class="ltr font-bold block text-start hover:text-indigo-400 cursor-pointer">🔊 ${esc(ex.fr)}</button>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block">${esc(ex.ar)}</span>
+            </div>`).join('')}</div>` : ''}
+          <div class="flex gap-2 pt-1">
+            <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">🔊 نطق الكلمة</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function openDailyPlanModal() {
+      renderDailyPlanModal();
+      $('daily-plan-modal').classList.remove('hidden');
+    }
+    function renderDailyPlanModal() {
+      const today = getTodayDateStr();
+      const todayDone = getWordsMasteredOnDate(today).length;
+      const plan = buildBalancedDailyWords();
+      $('daily-plan-subtitle').textContent = plan.need
+        ? `أنجزت ${todayDone} / ${DAILY_GOAL} اليوم — إليك ${plan.words.length} كلمة متبقية موزعة بتوازن على الأقسام الـ ٩`
+        : `أتممت هدف اليوم بالكامل (${todayDone} / ${DAILY_GOAL}) 🎉`;
+      const box = $('daily-plan-list');
+      if (!plan.words.length) {
         box.innerHTML = `<div class="text-center py-8 space-y-2"><p class="text-4xl">🏆</p><p class="text-base font-black text-emerald-600">أحسنت! أكملت ٢٠ كلمة اليوم.</p></div>`;
         return;
       }
@@ -2097,29 +2285,54 @@
       $('axis-picker-modal').classList.remove('hidden');
     }
 
-    // ---- PROFILE VIEW, CUSTOMIZATION & QUICK PROGRESS INDEX ----
-    const AVATARS = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
-    const BANNER_PRESETS = [
-      { id: 'nebula', label: 'سديم كوني', cls: 'banner-nebula' },
-      { id: 'aurora', label: 'شفق قطبي', cls: 'banner-aurora' },
-      { id: 'alpine', label: 'قمم الجبال', cls: 'banner-alpine' },
-      { id: 'ocean', label: 'محيط هادئ', cls: 'banner-ocean' },
-      { id: 'sunset', label: 'غسق دافئ', cls: 'banner-sunset' },
+    // ---- LIVE APP BACKGROUND ENGINE ----
+    const APP_BG_PRESETS = [
+      { id: 'nebula', label: 'سديم كوني' },
+      { id: 'aurora', label: 'شفق قطبي' },
+      { id: 'ocean', label: 'محيط هادئ' },
+      { id: 'alpine', label: 'قمم الجبال' },
+      { id: 'sunset', label: 'غسق دافئ' },
     ];
-    function getAvatarInnerHtml(sizeCls = 'text-4xl') {
+    const BG_GRADS = {
+      nebula: 'radial-gradient(120% 80% at 80% 0%, #3b0764 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #0e7490 0%, transparent 55%), linear-gradient(160deg,#07071a,#17103d 60%,#070b22)',
+      aurora: 'radial-gradient(100% 70% at 20% 0%, #0f766e 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, #7c3aed 0%, transparent 55%), linear-gradient(170deg,#04111f,#0b1b33 60%,#06121c)',
+      alpine: 'radial-gradient(120% 70% at 50% 0%, #fb7185 0%, transparent 55%), radial-gradient(100% 60% at 0% 100%, #1e3a8a 0%, transparent 60%), linear-gradient(180deg,#1b1640,#0c1a33 70%,#050b18)',
+      ocean: 'radial-gradient(110% 80% at 100% 0%, #22d3ee 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #1d4ed8 0%, transparent 60%), linear-gradient(170deg,#031a2e,#06254a 60%,#041429)',
+      sunset: 'radial-gradient(120% 80% at 50% 110%, #f97316 0%, transparent 55%), radial-gradient(100% 70% at 100% 0%, #be185d 0%, transparent 60%), linear-gradient(180deg,#2a0f2e,#14082a 70%,#0a0618)'
+    };
+    function applyLiveBackground() {
+      const bg = document.getElementById('app-bg');
+      if (!bg) return;
+      const root = document.documentElement.style;
+      const preset = BG_GRADS[state.appBg] ? state.appBg : 'nebula';
+      root.setProperty('--ab-grad', BG_GRADS[preset]);
+      const profileOn = state.activeTab === 'profile';
+      let img = 'none', custom = false;
+      if (profileOn && state.avatar === 'custom' && state.avatarCustom) {
+        img = `url("${state.avatarCustom}")`;                    // profile: blurred full-screen avatar
+      } else if (state.appBg === 'custom' && state.appBgCustom) {
+        img = `url("${state.appBgCustom}")`; custom = true;      // user's own wallpaper
+      }
+      root.setProperty('--ab-img', img);
+      root.setProperty('--ab-img-op', img !== 'none' ? '1' : '0');
+      bg.classList.toggle('bg-custom', custom);
+      document.body.classList.toggle('profile-mode', profileOn);
+    }
+
+    // ---- PROFILE VIEW, SETTINGS SYNC & ANIMATED RINGS ----
+    const AVATARS = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+    const AV_LEGACY = { '🦊': 'av1', '🦉': 'av2', '🦁': 'av3', '🐼': 'av4', '🚀': 'av5', '🎓': 'av6', '🌟': 'av7', '🧠': 'av8' };
+    function getAvatarInnerHtml() {
       const u = ui.authUser;
-      if (state.avatar === 'custom' && state.avatarCustom) {
-        return `<img src="${esc(state.avatarCustom)}" alt="" class="w-full h-full object-cover" />`;
-      }
-      if ((state.avatar === 'google' || (!AVATARS.includes(state.avatar) && state.avatar !== 'custom')) && u && u.photoURL) {
-        return `<img src="${esc(u.photoURL)}" alt="" class="w-full h-full object-cover" />`;
-      }
-      if (state.avatar !== 'custom' && state.avatar !== 'google') {
-        return avatarSvg(AVATARS.includes(state.avatar) ? state.avatar : 'av1', 'w-full h-full');
-      }
+      const a = AV_LEGACY[state.avatar] || state.avatar;
+      const photo = (src) => `<img src="${esc(src)}" alt="" class="w-full h-full object-cover" />`;
+      if (a === 'custom' && state.avatarCustom) return photo(state.avatarCustom);
+      if (a === 'google' && u && u.photoURL) return photo(u.photoURL);
+      if (AVATARS.includes(a)) return avatarSvg(a, 'w-full h-full');
+      if (u && u.photoURL) return photo(u.photoURL);
       return avatarSvg('av1', 'w-full h-full');
     }
-    function compressImageFile(file, maxW, maxH, cb) {
+    function compressImageFile(file, maxW, maxH, quality, cb) {
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
@@ -2130,24 +2343,36 @@
           const canvas = document.createElement('canvas');
           canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, w, h);
-          cb(canvas.toDataURL('image/jpeg', 0.9));
+          cb(canvas.toDataURL('image/jpeg', quality));
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
-    function buildRingSvg(pct, color, innerHtml) {
+    function buildAnimRingSvg(pct, color, innerHtml) {
       const r = 34, c = 2 * Math.PI * r;
       const clamped = Math.max(0, Math.min(100, pct));
-      const offset = c - (clamped / 100) * c;
+      const targetOffset = c - (clamped / 100) * c;
       return `<div class="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto">
         <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
           <circle cx="40" cy="40" r="${r}" fill="none" stroke="currentColor" stroke-width="6" class="text-slate-200 dark:text-slate-800" />
-          <circle cx="40" cy="40" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" class="ring-circle" />
+          <circle cx="40" cy="40" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-target-offset="${targetOffset.toFixed(1)}" class="ring-circle anim-ring" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center text-center">${innerHtml}</div>
       </div>`;
+    }
+    function animateProfileRings() {
+      const rings = document.querySelectorAll('.anim-ring');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          rings.forEach((el) => {
+            if (el.dataset.targetOffset) el.style.strokeDashoffset = el.dataset.targetOffset;
+          });
+        });
+      });
     }
     const GOLD_MEDAL_SVG = `<svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none">
       <path d="M22 40L16 58L25 53L30 59L32 42" fill="#DC2626"/>
@@ -2161,29 +2386,22 @@
       </defs>
     </svg>`;
 
-    const DRAFT_PROF = { avatar: '🦊', avatarCustom: '', bannerPreset: 'nebula', bannerCustom: '' };
-    function renderProfileEditChoices() {
-      const u = ui.authUser;
-      const avBox = $('prof-avatar-choices');
-      const googleBtn = u && u.photoURL ? `<button type="button" data-act="pickav" data-val="google" class="w-11 h-11 rounded-2xl overflow-hidden border-2 cursor-pointer transition ${DRAFT_PROF.avatar === 'google' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(u.photoURL)}" class="w-full h-full object-cover" /></button>` : '';
-      const customBtn = DRAFT_PROF.avatarCustom ? `<button type="button" data-act="pickav" data-val="custom" class="w-11 h-11 rounded-2xl overflow-hidden border-2 cursor-pointer transition ${DRAFT_PROF.avatar === 'custom' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(DRAFT_PROF.avatarCustom)}" class="w-full h-full object-cover" /></button>` : '';
-      avBox.innerHTML = customBtn + googleBtn + AVATARS.map((av) => `<button type="button" data-act="pickav" data-val="${av}" class="w-11 h-11 rounded-2xl text-xl flex items-center justify-center cursor-pointer transition border ${DRAFT_PROF.avatar === av ? 'bg-indigo-600/25 border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${avatarSvg(av, 'w-full h-full rounded-xl')}</button>`).join('');
-
-      const banBox = $('prof-banner-choices');
-      const customBannerBtn = DRAFT_PROF.bannerCustom ? `<button type="button" data-act="pickban" data-val="custom" class="h-14 rounded-2xl overflow-hidden border-2 relative cursor-pointer ${DRAFT_PROF.bannerPreset === 'custom' ? 'border-indigo-500 ring-2 ring-indigo-400' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(DRAFT_PROF.bannerCustom)}" class="w-full h-full object-cover" /><span class="absolute inset-x-0 bottom-0 bg-black/55 text-[10px] text-white font-bold py-0.5 text-center">صورتي</span></button>` : '';
-      banBox.innerHTML = customBannerBtn + BANNER_PRESETS.map((b) => `<button type="button" data-act="pickban" data-val="${b.id}" class="h-14 rounded-2xl ${b.cls} border-2 relative overflow-hidden cursor-pointer flex items-end justify-center p-1.5 ${DRAFT_PROF.bannerPreset === b.id ? 'border-white ring-2 ring-indigo-400' : 'border-transparent opacity-85 hover:opacity-100'}"><span class="text-[10px] font-black text-white drop-shadow">${b.label}</span></button>`).join('');
-    }
-    function openProfileEditModal() {
+    function renderSettingsProfileControls() {
       const u = ui.authUser;
       const fallbackName = u ? (u.displayName || (u.email ? u.email.split('@')[0] : 'متعلّم الفرنسية')) : 'متعلّم الفرنسية';
-      $('prof-edit-name').value = state.profileName || fallbackName;
-      $('prof-edit-bio').value = state.profileBio || 'مستمر في التعلّم';
-      DRAFT_PROF.avatar = state.avatar || '🦊';
-      DRAFT_PROF.avatarCustom = state.avatarCustom || '';
-      DRAFT_PROF.bannerPreset = state.bannerPreset || 'nebula';
-      DRAFT_PROF.bannerCustom = state.bannerCustom || '';
-      renderProfileEditChoices();
-      $('profile-edit-modal').classList.remove('hidden');
+      if ($('set-prof-name')) $('set-prof-name').value = state.profileName || fallbackName;
+      if ($('set-prof-bio')) $('set-prof-bio').value = state.profileBio || 'مستمر في التعلّم';
+      const avBox = $('set-avatar-choices');
+      if (avBox) {
+        const googleBtn = u && u.photoURL ? `<button type="button" data-act="setav" data-val="google" class="w-10 h-10 rounded-xl overflow-hidden border-2 cursor-pointer transition ${state.avatar === 'google' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(u.photoURL)}" class="w-full h-full object-cover" /></button>` : '';
+        const customBtn = state.avatarCustom ? `<button type="button" data-act="setav" data-val="custom" class="w-10 h-10 rounded-xl overflow-hidden border-2 cursor-pointer transition ${state.avatar === 'custom' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(state.avatarCustom)}" class="w-full h-full object-cover" /></button>` : '';
+        avBox.innerHTML = customBtn + googleBtn + AVATARS.map((av) => `<button type="button" data-act="setav" data-val="${av}" class="w-11 h-11 rounded-xl overflow-hidden cursor-pointer transition border-2 ${(AV_LEGACY[state.avatar] || state.avatar) === av ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-transparent'}">${avatarSvg(av, 'w-full h-full')}</button>`).join('');
+      }
+      const bgBox = $('set-appbg-choices');
+      if (bgBox) {
+        const customBg = state.appBgCustom ? `<button type="button" data-act="setappbg" data-val="custom" class="px-2.5 py-2 rounded-xl border text-[11px] font-black cursor-pointer ${state.appBg === 'custom' ? 'bg-violet-600 text-white border-violet-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">صورتي 🖼️</button>` : '';
+        bgBox.innerHTML = APP_BG_PRESETS.map((b) => `<button type="button" data-act="setappbg" data-val="${b.id}" class="px-2.5 py-2 rounded-xl border text-[11px] font-black cursor-pointer ${state.appBg === b.id ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${b.label}</button>`).join('') + customBg;
+      }
     }
 
     function renderProfileView() {
@@ -2191,46 +2409,30 @@
       const name = state.profileName || (u ? (u.displayName || (u.email ? u.email.split('@')[0] : 'متعلّم الفرنسية')) : 'متعلّم الفرنسية');
       const bio = state.profileBio || 'مستمر في التعلّم';
       const syncTxt = u ? (ui.lastSyncAt ? '☁️ متزامن' : '☁️ متصل بـ Google') : 'حفظ محلي';
-      const presetObj = BANNER_PRESETS.find((b) => b.id === state.bannerPreset) || BANNER_PRESETS[0];
-      const bannerStyle = false
-        ? `background-image: linear-gradient(180deg, rgba(9,13,31,0.3), rgba(9,13,31,0.88)), url('${state.bannerCustom}'); background-size: cover; background-position: center;`
-        : '';
-      const bannerCls = '';
 
       const totalWords = getAllWords().length;
       const totalMastered = Object.keys(state.masteredMap).length;
       const todayCount = getWordsMasteredOnDate(getTodayDateStr()).length;
-      const streak = calculateStreak();
-      const level = Math.floor(state.xp / 100) + 1;
-      const xpInLevel = state.xp % 100;
-      const xpToNext = 100 - xpInLevel;
+      const sInfo = calculateStreakInfo();
+      const lvlInfo = computeLevelInfo(state.xp);
 
+      // Pure Centered Circular Avatar with Vibrant Pulsing Ring (NO banner!)
+      $('profile-hero').className = 'p-4 sm:p-6 flex flex-col items-center text-center space-y-3 bg-transparent border-0 shadow-none';
       $('profile-hero').innerHTML = `
-        <div class="relative px-2 pt-2 pb-4 text-white" style="${bannerStyle ? '' : ''}">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/15 text-[11px] font-bold">${esc(syncTxt)}</span>
-            <div class="flex items-center gap-2">
-              <button type="button" data-act="profedit" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-black cursor-pointer transition">✏️ تخصيص</button>
-              <button type="button" data-act="opensettings" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer transition" title="الإعدادات التقنية">⚙️</button>
-            </div>
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+          <div class="avatar-pulse-ring absolute inset-0 rounded-full p-1"></div>
+          <div class="relative w-[104px] h-[104px] sm:w-[118px] sm:h-[118px] rounded-full bg-slate-900 border-2 border-slate-950 overflow-hidden flex items-center justify-center shadow-2xl">
+            ${getAvatarInnerHtml('text-5xl sm:text-6xl')}
           </div>
-
-          <div class="flex flex-col items-center text-center space-y-2.5">
-            <div class="relative">
-              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 shadow-[0_0_44px_rgba(168,85,247,.5)] flex items-center justify-center">
-                <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">${getAvatarInnerHtml('text-4xl sm:text-5xl')}</div>
-              </div>
-              <button type="button" data-act="profedit" class="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-slate-900 flex items-center justify-center text-xs shadow-md cursor-pointer" title="تغيير الصورة">✏️</button>
-            </div>
-            <div>
-              <h2 class="text-xl sm:text-2xl font-black tracking-tight">${esc(name)}</h2>
-              <p class="text-xs sm:text-sm text-indigo-100/85 font-medium mt-0.5">${esc(bio)}</p>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <span class="px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-black ltr">⚡ ${state.xp} XP</span>
-              ${u ? `<button type="button" data-act="profsync" class="px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold cursor-pointer">☁️ مزامنة</button><button type="button" data-act="profsignout" class="px-3.5 py-1 rounded-full bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/30 text-rose-100 text-xs font-bold cursor-pointer">خروج</button>` : `<button type="button" data-act="profsignin" class="px-4 py-1 rounded-full bg-white text-indigo-900 text-xs font-black shadow cursor-pointer">دخول بـ Google</button>`}
-            </div>
-          </div>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">${esc(name)}</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-indigo-200/80 font-medium mt-0.5">${esc(bio)}</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-600 dark:text-amber-300 text-xs font-black ltr">⚡ ${state.xp} XP</span>
+          <span class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-[11px] font-bold text-slate-700 dark:text-slate-200">${esc(syncTxt)}</span>
+          ${u ? `<button type="button" data-act="profsync" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold cursor-pointer">☁️ مزامنة</button>` : `<button type="button" data-act="profsignin" class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-black cursor-pointer">دخول بـ Google</button>`}
         </div>`;
 
       $('profile-level-card').innerHTML = `
@@ -2239,37 +2441,60 @@
           <div class="flex-1 min-w-0 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white">المستوى ${level} <span class="text-xs font-bold text-indigo-500 dark:text-indigo-300">— ${LEVEL_NAMES[Math.min(LEVEL_NAMES.length - 1, level - 1)]}</span></p>
-                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">باقي <span class="ltr font-black text-amber-500">${xpToNext} XP</span> للوصول إلى المستوى ${level + 1}</p>
+                <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white">المستوى ${lvlInfo.level} <span class="text-xs font-bold text-indigo-500 dark:text-indigo-300">— ${LEVEL_NAMES[Math.min(LEVEL_NAMES.length - 1, lvlInfo.level - 1)]}</span></p>
+                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${lvlInfo.toNext > 0 ? `باقي <span class="ltr font-black text-amber-500">${lvlInfo.toNext} XP</span> للوصول إلى المستوى ${lvlInfo.level + 1}` : 'وصلت إلى أعلى مستوى!'}</p>
               </div>
-              <span class="text-xs sm:text-sm font-black text-violet-600 dark:text-violet-300 ltr shrink-0">${xpInLevel} / 100 XP</span>
+              <span class="text-xs sm:text-sm font-black text-violet-600 dark:text-violet-300 ltr shrink-0">${lvlInfo.xpInLevel} / ${lvlInfo.levelSpan}</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-500" style="width:${xpInLevel}%"></div>
+              <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-500" style="width:${lvlInfo.pct}%"></div>
             </div>
           </div>
         </div>`;
 
-      const streakPct = Math.min(100, Math.round((streak / 30) * 100)) || (streak > 0 ? 15 : 0);
       const mastPct = totalWords > 0 ? Math.round((totalMastered / totalWords) * 100) : 0;
       const todayPct = Math.min(100, Math.round((todayCount / 20) * 100));
 
       $('profile-rings-grid').innerHTML = `
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-indigo-500/20 text-center space-y-1.5 shadow-sm">
-          ${buildRingSvg(streakPct, '#f97316', `<span class="text-lg sm:text-xl">🔥</span><span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white ltr">${streak}</span>`)}
-          <p class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200">أيام الحماس</p>
+        <div class="streak-fire-card bg-white dark:bg-slate-900 rounded-3xl p-3 sm:p-4 border text-center space-y-1.5" style="--fire-glow:${sInfo.season.glow};--fire-glow-soft:${sInfo.season.glowSoft};border-color:${sInfo.season.color}66">
+          ${buildAnimRingSvg(sInfo.seasonPct, sInfo.season.color, `<span class="text-lg sm:text-xl">🔥</span><span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white ltr">${sInfo.streak}</span>`)}
+          <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-white">${sInfo.season.label}</p>
+          <p class="text-[10px] font-bold ltr" style="color:${sInfo.season.color}">${sInfo.streak}/${sInfo.season.days} • 🛡️×${sInfo.shields}</p>
         </div>
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-indigo-500/20 text-center space-y-1.5 shadow-sm">
-          ${buildRingSvg(mastPct, '#10b981', `<span class="text-xs sm:text-sm font-black text-emerald-500 ltr">${mastPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${totalMastered}/${totalWords}</span>`)}
+          ${buildAnimRingSvg(mastPct, '#10b981', `<span class="text-xs sm:text-sm font-black text-emerald-500 ltr">${mastPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${totalMastered}/${totalWords}</span>`)}
           <p class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200">الكلمات المتقنة</p>
         </div>
         <button id="prog-today-card" type="button" class="bg-white dark:bg-slate-900 hover:border-violet-400 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-indigo-500/20 text-center space-y-1.5 shadow-sm cursor-pointer transition">
-          ${buildRingSvg(todayPct, '#8b5cf6', `<span class="text-xs sm:text-sm font-black text-violet-500 ltr">${todayPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${todayCount}/20</span>`)}
+          ${buildAnimRingSvg(todayPct, '#8b5cf6', `<span class="text-xs sm:text-sm font-black text-violet-500 ltr">${todayPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${todayCount}/20</span>`)}
           <p class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200">إنجاز اليوم</p>
         </button>`;
 
+      animateProfileRings();
+      applyLiveBackground();
       const todayBtn = $('prog-today-card');
       if (todayBtn) todayBtn.onclick = openDailyPlanModal;
+
+      const earnedSet = new Set(state.streakSeasonsDone || []);
+      $('profile-seasons-card').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">🔥 فصول الحماس الدائمة</h3>
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">🛡️ درع السماح: ${sInfo.shields}/${sInfo.maxShields}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${STREAK_SEASONS.map((sn) => {
+            const done = earnedSet.has(sn.id);
+            const active = sInfo.season.id === sn.id && !done;
+            return `<div class="rounded-2xl p-3 border transition ${done ? 'bg-slate-800/70' : (active ? 'bg-slate-800/40' : 'bg-slate-50 dark:bg-slate-800/30 opacity-60')}" style="border-color:${done || active ? sn.color + '88' : 'rgba(148,163,184,0.2)'}">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black" style="color:${sn.color}">${sn.label}</span>
+                <span class="text-xs">${done ? '🏅' : (active ? '🔥' : '🔒')}</span>
+              </div>
+              <p class="text-xs font-black text-slate-900 dark:text-white mt-1">${sn.name}</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 ltr mt-0.5">${sn.days} يوم متواصل</p>
+            </div>`;
+          }).join('')}
+        </div>`;
 
       const packs = getAllPacks();
       const pDone = packs.P.filter((t) => state.quizProgress[t.id] && state.quizProgress[t.id].done).length;
@@ -2296,6 +2521,159 @@
           </div>
           <span class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-xs font-black ltr shrink-0">${it.val}</span>
         </button>`).join('');
+    }
+
+    // ---- 3-STEP WORD MASTERY RITUAL ENGINE ----
+    const RITUAL = { word: null, step: 1, traceDone: 0, blindDone: 0, peeked: false, t0: 0, ex: null };
+    function normRitual(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+    function startWordRitual(wordId) {
+      const w = getWordById(wordId);
+      if (!w) return;
+      const exs = Array.isArray(w.examples) && w.examples.length ? w.examples : [];
+      RITUAL.word = w;
+      RITUAL.step = 1;
+      RITUAL.traceDone = 0;
+      RITUAL.blindDone = 0;
+      RITUAL.peeked = false;
+      RITUAL.t0 = performance.now();
+      RITUAL.ex = exs[Math.floor(Math.random() * exs.length)] || null;
+      $('ritual-modal').classList.remove('hidden');
+      renderRitualStep();
+    }
+    function renderRitualStep() {
+      const w = RITUAL.word;
+      if (!w) return;
+      $('ritual-bar-1').className = `h-1.5 rounded-full transition-all ${RITUAL.step >= 1 ? 'bg-indigo-500' : 'bg-slate-200 dark:bg-slate-800'}`;
+      $('ritual-bar-2').className = `h-1.5 rounded-full transition-all ${RITUAL.step >= 2 ? 'bg-violet-500' : 'bg-slate-200 dark:bg-slate-800'}`;
+      $('ritual-bar-3').className = `h-1.5 rounded-full transition-all ${RITUAL.step >= 3 ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'}`;
+      const body = $('ritual-body');
+
+      if (RITUAL.step === 1) {
+        $('ritual-step-label').textContent = `الخطوة ١ من ٣ — التثبيت الشفاف (${RITUAL.traceDone} / 2)`;
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4 border border-slate-200 dark:border-slate-700 text-center space-y-1.5">
+            <p class="text-xs font-bold text-slate-500">${esc(w.ar)} • <span class="ltr">${esc(w.en)}</span></p>
+            <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-xs font-black cursor-pointer">🔊 استماع للنطق</button>
+          </div>
+          <div class="relative">
+            <div class="pointer-events-none select-none px-4 py-3.5 text-xl font-black text-slate-400/35 dark:text-slate-400/25 ltr border border-transparent">${esc(w.fr)}</div>
+            <input id="ritual-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" class="absolute inset-0 w-full rounded-2xl border-2 border-indigo-400/60 bg-transparent px-4 py-3 text-xl font-black text-slate-900 dark:text-white ltr focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>اكتب الكلمة فوق النص الشفاف مرتين</span>
+            <span class="ltr text-indigo-500 font-black">${RITUAL.traceDone} / 2</span>
+          </div>`;
+        const inp = $('ritual-input');
+        inp.focus();
+        inp.oninput = () => {
+          if (normRitual(inp.value) === normRitual(w.fr)) {
+            RITUAL.traceDone++;
+            if (RITUAL.traceDone >= 2) {
+              RITUAL.step = 2;
+              RITUAL.blindDone = 0;
+              renderRitualStep();
+            } else {
+              renderRitualStep();
+            }
+          }
+        };
+      } else if (RITUAL.step === 2) {
+        $('ritual-step-label').textContent = `الخطوة ٢ من ٣ — الاستدعاء الأعمى المتتالي (${RITUAL.blindDone} / 3)`;
+        body.innerHTML = `
+          <div class="rounded-2xl bg-violet-500/10 border border-violet-500/30 p-4 text-center space-y-2">
+            <p class="text-sm font-black text-slate-900 dark:text-white">${esc(w.ar)}</p>
+            <p class="text-xs text-slate-500 ltr">${esc(w.en)}</p>
+            <div id="ritual-peek-word" class="hidden text-lg font-black text-amber-400 ltr">${esc(w.fr)}</div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">🔊 نطق</button>
+              <button id="ritual-peek-btn" type="button" class="px-3 py-1 rounded-xl bg-amber-500/20 text-amber-400 text-xs font-bold cursor-pointer">👁️ تلميح (يعيد العدّاد)</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            ${[1, 2, 3].map((n) => `<span class="px-3 py-1 rounded-full text-xs font-black ${RITUAL.blindDone >= n ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${n}</span>`).join('')}
+          </div>
+          <form id="ritual-blind-form" class="space-y-3">
+            <input id="ritual-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة من الذاكرة..." class="w-full rounded-2xl border-2 border-violet-400/60 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-black text-slate-900 dark:text-white ltr focus:outline-none focus:border-violet-500" />
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-black cursor-pointer">تحقّق (${RITUAL.blindDone + 1} / 3)</button>
+          </form>`;
+        const inp = $('ritual-input');
+        inp.focus();
+        $('ritual-peek-btn').onclick = () => {
+          RITUAL.blindDone = 0;
+          $('ritual-peek-word').classList.remove('hidden');
+          setTimeout(() => { if ($('ritual-peek-word')) $('ritual-peek-word').classList.add('hidden'); }, 1500);
+        };
+        $('ritual-blind-form').onsubmit = (e) => {
+          e.preventDefault();
+          if (normRitual(inp.value) === normRitual(w.fr)) {
+            RITUAL.blindDone++;
+            if (RITUAL.blindDone >= 3) {
+              if (RITUAL.ex) { RITUAL.step = 3; renderRitualStep(); }
+              else completeWordRitual();
+            } else {
+              renderRitualStep();
+            }
+          } else {
+            RITUAL.blindDone = 0;
+            inp.classList.add('border-rose-500');
+            showToast('حاول مجدداً — الكلمة غير مطابقة', 'error');
+            inp.value = '';
+            inp.focus();
+          }
+        };
+      } else if (RITUAL.step === 3) {
+        const ex = RITUAL.ex;
+        $('ritual-step-label').textContent = 'الخطوة ٣ من ٣ — تثبيت جملة السياق';
+        body.innerHTML = `
+          <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 space-y-2">
+            <p class="text-xs font-bold text-emerald-400">اكتب الجملة التالية لتثبيت الكلمة في سياقها:</p>
+            <p class="text-xs text-slate-500 dark:text-slate-300">${esc(ex.ar)}</p>
+            <button type="button" data-act="speaktext" data-text="${esc(ex.fr)}" class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-400 text-xs font-black cursor-pointer">🔊 استماع للجملة</button>
+          </div>
+          <div class="relative">
+            <div class="pointer-events-none select-none px-4 py-3 text-base sm:text-lg font-bold text-slate-400/35 dark:text-slate-400/25 ltr border border-transparent leading-relaxed">${esc(ex.fr)}</div>
+            <textarea id="ritual-sent-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="absolute inset-0 w-full h-full rounded-2xl border-2 border-emerald-400/60 bg-transparent px-4 py-3 text-base sm:text-lg font-bold text-slate-900 dark:text-white ltr focus:outline-none focus:border-emerald-500 resize-none leading-relaxed"></textarea>
+          </div>
+          <button id="ritual-sent-skip" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer">أكملت كتابتها — تحقّق</button>`;
+        const ta = $('ritual-sent-input');
+        ta.focus();
+        const checkSent = () => {
+          const clean = (x) => normRitual(x).replace(/[.,!?;:'"«»()]/g, '');
+          if (clean(ta.value) === clean(ex.fr)) completeWordRitual();
+        };
+        ta.oninput = checkSent;
+        $('ritual-sent-skip').onclick = () => {
+          const clean = (x) => normRitual(x).replace(/[.,!?;:'"«»()]/g, '');
+          if (clean(ta.value) === clean(ex.fr)) completeWordRitual();
+          else showToast('أكمل كتابة الجملة بدقة أولاً', 'error');
+        };
+      }
+    }
+    function completeWordRitual() {
+      const w = RITUAL.word;
+      if (!w) return;
+      const ms = Math.round(performance.now() - RITUAL.t0);
+      const today = getTodayDateStr();
+      const already = Boolean(state.masteredMap[w.id]);
+      if (!already) {
+        state.masteredMap[w.id] = today;
+        state.xp += MASTER_XP + 5;
+        state.selectedCalendarDate = today;
+      } else {
+        state.xp += 5;
+      }
+      const ws = state.writing.words[w.id] || { n: 0, a1: 0, a2: 0, a3: 0, f: 0, box: 0, due: 0, last: 0, bestMs: 0 };
+      ws.n++; ws.a1++;
+      if (!ws.bestMs || ms < ws.bestMs) ws.bestMs = ms;
+      state.writing.words[w.id] = ws;
+      saveState();
+      $('ritual-modal').classList.add('hidden');
+      RITUAL.word = null;
+      updateHeaderAndMetrics();
+      if (!$('daily-plan-modal').classList.contains('hidden')) renderDailyPlanModal();
+      if (!$('view-learn').classList.contains('hidden')) renderWordListView();
+      if (!$('view-profile').classList.contains('hidden')) renderProfileView();
+      showToast(`✨ أتممت طقس إتقان "${w.fr}" بنجاح! (+${already ? 5 : MASTER_XP + 5} XP)`, 'success');
     }
 
     // ===================================================================
@@ -2932,28 +3310,56 @@
     }
 
     const TABS = ['learn', 'practice', 'progress', 'profile'];
+    // --- sliding tab bar -------------------------------------------------
+    function moveTabPill(instant) {
+      const nav = $('mobile-bottom-nav');
+      if (!nav || nav.offsetParent === null) return;
+      const pill = nav.querySelector('.tab-pill');
+      const btn = nav.querySelector('.bottom-tab.is-on');
+      if (!pill || !btn) return;
+      if (instant) pill.classList.add('no-anim');
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.height = btn.offsetHeight + 'px';
+      pill.style.top = btn.offsetTop + 'px';
+      pill.style.setProperty('--pill-x', btn.offsetLeft + 'px');
+      if (instant) { void pill.offsetWidth; pill.classList.remove('no-anim'); }
+    }
+    let tabSaveTimer = null, tabRenderRaf = 0;
     function switchTab(tab) {
-      state.activeTab = TABS.includes(tab) ? tab : 'list';
-      TABS.forEach((t) => {
-        const view = $('view-' + t);
-        if (view) {
-          view.classList.toggle('hidden', t !== state.activeTab);
-          if (t === state.activeTab) { view.classList.remove('view-anim'); void view.offsetWidth; view.classList.add('view-anim'); }
-        }
-      });
+      const next = TABS.includes(tab) ? tab : 'learn';
+      const changed = next !== state.activeTab;
+      state.activeTab = next;
+      // 1) instant visual response: tab bar + visible section (cheap, no data work)
+      document.querySelectorAll('.bottom-tab').forEach((btn) => btn.classList.toggle('is-on', btn.dataset.tab === next));
+      moveTabPill(false);
       document.querySelectorAll('.nav-tab').forEach((btn) => {
-        const active = btn.dataset.tab === state.activeTab;
+        const active = btn.dataset.tab === next;
         btn.className = 'nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ' +
           (active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
       });
-      document.querySelectorAll('.bottom-tab').forEach((btn) => {
-        const active = btn.dataset.tab === state.activeTab;
-        btn.className = 'bottom-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold cursor-pointer ' +
-          (active ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50' : 'text-slate-500 dark:text-slate-400');
+      TABS.forEach((t2) => {
+        const view = $('view-' + t2);
+        if (!view) return;
+        view.classList.toggle('hidden', t2 !== next);
+        if (t2 !== next) view.classList.remove('view-anim');
       });
-      saveState();
-      refreshAllUI();
+      applyLiveBackground();
+      // 2) heavy work (re-render + save) runs after the first frame so the animation never stalls
+      clearTimeout(tabSaveTimer);
+      tabSaveTimer = setTimeout(() => { try { saveState(); } catch (e) {} }, 700);
+      cancelAnimationFrame(tabRenderRaf);
+      tabRenderRaf = requestAnimationFrame(() => {
+        tabRenderRaf = requestAnimationFrame(() => {
+          refreshAllUI();
+          const view = $('view-' + next);
+          if (view && changed) { view.classList.remove('view-anim'); void view.offsetWidth; view.classList.add('view-anim'); }
+        });
+      });
     }
+    window.addEventListener('resize', () => moveTabPill(true));
+    window.addEventListener('orientationchange', () => setTimeout(() => moveTabPill(true), 250));
+    document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('app-paused', document.hidden); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveTabPill(true)).catch(() => {});
     function renderAccountCard() {
       const card = $('account-card'); if (!card) return;
       const u = ui.authUser;
@@ -3012,6 +3418,7 @@
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       $('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      applyLiveBackground();
     }
 
     // ===================================================================
@@ -3234,10 +3641,11 @@
           renderAxisPickerList();
           break;
         }
-        case 'profedit': openProfileEditModal(); break;
-        case 'opensettings': $('settings-modal').classList.remove('hidden'); break;
-        case 'pickav': DRAFT_PROF.avatar = el.dataset.val; renderProfileEditChoices(); break;
-        case 'pickban': DRAFT_PROF.bannerPreset = el.dataset.val; renderProfileEditChoices(); break;
+        case 'opensettings': renderSettingsProfileControls(); $('settings-modal').classList.remove('hidden'); break;
+        case 'setav': state.avatar = el.dataset.val; saveState(); applyLiveBackground(); renderSettingsProfileControls(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); break;
+        case 'setappbg': state.appBg = el.dataset.val; saveState(); applyLiveBackground(); renderSettingsProfileControls(); break;
+        case 'startritual': startWordRitual(el.dataset.id); break;
+        case 'speaktext': if (typeof speakFrench === 'function') speakFrench(el.dataset.text); break;
         case 'qzsec': state.quizSection = el.dataset.val; saveState(); renderPracticeView(); break;
         case 'qzmatch': if (ui.quiz && ui.quiz.questions[ui.quiz.idx] && ui.quiz.questions[ui.quiz.idx].type === 'quick_match') {
           const q = ui.quiz.questions[ui.quiz.idx], side = el.dataset.side, mid = el.dataset.id;
@@ -3393,7 +3801,7 @@
     });
 
     document.querySelectorAll('.nav-tab, .bottom-tab').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
-    $('open-settings-btn').onclick = () => { renderAccountCard(); updateNotificationStatusText(); $('settings-modal').classList.remove('hidden'); };
+    $('open-settings-btn').onclick = () => { renderSettingsProfileControls(); renderAccountCard(); updateNotificationStatusText(); $('settings-modal').classList.remove('hidden'); };
     $('close-settings-btn').onclick = () => $('settings-modal').classList.add('hidden');
     $('settings-modal').addEventListener('click', (e) => { if (e.target === $('settings-modal')) $('settings-modal').classList.add('hidden'); });
     $('theme-toggle-btn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
@@ -3443,30 +3851,19 @@
     $('axis-picker-close').onclick = () => $('axis-picker-modal').classList.add('hidden');
     $('axis-picker-modal').onclick = (e) => { if (e.target === $('axis-picker-modal')) $('axis-picker-modal').classList.add('hidden'); };
     $('axis-picker-search').oninput = (e) => { AXIS_PICKER.query = e.target.value; renderAxisPickerList(); };
-    $('prof-edit-close').onclick = () => $('profile-edit-modal').classList.add('hidden');
-    $('prof-edit-cancel').onclick = () => $('profile-edit-modal').classList.add('hidden');
-    $('profile-edit-modal').onclick = (e) => { if (e.target === $('profile-edit-modal')) $('profile-edit-modal').classList.add('hidden'); };
-    $('prof-avatar-upload').onchange = (e) => {
+    $('ritual-close-btn').onclick = () => { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; };
+    $('ritual-modal').onclick = (e) => { if (e.target === $('ritual-modal')) { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; } };
+    if ($('set-prof-name')) $('set-prof-name').oninput = (e) => { state.profileName = e.target.value.trim().slice(0, 40); saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
+    if ($('set-prof-bio')) $('set-prof-bio').oninput = (e) => { state.profileBio = e.target.value.trim().slice(0, 60) || 'مستمر في التعلّم'; saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
+    if ($('set-avatar-upload')) $('set-avatar-upload').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
-      compressImageFile(f, 768, 768, (url) => { DRAFT_PROF.avatarCustom = url; DRAFT_PROF.avatar = 'custom'; renderProfileEditChoices(); });
+      compressImageFile(f, 400, 400, 0.92, (url) => { state.avatarCustom = url; state.avatar = 'custom'; saveState(); renderSettingsProfileControls(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); showToast('تم تحديث الصورة بجودة عالية', 'success'); });
       e.target.value = '';
     };
-    $('prof-banner-upload').onchange = (e) => {
+    if ($('set-appbg-upload')) $('set-appbg-upload').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
-      compressImageFile(f, 1600, 640, (url) => { DRAFT_PROF.bannerCustom = url; DRAFT_PROF.bannerPreset = 'custom'; renderProfileEditChoices(); });
+      compressImageFile(f, 1280, 1280, 0.86, (url) => { state.appBgCustom = url; state.appBg = 'custom'; saveState(); applyLiveBackground(); renderSettingsProfileControls(); showToast('تم تعيين خلفية التطبيق', 'success'); });
       e.target.value = '';
-    };
-    $('prof-edit-save').onclick = () => {
-      state.profileName = $('prof-edit-name').value.trim().slice(0, 40);
-      state.profileBio = $('prof-edit-bio').value.trim().slice(0, 60) || 'مستمر في التعلّم';
-      state.avatar = DRAFT_PROF.avatar;
-      state.avatarCustom = DRAFT_PROF.avatarCustom;
-      state.bannerPreset = DRAFT_PROF.bannerPreset;
-      state.bannerCustom = DRAFT_PROF.bannerCustom;
-      saveState();
-      $('profile-edit-modal').classList.add('hidden');
-      renderProfileView();
-      showToast('تم حفظ تغييرات الملف الشخصي', 'success');
     };
 
     $('open-add-modal-btn').onclick = openAddModal;
@@ -3496,6 +3893,8 @@
     };
     window.dftSetAuthUi(null);
     switchTab(TABS.includes(state.activeTab) ? state.activeTab : 'learn');
+    moveTabPill(true);
+    requestAnimationFrame(() => moveTabPill(true));
     setTimeout(checkReminder, 1500);
   })();
   </script>
