@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dictionnaire Français Trilingue 2000 — قاموس الفرنسية الثلاثي</title>
-  <meta name="theme-color" content="#090d1f" />
+  <meta name="theme-color" content="#111a32" />
   <meta name="description" content="قاموس الفرنسية الثلاثي: ٢٠٠٠ كلمة بالفرنسية والإنجليزية والعربية مع النطق وثلاثة أمثلة لكل كلمة" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -181,6 +181,57 @@
     @keyframes viewIn { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
     .view-anim { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
 
+
+
+    /* ===== v16: calm mixed visual system ===== */
+    :root { color-scheme: light; --dft-ink:#17213b; --dft-muted:#71809c; --dft-violet:#6958d8; --dft-teal:#13a99b; --dft-line:#e5e9f2; }
+    html:not(.dark) { background:#f3f5fb; }
+    html:not(.dark) body { background:linear-gradient(180deg,#f7f8fc 0%,#eef1f8 100%) !important; color:var(--dft-ink); }
+    html.dark { background:#0c1224; color-scheme:dark; }
+    html.dark body { background:#0c1224 !important; color:#edf1fb; }
+    #app-bg { background:#0c1224 !important; }
+    #app-bg .ab-grad { background:var(--ab-grad, linear-gradient(145deg,#111a32 0%,#171936 52%,#102b35 100%)) !important; }
+    #app-bg .ab-blob, #app-bg .ab-stars { opacity:0 !important; animation:none !important; }
+    header { border-bottom:1px solid rgba(125,139,174,.16) !important; box-shadow:0 8px 28px rgba(20,29,56,.06) !important; }
+    html:not(.dark) header { background:rgba(250,251,255,.94) !important; }
+    html.dark header { background:rgba(13,19,39,.94) !important; }
+    main { max-width:1120px !important; }
+    input, select, textarea { border-radius:14px !important; }
+    button { -webkit-tap-highlight-color:transparent; }
+    button:not(:disabled) { transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease; }
+    button:not(:disabled):active { transform:scale(.975); }
+    .nav-tab, .bottom-tab { letter-spacing:.01em; }
+    #mobile-bottom-nav { border-top:1px solid rgba(125,139,174,.2) !important; }
+    html:not(.dark) #mobile-bottom-nav { background:rgba(250,251,255,.96) !important; box-shadow:0 -8px 28px rgba(25,35,65,.08) !important; }
+    html.dark #mobile-bottom-nav { background:rgba(13,19,39,.96) !important; box-shadow:0 -8px 28px rgba(0,0,0,.24) !important; }
+    #mobile-bottom-nav .tab-pill { background:linear-gradient(120deg,#6958d8,#12a99b) !important; box-shadow:0 6px 18px rgba(87,91,190,.22) !important; }
+    .word-card { position:relative; overflow:hidden; border:1px solid var(--dft-line) !important; border-radius:22px !important; background:#fff !important; box-shadow:0 8px 24px rgba(31,43,78,.045) !important; padding:18px !important; gap:15px !important; }
+    .word-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#6b5bd7,#20b5a4); opacity:.85; }
+    .word-card.is-mastered { border-color:rgba(19,169,155,.38) !important; }
+    .word-card .word-title { color:#5d55c9 !important; font-size:clamp(24px,3vw,29px) !important; line-height:1.2; letter-spacing:-.035em; }
+    .word-card .word-translation { color:#18233d !important; font-size:17px !important; font-weight:800; }
+    .word-card .word-meta { color:#78849d; font-size:11px; }
+    .word-card .word-status { border-radius:999px; padding:5px 10px; font-size:10px; font-weight:800; background:#f0f1ff; color:#6258c8; }
+    .word-card.is-mastered .word-status { background:#e5f7f3; color:#078879; }
+    .word-card .word-action { border-radius:12px; min-height:36px; }
+    .word-card .word-details { border-top:1px solid #edf0f6; padding-top:12px; }
+    .word-card .word-example { border:1px solid #edf0f6; background:#f7f8fc; border-radius:14px; padding:11px 12px; }
+    .word-card .word-example-fr { color:#4e54b9; font-weight:800; line-height:1.55; }
+    .word-card .word-example-ar { color:#697690; font-size:12px; margin-top:3px; }
+    .word-card .word-example-en { color:#97a1b4; font-size:11px; margin-top:2px; }
+    html.dark .word-card { background:linear-gradient(155deg,#18213a 0%,#151d33 100%) !important; border-color:rgba(142,157,197,.17) !important; box-shadow:0 12px 28px rgba(0,0,0,.18) !important; }
+    html.dark .word-card .word-title { color:#c2baff !important; }
+    html.dark .word-card .word-translation { color:#f2f4fc !important; }
+    html.dark .word-card .word-details { border-color:rgba(154,169,207,.15); }
+    html.dark .word-card .word-example { background:rgba(35,47,77,.72); border-color:rgba(154,169,207,.12); }
+    html.dark .word-card .word-example-fr { color:#c7c2ff; }
+    html.dark .word-card .word-example-ar { color:#bac5dc; }
+    html.dark .word-card .word-status { background:rgba(111,94,220,.18); color:#c6beff; }
+    html.dark .word-card.is-mastered .word-status { background:rgba(16,185,129,.14); color:#6ee7c8; }
+    html.dark .word-card .word-action.secondary { background:rgba(255,255,255,.07) !important; border-color:rgba(255,255,255,.1) !important; color:#d5dcef !important; }
+    html.dark .word-card .word-example-en { color:#8e9bb7; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -262,7 +313,6 @@
         <span id="title-total-words" class="hidden">2000</span>
         <span id="title-total-groups" class="hidden">148</span>
         <span id="stat-filtered-count" class="hidden">2000</span>
-        <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-2"></div>
         <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-2"></div>
 
         <div id="words-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
@@ -512,7 +562,7 @@
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v15</span></h3>
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v16</span></h3>
         <button id="close-settings-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
       </div>
 
@@ -652,10 +702,10 @@
     </div>
   </div>
 
-  <script>window.DFT_BUILD="15";</script>
-  <script src="packs.js?v=15"></script>
-  <script src="data.js?v=15"></script>
-  <script src="core.js?v=15"></script>
+  <script>window.DFT_BUILD="16";</script>
+  <script src="packs.js?v=16"></script>
+  <script src="data.js?v=16"></script>
+  <script src="core.js?v=16"></script>
     <script>
   /* ===== v15 visual helpers (global): line icons, illustrated avatars, living background ===== */
   (function () {
@@ -1302,42 +1352,49 @@
       renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
 
       grid.innerHTML = pageItems.map((w) => {
-        const md = state.masteredMap[w.id];
-        const ex = w.examples || [];
-        const first = ex[0];
-        const more = ex.slice(1);
-        const liaison = w.liaison ? ` • ربط: <span class="ltr inline-block">${esc(w.liaison.letter)} → [${esc(w.liaison.sound)}]</span>` : '';
+        const md = Boolean(state.masteredMap[w.id]);
+        const examples = w.examples || [];
+        const statusLabel = md ? 'متقنة' : 'قيد التعلّم';
         return `
-        <article class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border transition flex flex-col justify-between gap-3 ${md ? 'border-emerald-400/50 dark:border-emerald-700/60' : 'border-slate-200 dark:border-slate-800 hover:border-indigo-400/50'}">
+        <article class="word-card ${md ? 'is-mastered' : ''} flex flex-col justify-between">
           <div class="flex items-start justify-between gap-3">
-            <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="text-start group cursor-pointer flex-1 min-w-0">
-              <div class="flex items-center gap-2 ltr">
-                <h3 class="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-300 group-hover:text-indigo-400 transition truncate">${esc(w.fr)}</h3>
-                <span class="ico-wrap text-indigo-400 opacity-75 group-hover:opacity-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="word-meta ltr">#${esc(w.number)}</span>
+                <span class="word-status">${statusLabel}</span>
               </div>
-              <p class="text-base font-black text-slate-900 dark:text-white mt-1">${esc(w.ar)}</p>
-            </button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${!md ? `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">إتقان</button>` : ''}
-              <button type="button" data-act="master" data-id="${esc(w.id)}" class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black transition cursor-pointer ${md ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-500 border border-slate-200 dark:border-slate-700'}" title="${md ? 'مُتقنة' : 'تحديد كمتقنة'}">✓</button>
+              <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="text-start group cursor-pointer block max-w-full">
+                <span class="flex items-center gap-2 ltr">
+                  <span class="word-title font-black truncate">${esc(w.fr)}</span>
+                  <span class="ico-wrap text-teal-500 shrink-0" aria-label="استمع للنطق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+                </span>
+              </button>
+              <p class="word-translation mt-1.5">${esc(w.ar)}</p>
+              <p class="word-meta ltr mt-1">${esc(w.en || '')}</p>
+            </div>
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button type="button" data-act="master" data-id="${esc(w.id)}" class="word-action w-9 h-9 flex items-center justify-center ${md ? 'bg-emerald-500 text-white' : 'secondary bg-slate-100 border border-slate-200 text-slate-500'}" title="${md ? 'إلغاء الإتقان' : 'تحديد كمتقنة'}" aria-label="${md ? 'إلغاء الإتقان' : 'تحديد كمتقنة'}">${md ? '✓' : '○'}</button>
+              ${!md ? `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="word-action px-3 bg-gradient-to-l from-violet-600 to-indigo-600 text-white text-xs font-extrabold shadow-sm">إتقان</button>` : ''}
             </div>
           </div>
-
-          <details class="group pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            <summary class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 select-none">
-              <span>الأمثلة والتفاصيل • #${esc(w.number)}</span>
+          <details class="word-details group">
+            <summary class="flex items-center justify-between gap-3 text-xs font-bold text-slate-500 dark:text-slate-300 select-none">
+              <span class="flex items-center gap-2"><span class="text-teal-500">＋</span> الأمثلة والنطق <span class="word-meta">(${examples.length})</span></span>
               <span class="transition-transform group-open:rotate-180">⌄</span>
             </summary>
             <div class="pt-3 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                <span class="ltr font-semibold">${esc(w.en)} ${w.ipa ? `• ${esc(w.ipa)}` : ''}</span>
-                <button type="button" data-act="speakslow" data-id="${esc(w.id)}" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold cursor-pointer">نطق بطيء</button>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  ${w.ipa ? `<p class="word-meta ltr">IPA · ${esc(w.ipa)}</p>` : ''}
+                  ${w.pr ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">النطق التقريبي: <strong class="text-slate-700 dark:text-slate-200">${esc(w.pr)}</strong></p>` : ''}
+                </div>
+                <button type="button" data-act="speakslow" data-id="${esc(w.id)}" class="word-action secondary px-3 py-2 bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold">استمع ببطء</button>
               </div>
-              ${w.pr ? `<p class="text-[11px] text-slate-500">النطق التقريبي: <span class="font-bold text-slate-700 dark:text-slate-300">${esc(w.pr)}</span></p>` : ''}
-              ${w.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3 py-2">${esc(w.note)}</p>` : ''}
-              ${(w.examples || []).map((ex, idx) => `<div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 px-3 py-2 text-xs space-y-0.5">
-                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${idx}" class="ltr font-bold text-indigo-600 dark:text-indigo-300 text-start block cursor-pointer">${esc(ex.fr)}</button>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">${esc(ex.ar)}</p>
+              ${w.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800/60">${esc(w.note)}</p>` : ''}
+              ${examples.map((ex, idx) => `<div class="word-example">
+                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${idx}" class="word-example-fr ltr text-start block w-full cursor-pointer">${esc(ex.fr)}</button>
+                <p class="word-example-ar">${esc(ex.ar)}</p>
+                ${ex.en ? `<p class="word-example-en ltr">${esc(ex.en)}</p>` : ''}
               </div>`).join('')}
             </div>
           </details>
