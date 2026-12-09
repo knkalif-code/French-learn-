@@ -69,20 +69,39 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    html.dark .word-card-v20 {
+    html.dark .word-card-v21 {
       background: #131735 !important;
       border: 1px solid #242c57 !important;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
-    html.dark .word-card-v20[open] {
+    html.dark .word-card-v21[open] {
       background: #14193a !important;
       border-color: #5b3fd6 !important;
       box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 14px 34px -14px rgba(109, 74, 255, 0.35);
     }
-    .word-card-v20[open] .wc-collapsed { display: none; }
-    .word-card-v20:not([open]) .wc-expanded { display: none; }
+    .word-card-v21[open] .wc-collapsed { display: none; }
+    .word-card-v21:not([open]) .wc-expanded { display: none; }
     .silent-letter { color: #8c95c6; opacity: 0.68; font-weight: 700; }
     html:not(.dark) .silent-letter { color: #94a3b8; opacity: 0.78; }
+
+    
+    /* Sub-tabs sliding pill (الكلمات | البطاقات) */
+    .sub-tab-track { position: relative; }
+    .sub-tab-pill {
+      position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: 0; border-radius: 9999px; pointer-events: none;
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      box-shadow: 0 4px 18px rgba(124,58,237,.55), inset 0 1px 1px rgba(255,255,255,.32);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), width .28s cubic-bezier(.22, 1, .36, 1);
+      will-change: transform;
+    }
+    .sub-tab-btn { position: relative; z-index: 1; }
+
+    /* Glowing glass pill for bottom navigation */
+    #mobile-bottom-nav .tab-pill {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: linear-gradient(135deg, rgba(139,92,246,0.94), rgba(99,102,241,0.92)) !important;
+      box-shadow: 0 0 24px rgba(139,92,246,0.65), inset 0 1px 1px rgba(255,255,255,0.45) !important;
+    }
 
     /* Focus/Exam Mode & Profile Header Deduplication */
     body.focus-mode header { display: none !important; }
@@ -247,7 +266,7 @@
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
 
   <!-- Top Sticky App Header -->
-  <header class="sticky top-0 z-30 bg-white dark:bg-[#0d1129] border-b border-slate-200 dark:border-[#222952]">
+  <header class="relative z-20 bg-transparent">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -292,26 +311,26 @@
 
     <!-- TAB 1: LEARN (Calm & Minimalist - 1000046124.png layout) -->
     <section id="view-learn" class="space-y-3.5">
-      <div class="bg-white dark:bg-[#121735] rounded-full p-1 border border-slate-200 dark:border-[#252d59] grid grid-cols-2 gap-1">
-        <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="py-2 rounded-full text-xs sm:text-sm font-black bg-indigo-600 text-white cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكلمات</span></button>
-        <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="py-2 rounded-full text-xs sm:text-sm font-black text-slate-600 dark:text-slate-300 cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>البطاقات</span></button>
+      <div id="learn-sub-track" class="sub-tab-track bg-white dark:bg-[#121735] rounded-full p-1 border border-slate-200 dark:border-[#252d59] grid grid-cols-2">
+        <span id="learn-sub-pill" class="sub-tab-pill" aria-hidden="true"></span>
+        <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="sub-tab-btn py-2.5 rounded-full text-sm sm:text-base font-black text-white cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكلمات</span></button>
+        <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="sub-tab-btn py-2.5 rounded-full text-sm sm:text-base font-black text-slate-600 dark:text-slate-300 cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>البطاقات</span></button>
       </div>
 
       <div id="view-list" class="space-y-3.5">
         <div class="flex items-center gap-2">
-          <div class="relative flex-1 flex items-center rounded-2xl border border-slate-200 dark:border-[#252d59] bg-white dark:bg-[#121735] px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-violet-500 transition">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-400 shrink-0 ml-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="search-input" type="search" placeholder="ابحث عن كلمة..." class="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" />
-            <span class="h-5 w-px bg-slate-200 dark:bg-[#283160] mx-2.5 shrink-0"></span>
-            <button id="open-learn-filter-btn" type="button" aria-label="تصفية الكلمات" class="p-1 rounded-lg text-slate-500 dark:text-slate-300 hover:text-violet-400 cursor-pointer transition shrink-0"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
+          <div class="relative flex-1 flex items-center rounded-2xl border border-slate-200 dark:border-[#252d59] bg-white dark:bg-[#121735] px-4 py-3 focus-within:ring-2 focus-within:ring-violet-500 transition">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="search-input" type="search" placeholder="ابحث عن كلمة..." class="w-full bg-transparent text-sm sm:text-base font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" />
+            <span class="h-6 w-px bg-slate-200 dark:bg-[#2a3368] mx-3 shrink-0"></span>
+            <button id="open-learn-filter-btn" type="button" aria-label="تصفية الكلمات" class="p-1.5 rounded-xl bg-slate-100 dark:bg-[#1b2147] text-slate-600 dark:text-slate-200 hover:text-violet-400 cursor-pointer transition shrink-0 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
           </div>
-          <span class="hidden sm:inline-flex px-3 py-2.5 rounded-2xl bg-white dark:bg-[#121735] border border-slate-200 dark:border-[#252d59] text-xs font-black text-slate-500 ltr shrink-0"><span id="stat-mastered-count">0</span>/<span id="stat-total-count">2000</span></span>
+          <span class="hidden sm:inline-flex px-3.5 py-3 rounded-2xl bg-white dark:bg-[#121735] border border-slate-200 dark:border-[#252d59] text-xs font-black text-slate-500 ltr shrink-0"><span id="stat-mastered-count">0</span>/<span id="stat-total-count">2000</span></span>
         </div>
 
         <span id="title-total-words" class="hidden">2000</span>
         <span id="title-total-groups" class="hidden">148</span>
         <span id="stat-filtered-count" class="hidden">2000</span>
-        <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-2"></div>
 
         <div id="words-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
@@ -489,26 +508,24 @@
         <button id="learn-filter-close" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black flex items-center justify-center cursor-pointer">×</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4">
-        <div class="space-y-1.5">
-          <label class="text-xs font-extrabold text-slate-500">المحور</label>
+        <div class="space-y-2">
+          <label class="text-xs font-extrabold text-slate-400">المواضيع الدلالية (تصفية ذكية للمفردات)</label>
+          <div id="filter-topic-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="space-y-2">
+          <label class="text-xs font-extrabold text-slate-400">الأقسام والمحاور (اضغط على القسم للتوسيع)</label>
+          <div id="filter-family-accordion" class="space-y-1.5"></div>
           <select id="group-select-dropdown" class="hidden"></select>
-          <button id="group-picker-btn" type="button" data-act="openaxis" data-target="group-select-dropdown" data-title="اختر المحور — قائمة الكلمات" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-bold flex items-center justify-between gap-2 text-start hover:border-indigo-400 transition cursor-pointer">
-            <span id="group-picker-label" class="truncate">كل المحاور</span>
-            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </button>
         </div>
         <div class="space-y-1.5">
-          <label for="status-filter" class="text-xs font-extrabold text-slate-500">حالة الإتقان</label>
-          <select id="status-filter" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-bold cursor-pointer">
-            <option value="all">كل الحالات</option>
-            <option value="unmastered">غير المتقنة فقط</option>
+          <label for="status-filter" class="text-xs font-extrabold text-slate-400">حالة الإتقان</label>
+          <select id="status-filter" class="w-full rounded-2xl border border-slate-300 dark:border-[#2a3368] bg-slate-50 dark:bg-[#191f45] px-4 py-2.5 text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+            <option value="all">جميع الكلمات</option>
             <option value="mastered">المتقنة فقط</option>
+            <option value="unmastered">غير المتقنة فقط</option>
           </select>
         </div>
-        <div class="space-y-1.5">
-          <span class="text-xs font-extrabold text-slate-500 block">الأقسام</span>
-          <div id="category-family-pills" class="flex flex-wrap gap-2"></div>
-        </div>
+        <div id="category-family-pills" class="hidden"></div>
       </div>
     </div>
   </div>
@@ -687,7 +704,7 @@
   </div>
 
   <!-- MODAL: DAILY BALANCED PLAN (20 WORDS) -->
-  <div id="daily-plan-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <div id="daily-plan-modal" class="fixed inset-0 z-50 hidden bg-[#070917] flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 my-8 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 shrink-0">
         <div>
@@ -925,7 +942,7 @@
     // ===================================================================
     const STORAGE_KEY = 'dft2000_complete_v4';
     const defaultState = {
-      activeTab: 'learn', learnSub: 'list', avatar: 'av1', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', appBg: 'nebula', appBgCustom: '', streakSeasonsDone: [], quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', statusFilter: 'all', searchQuery: '',
+      activeTab: 'learn', learnSub: 'list', avatar: 'av1', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', appBg: 'midnight', appBgCustom: '', streakSeasonsDone: [], quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', selectedTopic: 'all', statusFilter: 'all', searchQuery: '',
       listPage: 1, pageSize: 24, paraFamily: 'all', paraPage: 1, paraPageSize: 6,
       masteredMap: {}, bonusDates: {}, xp: 0, repsMap: {}, customWords: [],
       calendarYear: new Date().getFullYear(), calendarMonth: new Date().getMonth(),
@@ -1307,6 +1324,27 @@
     }
 
     
+    
+    const SEMANTIC_TOPICS = [
+      { id: 'family', name: 'العائلة والناس', re: /\b(family|mother|father|mom|dad|parent|son|daughter|brother|sister|child|children|baby|husband|wife|uncle|aunt|cousin|friend|neighbor|person|people|man|woman|boy|girl|guest|human)\b|عائلة|أم|أب|أخ|أخت|ابن|ابنة|طفل|صديق|زوج|إنسان/i },
+      { id: 'body', name: 'الجسم والصحة', re: /\b(body|head|face|eye|ear|nose|mouth|tooth|teeth|hand|arm|leg|foot|feet|heart|blood|skin|hair|back|neck|finger|health|sick|ill|pain|doctor|hospital|medicine|sleep|tired|breath)\b|جسم|رأس|وجه|عين|أذن|أنف|فم|يد|رجل|قلب|صحة|مريض|طبيب|دواء|نوم/i },
+      { id: 'numbers', name: 'الأرقام والكميات', re: /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|number|count|first|second|third|half|quarter|many|much|few|little|more|less|all|some|every|amount|total|price|cost|money)\b|رقم|عدد|واحد|اثنان|ثلاثة|أربعة|خمسة|عشرة|مائة|ألف|كثير|قليل|نصف|سعر|مال/i },
+      { id: 'colors', name: 'الألوان والأشكال', re: /\b(color|colour|red|blue|green|yellow|black|white|orange|pink|purple|brown|gray|grey|gold|silver|dark|light|bright|shape|circle|square|line|size|big|small|long|short|wide|tall)\b|لون|أحمر|أزرق|أخضر|أصفر|أسود|أبيض|برتقالي|وردي|بنفسجي|رمادي|شكل|دائرة|كبير|صغير/i },
+      { id: 'food', name: 'الطعام والشراب', re: /\b(food|eat|drink|water|bread|milk|coffee|tea|juice|meat|fish|chicken|fruit|apple|vegetable|rice|egg|cheese|butter|sugar|salt|cake|soup|breakfast|lunch|dinner|meal|hungry|thirsty|restaurant|cook)\b|طعام|أكل|شرب|ماء|خبز|حليب|قهوة|شاي|لحم|سمك|فاكهة|خضر|فطور|غداء|عشاء|مطعم/i },
+      { id: 'nature', name: 'الطبيعة والطقس', re: /\b(nature|weather|climate|sun|moon|star|sky|cloud|rain|snow|wind|storm|hot|cold|warm|cool|season|spring|summer|autumn|winter|tree|flower|plant|forest|mountain|river|sea|ocean|lake|earth|world|animal|bird|dog|cat)\b|طبيعة|طقس|مناخ|شمس|قمر|سماء|مطر|ثلج|رياح|حار|بارد|فصل|ربيع|صيف|خريف|شتاء|شجرة|بحر|جبل|حيوان/i },
+      { id: 'time', name: 'الوقت والتقويم', re: /\b(time|day|night|morning|afternoon|evening|today|tomorrow|yesterday|week|month|year|hour|minute|second|clock|early|late|now|soon|always|never|often|sometimes|before|after|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)\b|وقت|يوم|ليل|صباح|مساء|اليوم|غداً|أمس|أسبوع|شهر|سنة|ساعة|دقيقة|دائماً|أبداً|قبل|بعد/i },
+      { id: 'home', name: 'البيت والأماكن', re: /\b(home|house|room|kitchen|bedroom|bathroom|door|window|wall|floor|table|chair|bed|key|city|town|village|street|road|building|shop|store|market|park|garden|library|church|mosque|place|country)\b|بيت|منزل|غرفة|مطبخ|باب|نافذة|طاولة|كرسي|سرير|مدينة|شارع|سوق|حديقة|مكان|بلد/i },
+      { id: 'travel', name: 'السفر والمواصلات', re: /\b(travel|trip|journey|car|bus|train|plane|airport|station|ticket|passport|hotel|bag|luggage|map|drive|fly|walk|arrive|leave|return|north|south|east|west|left|right|far|near)\b|سفر|رحلة|سيارة|حافلة|قطار|طائرة|مطار|محطة|تذكرة|فندق|خريطة|يمين|يسار|قريب|بعيد/i },
+      { id: 'work', name: 'العمل والدراسة', re: /\b(work|job|office|company|boss|worker|school|university|class|student|teacher|book|page|read|write|learn|study|exam|test|question|answer|pen|paper|computer|phone|email|language|word|sentence)\b|عمل|وظيفة|مكتب|شركة|مدرسة|جامعة|طالب|أستاذ|كتاب|قراءة|كتابة|تعلم|امتحان|سؤال|جواب|حاسوب|هاتف|لغة/i },
+      { id: 'emotions', name: 'المشاعر والعقل', re: /\b(feel|feeling|emotion|happy|sad|angry|afraid|fear|love|hate|like|hope|wish|dream|think|know|remember|forget|understand|believe|idea|mind|memory|sorry|thank|please|smile|laugh|cry|surprise)\b|شعور|سعيد|حزين|غاضب|خوف|حب|أمل|حلم|تفكير|معرفة|تذكر|نسيان|فهم|فكرة|شكراً|ابتسامة/i }
+    ];
+    function getWordTopic(w) {
+      const hay = `${w.en || ''} ${w.ar || ''} ${w.fr || ''}`;
+      for (const t of SEMANTIC_TOPICS) if (t.re.test(hay)) return t.id;
+      return 'other';
+    }
+    const TOPIC_META = [...SEMANTIC_TOPICS.map((t) => ({ id: t.id, name: t.name })), { id: 'other', name: 'مواضيع أخرى متفرقة' }];
+
     const SILENT_EXCEPTIONS = new Set(['bus','fils','sac','lac','mer','fer','avec','sept','huit','neuf','dix','six','gaz','nez','riz','sud','est','ouest','nord','ours','sens','plus','tous','os','as','vis','lis','air','or','cor','sol','vol','bol','col','mal','bal','cal','sel','tel','fil','nul','mur','sur','dur','pur','car','par','bar','tar']);
     function formatFrenchSilent(fr) {
       if (!fr) return '';
@@ -1342,6 +1380,40 @@
       return out;
     }
 
+    
+    function renderFilterModalControls() {
+      const tBox = $('filter-topic-pills');
+      if (tBox) {
+        const counts = {};
+        getAllWords().forEach((w) => { const tid = getWordTopic(w); counts[tid] = (counts[tid] || 0) + 1; });
+        const mkTopicBtn = (id, label, cnt) => {
+          const on = (state.selectedTopic || 'all') === id;
+          return `<button type="button" data-act="settopic" data-val="${id}" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${on ? 'bg-violet-600 text-white' : 'bg-[#191f45] text-slate-300 border border-[#2a3368] hover:border-violet-500'}">${esc(label)} <span class="opacity-70 ltr">(${cnt})</span></button>`;
+        };
+        tBox.innerHTML = mkTopicBtn('all', 'كل المواضيع', getAllWords().length) + TOPIC_META.map((t) => mkTopicBtn(t.id, t.name, counts[t.id] || 0)).join('');
+      }
+      const fBox = $('filter-family-accordion');
+      if (fBox) {
+        const allActive = state.selectedFamily === 'all' && state.selectedGroup === 'all';
+        let h = `<button type="button" data-act="setfam" data-val="all" class="w-full text-start px-3.5 py-2.5 rounded-xl text-xs font-black cursor-pointer transition ${allActive ? 'bg-violet-600 text-white' : 'bg-[#191f45] text-slate-200 border border-[#2a3368]'}">كل الأقسام والمحاور (${getAllWords().length})</button>`;
+        h += FAMILIES.map((f) => {
+          const isOpen = state.selectedFamily === f.id;
+          const grps = CURRICULUM.groups.filter((g) => g.family === f.id);
+          return `<div class="rounded-xl border ${isOpen ? 'border-violet-500/60 bg-[#151a3b]' : 'border-[#252d59] bg-[#121735]'} overflow-hidden">
+            <button type="button" data-act="setfam" data-val="${f.id}" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-black text-white cursor-pointer">
+              <span>${esc(f.name)}</span>
+              <span class="text-[11px] text-slate-400 ltr">${grps.length} محور ${isOpen ? '▴' : '▾'}</span>
+            </button>
+            ${isOpen ? `<div class="px-2.5 pb-2.5 flex flex-wrap gap-1.5 border-t border-[#242c57] pt-2">
+              <button type="button" data-act="setgrp" data-val="all" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.selectedGroup === 'all' ? 'bg-violet-600 text-white' : 'bg-[#191f45] text-slate-300'}">كل محاور القسم</button>
+              ${grps.map((g) => `<button type="button" data-act="setgrp" data-val="${g.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.selectedGroup === g.id ? 'bg-violet-600 text-white' : 'bg-[#191f45] text-slate-300'}">محور ${g.number}</button>`).join('')}
+            </div>` : ''}
+          </div>`;
+        }).join('');
+        fBox.innerHTML = h;
+      }
+    }
+
     function renderWordListView() {
       const pills = $('category-family-pills');
       pills.innerHTML = '';
@@ -1364,6 +1436,7 @@
       const filtered = getAllWords().filter((w) => {
         if (allowed && !allowed.has(w.group)) return false;
         if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
+        if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
         const m = Boolean(state.masteredMap[w.id]);
         if (state.statusFilter === 'mastered' && !m) return false;
         if (state.statusFilter === 'unmastered' && m) return false;
@@ -1375,7 +1448,7 @@
       const grid = $('words-grid'), emptyEl = $('words-empty-state');
       if (!filtered.length) {
         grid.innerHTML = ''; emptyEl.classList.remove('hidden');
-        renderPaginationBar('pagination-top', 1, 1, 0); renderPaginationBar('pagination-bottom', 1, 1, 0);
+        renderPaginationBar('pagination-bottom', 1, 1, 0);
         return;
       }
       emptyEl.classList.add('hidden');
@@ -1383,20 +1456,19 @@
       state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
       const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
       const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      renderPaginationBar('pagination-top', state.listPage, totalPages, filtered.length, change);
       renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
 
       grid.innerHTML = pageItems.map((w, idx) => {
         const md = state.masteredMap[w.id];
         const openAttr = (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()) ? ' open' : '';
         return `
-        <details class="word-card-v20 rounded-2xl overflow-hidden transition"${openAttr}>
+        <details class="word-card-v21 rounded-2xl overflow-hidden transition"${openAttr}>
           <summary class="wc-collapsed px-4 py-3.5 flex items-center justify-between gap-3 select-none">
             <div class="min-w-0 text-start">
               <p class="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">${esc(w.ar)}</p>
               <p class="text-[11px] font-bold text-slate-500 dark:text-[#8e96c8] mt-0.5 flex items-center gap-1.5 flex-wrap">
                 <span class="text-violet-400">|</span>
-                <span>الأمثلة والتفاصيل • #${esc(w.number)}</span>
+                <span>الأمثلة والتفاصيل • ${esc(w.number)}</span>
                 ${w.en ? `<span class="ltr px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1b224b] text-[10px] text-slate-600 dark:text-[#a5b0e3]">${esc(w.en)}</span>` : ''}
               </p>
             </div>
@@ -1411,10 +1483,10 @@
               <div class="flex items-center gap-2">
                 ${md
                   ? `<button type="button" data-act="master" data-id="${esc(w.id)}" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center gap-1.5 cursor-pointer" title="إلغاء الإتقان"><span>إتقان</span><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>`
-                  : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1 rounded-full text-xs font-black bg-violet-600 hover:bg-violet-500 text-white cursor-pointer transition">إتقان</button><button type="button" data-act="master" data-id="${esc(w.id)}" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black bg-slate-100 dark:bg-[#1a2046] text-slate-400 hover:text-emerald-400 border border-slate-200 dark:border-[#2a3368] cursor-pointer" title="تحديد كمتقنة">✓</button>`}
+                  : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3.5 py-1 rounded-full text-xs font-black bg-violet-600 hover:bg-violet-500 text-white cursor-pointer transition">إتقان</button>`}
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-400 dark:text-[#8e96c8] ltr">#${esc(w.number)}</span>
+                <span class="text-xs font-bold text-slate-400 dark:text-[#8e96c8] ltr">${esc(w.number)}</span>
                 <button type="button" onclick="this.closest('details').removeAttribute('open')" class="p-1 text-slate-400 hover:text-white cursor-pointer" aria-label="طي البطاقة"><svg viewBox="0 0 24 24" class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
               </div>
             </div>
@@ -1902,12 +1974,12 @@
         const md = Boolean(state.masteredMap[w.id]);
         return `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • #${esc(w.number)}</span>
+            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • ${esc(w.number)}</span>
             <div class="flex items-center gap-1.5">
               ${md
                 ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black">مُتقنة ✓</span>`
                 : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer">✨ طقس الإتقان</button>
-                   <button type="button" data-act="dailymaster" data-id="${esc(w.id)}" class="px-2.5 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-700/80 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">أعرفها ✓</button>`}
+                   `}
             </div>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2 ltr">
@@ -1947,8 +2019,8 @@
         const ex = (w.examples && w.examples[0]) || null;
         return `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • #${esc(w.number)}</span>
-            <button type="button" data-act="dailymaster" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer">متقنة ✓</button>
+            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • ${esc(w.number)}</span>
+            
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2 ltr">
             <span class="text-xl font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</span>
@@ -2504,6 +2576,7 @@
       { id: 'sunset', label: 'غسق دافئ' },
     ];
     const BG_GRADS = {
+      midnight: 'radial-gradient(110% 70% at 85% 0%, rgba(88,28,135,0.38) 0%, transparent 52%), linear-gradient(180deg, #070917 0%, #090c1f 60%, #060814 100%)',
       nebula: 'radial-gradient(120% 80% at 80% 0%, #3b0764 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #0e7490 0%, transparent 55%), linear-gradient(160deg,#07071a,#17103d 60%,#070b22)',
       aurora: 'radial-gradient(100% 70% at 20% 0%, #0f766e 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, #7c3aed 0%, transparent 55%), linear-gradient(170deg,#04111f,#0b1b33 60%,#06121c)',
       alpine: 'radial-gradient(120% 70% at 50% 0%, #fb7185 0%, transparent 55%), radial-gradient(100% 60% at 0% 100%, #1e3a8a 0%, transparent 60%), linear-gradient(180deg,#1b1640,#0c1a33 70%,#050b18)',
@@ -2514,7 +2587,7 @@
       const bg = document.getElementById('app-bg');
       if (!bg) return;
       const root = document.documentElement.style;
-      const preset = BG_GRADS[state.appBg] ? state.appBg : 'nebula';
+      const preset = BG_GRADS[state.appBg] ? state.appBg : 'midnight';
       root.setProperty('--ab-grad', BG_GRADS[preset]);
       const profileOn = state.activeTab === 'profile';
       let img = 'none', custom = false;
@@ -2980,41 +3053,41 @@
       return out + (diff > 0 ? ` <span class="text-xs text-amber-600 font-bold">(ينقص ${diff} كلمة)</span>` : '');
     }
     function wrTraceOverlayHtml(typed, target, blind) {
-      const t = wrNorm(typed), b = wrNorm(target);
       const tRaw = String(typed || '');
       const bRaw = String(target || '');
-      const len = Math.max(b.length, bRaw.length);
-      // Split target into words & spaces while tracking global char index
-      let html = '';
+      const curPos = Math.min(tRaw.length, bRaw.length);
+      let out = '';
       let i = 0;
       while (i < bRaw.length) {
         if (bRaw[i] === ' ') {
-          const caret = (i === t.length) ? ' is-caret' : '';
-          const typedCh = i < t.length ? (t[i] === b[i] ? 'is-ok' : 'is-bad') : 'is-ghost';
-          html += `<span class="wr-ch ${typedCh}${caret}" style="width:0.42em">&nbsp;</span>`;
+          const isCaret = (i === curPos);
+          const hasTyped = i < tRaw.length;
+          const ok = hasTyped && tRaw[i] === ' ';
+          const cls = hasTyped ? (ok ? 'is-ok' : 'is-bad') : 'is-ghost';
+          out += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}" style="width:0.45em">&nbsp;</span>`;
           i++;
           continue;
         }
         let j = i;
         while (j < bRaw.length && bRaw[j] !== ' ') j++;
-        const isActiveWord = t.length >= i && t.length <= j;
-        html += `<span class="wr-word-tok${isActiveWord ? ' is-active' : ''}">`;
+        const isActiveWord = curPos >= i && curPos <= j;
+        out += `<span class="wr-word-tok${isActiveWord ? ' is-active' : ''}">`;
         for (let k = i; k < j; k++) {
           const ch = bRaw[k];
-          const isCaret = (k === t.length);
+          const isCaret = (k === curPos);
           let cls = blind ? 'is-blank' : 'is-ghost';
           let disp = blind ? '_' : ch;
-          if (k < t.length) {
-            const ok = wrNorm(tRaw[k] || t[k]) === wrNorm(ch);
+          if (k < tRaw.length) {
+            const ok = wrNorm(tRaw[k]) === wrNorm(ch);
             cls = ok ? 'is-ok' : 'is-bad';
-            disp = ok ? ch : (tRaw[k] || ch);
+            disp = ok ? ch : tRaw[k];
           }
-          html += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}">${esc(disp)}</span>`;
+          out += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}">${esc(disp)}</span>`;
         }
-        html += '</span>';
+        out += '</span>';
         i = j;
       }
-      return html;
+      return out;
     }
 
     function wrActiveWordHint(typed, target) {
@@ -3061,7 +3134,7 @@
           </div>
 
           <div class="wr-canvas" onclick="var i=document.getElementById('wr-input');if(i)i.focus();">
-            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" aria-label="اكتب الجملة هنا" />
+            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="${String(target || '').length}" class="wr-hidden-input" aria-label="اكتب الجملة هنا" />
             <div id="wr-trace-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml(typed, target, blind)}</div>
           </div>
 
@@ -3079,6 +3152,7 @@
       if (!inp) return;
       inp.oninput = () => {
         if (!stateObj.startMs && inp.value.length) stateObj.startMs = Date.now();
+        if (inp.value.length > targetFr.length) inp.value = inp.value.slice(0, targetFr.length);
         stateObj.typed = inp.value;
         const g = $('wr-trace-guide');
         if (g) g.innerHTML = wrTraceOverlayHtml(stateObj.typed, targetFr, isBlind);
@@ -3659,24 +3733,20 @@
         btn.className = 'nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ' +
           (active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
       });
+      refreshAllUI();
+      if (window.__dftIconify) window.__dftIconify($('view-' + next) || document.body);
       TABS.forEach((t2) => {
         const view = $('view-' + t2);
         if (!view) return;
-        view.classList.toggle('hidden', t2 !== next);
-        if (t2 !== next) view.classList.remove('view-anim');
+        const isTarget = t2 === next;
+        view.classList.toggle('hidden', !isTarget);
+        view.classList.remove('view-anim');
+        if (isTarget && changed) { void view.offsetWidth; view.classList.add('view-anim'); }
       });
       applyLiveBackground();
-      // 2) heavy work (re-render + save) runs after the first frame so the animation never stalls
+      if (next === 'learn') requestAnimationFrame(moveLearnSubPill);
       clearTimeout(tabSaveTimer);
-      tabSaveTimer = setTimeout(() => { try { saveState(); } catch (e) {} }, 700);
-      cancelAnimationFrame(tabRenderRaf);
-      tabRenderRaf = requestAnimationFrame(() => {
-        tabRenderRaf = requestAnimationFrame(() => {
-          refreshAllUI();
-          const view = $('view-' + next);
-          if (view && changed) { view.classList.remove('view-anim'); void view.offsetWidth; view.classList.add('view-anim'); }
-        });
-      });
+      tabSaveTimer = setTimeout(() => saveState(), 250);
     }
     window.addEventListener('resize', () => moveTabPill(true));
     window.addEventListener('orientationchange', () => setTimeout(() => moveTabPill(true), 250));
@@ -4053,6 +4123,9 @@
         case 'wrhide': if (ui.wr) { ui.wr.hidden = true; renderWritingView(); } break;
         case 'wrcheck': wrCheck(); break;
         case 'wrspd': { const spds = [1, 1.25, 0.75]; const cur = state.writing.speed || 1; state.writing.speed = spds[(spds.indexOf(cur) + 1) % spds.length]; saveState(); renderWritingView(); break; }
+        case 'settopic': { state.selectedTopic = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
+        case 'setfam': { state.selectedFamily = val || 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
+        case 'setgrp': { state.selectedGroup = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR'); break; }
         case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR', 0.65); break; }
         case 'wrdictcue': ui.wrDictShowCue = !ui.wrDictShowCue; renderWritingView(); break;
