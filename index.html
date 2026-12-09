@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dictionnaire Français Trilingue 2000 — قاموس الفرنسية الثلاثي</title>
-  <meta name="theme-color" content="#111a32" />
+  <meta name="theme-color" content="#090d1f" />
   <meta name="description" content="قاموس الفرنسية الثلاثي: ٢٠٠٠ كلمة بالفرنسية والإنجليزية والعربية مع النطق وثلاثة أمثلة لكل كلمة" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -15,14 +15,104 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <script>
     if (window.tailwind) {
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { arabic: ['Tajawal', 'sans-serif'], latin: ['Inter', 'sans-serif'] } } } };
     }
   </script>
   <style>
-    body { font-family: 'Tajawal', 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Tajawal', 'Cairo', 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .ltr { direction: ltr; text-align: left; font-family: 'Inter', 'Tajawal', sans-serif; }
+    .ltr-center { direction: ltr; text-align: center; font-family: 'Inter', sans-serif; }
+    .ctx-token { transition: all 0.16s ease; }
+    .ctx-token:hover { transform: translateY(-1px); }
+    button, .nav-tab, .bottom-tab { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes sheetUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    .sheet-anim { animation: sheetUp 0.2s cubic-bezier(0.16, 1, 0.3, 1); overscroll-behavior: contain; }
+    [id$="-modal"], [id$="-modal"] > div, [id$="-modal"] .overflow-y-auto, .overflow-y-auto { overscroll-behavior: contain; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+    /* Dark theme: solid opaque surfaces (no transparent bleed-through) + keep #app-bg visible everywhere */
+    html.dark { background: #070a1f; }
+    html.dark body,
+    html.dark body.dark\:bg-slate-950 { background: transparent !important; color: #f1f5f9; }
+    html.dark header {
+      background: #0d1129 !important;
+      border-bottom: 1px solid #222952 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.dark .dark\:bg-slate-900,
+    html.dark .bg-white.dark\:bg-slate-900 {
+      background: #131735 !important;
+      border-color: #242c57 !important;
+      box-shadow: 0 10px 28px -14px rgba(2, 6, 23, 0.85);
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.dark .dark\:bg-slate-950:not(body) {
+      background-color: #0b0e24 !important;
+    }
+    html.dark .dark\:bg-slate-800,
+    html.dark .dark\:bg-slate-800\/60,
+    html.dark .dark\:bg-slate-800\/50 {
+      background-color: #191f45 !important;
+      border-color: #293366 !important;
+    }
+    html.dark [id$="-modal"] {
+      background: rgba(5, 8, 22, 0.86) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.dark .word-card-v20 {
+      background: #131735 !important;
+      border: 1px solid #242c57 !important;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    html.dark .word-card-v20[open] {
+      background: #14193a !important;
+      border-color: #5b3fd6 !important;
+      box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 14px 34px -14px rgba(109, 74, 255, 0.35);
+    }
+    .word-card-v20[open] .wc-collapsed { display: none; }
+    .word-card-v20:not([open]) .wc-expanded { display: none; }
+    .silent-letter { color: #8c95c6; opacity: 0.68; font-weight: 700; }
+    html:not(.dark) .silent-letter { color: #94a3b8; opacity: 0.78; }
+
+    /* Focus/Exam Mode & Profile Header Deduplication */
+    body.focus-mode header { display: none !important; }
+    body.focus-mode #mobile-bottom-nav { display: none !important; }
+    body.profile-mode #header-stats-pills { display: none !important; }
+
+    /* Larger comfortable reading & writing text */
+    .reading-passage-body { font-size: 1.15rem !important; line-height: 2 !important; }
+    @media (min-width: 640px) { .reading-passage-body { font-size: 1.28rem !important; line-height: 2.1 !important; } }
+    
+    /* SentenceStep-style Inline Typing Canvas */
+    .wr-canvas { position: relative; background: #0c0f24; border: 1px solid #252c56; border-radius: 1.35rem; padding: 1.35rem 1.15rem; cursor: text; transition: border-color .2s ease, box-shadow .2s ease; }
+    html:not(.dark) .wr-canvas { background: #f8fafc; border-color: #cbd5e1; }
+    .wr-canvas:focus-within { border-color: #7c3aed; box-shadow: 0 0 0 1px rgba(124,58,237,.35), 0 14px 36px -14px rgba(124,58,237,.45); }
+    .wr-hidden-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 10; font-size: 16px; cursor: text; background: transparent; border: 0; outline: none; caret-color: transparent; }
+    .wr-word-tok { display: inline-flex; flex-wrap: nowrap; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+    .wr-word-tok.is-active { border-bottom-color: rgba(148,163,184,0.45); }
+    .wr-ch { display: inline-block; min-width: 0.28em; transition: color .08s ease; border-bottom: 3px solid transparent; padding-bottom: 1px; }
+    .wr-ch.is-ok { color: #ffffff; }
+    html:not(.dark) .wr-ch.is-ok { color: #0f172a; }
+    .wr-ch.is-bad { color: #fb7185; border-bottom-color: #f43f5e; }
+    .wr-ch.is-ghost { color: rgba(148,163,184,0.38); }
+    html:not(.dark) .wr-ch.is-ghost { color: rgba(100,116,139,0.42); }
+    .wr-ch.is-blank { color: rgba(148,163,184,0.45); font-weight: 600; }
+    .wr-ch.is-caret { border-bottom-color: #8b5cf6 !important; box-shadow: 0 4px 10px -2px rgba(139,92,246,.85); }
+    .wr-stat-pill { background: #141938; border: 1px solid #262f60; border-radius: 9999px; padding: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 800; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .wr-stat-pill.is-glow { border-color: rgba(124,58,237,.65); box-shadow: 0 0 18px rgba(124,58,237,.35); color: #a78bfa; }
+    html:not(.dark) .wr-stat-pill { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+
+    #wr-input { font-size: 16px !important; padding-top: 0.85rem !important; padding-bottom: 0.85rem !important; }
     .ltr { direction: ltr; text-align: left; font-family: 'Inter', 'Tajawal', sans-serif; }
     .ltr-center { direction: ltr; text-align: center; font-family: 'Inter', sans-serif; }
     .ctx-token { transition: all 0.16s ease; }
@@ -36,37 +126,6 @@
     .sheet-anim { animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
-    /* Dark theme: the living background layer (#app-bg) replaces the old body gradient */
-    html.dark { background: #070a1f; }
-    html.dark body { background: transparent !important; color: #f1f5f9; }
-    html.dark header {
-      background: rgba(9, 13, 31, 0.85) !important;
-      border-bottom-color: rgba(139, 92, 246, 0.2) !important;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-    html.dark #mobile-bottom-nav {
-      background: rgba(9, 13, 31, 0.92) !important;
-      border-top-color: rgba(139, 92, 246, 0.22) !important;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
-    }
-    html.dark .dark\:bg-slate-900,
-    html.dark .bg-white.dark\:bg-slate-900 {
-      background: rgba(17, 23, 49, 0.74) !important;
-      border-color: rgba(139, 92, 246, 0.2) !important;
-      box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.65);
-    }
-    html.dark .dark\:bg-slate-950 {
-      background-color: #070b19 !important;
-    }
-    html.dark .dark\:bg-slate-800,
-    html.dark .dark\:bg-slate-800\/60,
-    html.dark .dark\:bg-slate-800\/50 {
-      background-color: rgba(30, 39, 78, 0.68) !important;
-      border-color: rgba(139, 92, 246, 0.18) !important;
-    }
     html.dark .nav-tab.bg-indigo-600 {
       background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
       box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
@@ -163,10 +222,10 @@
     #mobile-bottom-nav .tab-track { position: relative; }
     #mobile-bottom-nav .tab-pill {
       position: absolute; top: 0; left: 0; z-index: 0; border-radius: 1rem; pointer-events: none;
-      background: linear-gradient(135deg, #7c3aed, #06b6d4);
-      box-shadow: 0 8px 22px -6px rgba(124,58,237,.65), inset 0 1px 0 rgba(255,255,255,.28);
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      box-shadow: 0 6px 22px -4px rgba(124,58,237,.62), inset 0 1px 0 rgba(255,255,255,.22);
       transform: translate3d(var(--pill-x, 0px), 0, 0);
-      transition: transform .46s cubic-bezier(.3, 1.28, .5, 1);
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1);
       will-change: transform;
     }
     #mobile-bottom-nav .tab-pill.no-anim { transition: none; }
@@ -175,62 +234,11 @@
     #mobile-bottom-nav .bottom-tab.is-on, html.dark #mobile-bottom-nav .bottom-tab.is-on { color: #fff; }
     #mobile-bottom-nav .bottom-tab:active { transform: scale(.92); }
     #mobile-bottom-nav .bottom-tab .ico-wrap svg { width: 1.35rem; height: 1.35rem; }
-    html.dark #mobile-bottom-nav { background: rgba(10,12,32,.82) !important; border-color: rgba(167,139,250,.22) !important; box-shadow: 0 -10px 40px -12px rgba(124,58,237,.35) !important; }
+    html.dark #mobile-bottom-nav { background: #111530 !important; border-top: 1px solid #252c56 !important; border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; box-shadow: 0 -8px 28px rgba(2, 6, 23, 0.75) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
     /* views: cheap fade (opacity + tiny lift, runs on the compositor) */
     @keyframes viewIn { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
     .view-anim { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
-
-
-
-    /* ===== v16: calm mixed visual system ===== */
-    :root { color-scheme: light; --dft-ink:#17213b; --dft-muted:#71809c; --dft-violet:#6958d8; --dft-teal:#13a99b; --dft-line:#e5e9f2; }
-    html:not(.dark) { background:#f3f5fb; }
-    html:not(.dark) body { background:linear-gradient(180deg,#f7f8fc 0%,#eef1f8 100%) !important; color:var(--dft-ink); }
-    html.dark { background:#0c1224; color-scheme:dark; }
-    html.dark body { background:#0c1224 !important; color:#edf1fb; }
-    #app-bg { background:#0c1224 !important; }
-    #app-bg .ab-grad { background:var(--ab-grad, linear-gradient(145deg,#111a32 0%,#171936 52%,#102b35 100%)) !important; }
-    #app-bg .ab-blob, #app-bg .ab-stars { opacity:0 !important; animation:none !important; }
-    header { border-bottom:1px solid rgba(125,139,174,.16) !important; box-shadow:0 8px 28px rgba(20,29,56,.06) !important; }
-    html:not(.dark) header { background:rgba(250,251,255,.94) !important; }
-    html.dark header { background:rgba(13,19,39,.94) !important; }
-    main { max-width:1120px !important; }
-    input, select, textarea { border-radius:14px !important; }
-    button { -webkit-tap-highlight-color:transparent; }
-    button:not(:disabled) { transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease; }
-    button:not(:disabled):active { transform:scale(.975); }
-    .nav-tab, .bottom-tab { letter-spacing:.01em; }
-    #mobile-bottom-nav { border-top:1px solid rgba(125,139,174,.2) !important; }
-    html:not(.dark) #mobile-bottom-nav { background:rgba(250,251,255,.96) !important; box-shadow:0 -8px 28px rgba(25,35,65,.08) !important; }
-    html.dark #mobile-bottom-nav { background:rgba(13,19,39,.96) !important; box-shadow:0 -8px 28px rgba(0,0,0,.24) !important; }
-    #mobile-bottom-nav .tab-pill { background:linear-gradient(120deg,#6958d8,#12a99b) !important; box-shadow:0 6px 18px rgba(87,91,190,.22) !important; }
-    .word-card { position:relative; overflow:hidden; border:1px solid var(--dft-line) !important; border-radius:22px !important; background:#fff !important; box-shadow:0 8px 24px rgba(31,43,78,.045) !important; padding:18px !important; gap:15px !important; }
-    .word-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#6b5bd7,#20b5a4); opacity:.85; }
-    .word-card.is-mastered { border-color:rgba(19,169,155,.38) !important; }
-    .word-card .word-title { color:#5d55c9 !important; font-size:clamp(24px,3vw,29px) !important; line-height:1.2; letter-spacing:-.035em; }
-    .word-card .word-translation { color:#18233d !important; font-size:17px !important; font-weight:800; }
-    .word-card .word-meta { color:#78849d; font-size:11px; }
-    .word-card .word-status { border-radius:999px; padding:5px 10px; font-size:10px; font-weight:800; background:#f0f1ff; color:#6258c8; }
-    .word-card.is-mastered .word-status { background:#e5f7f3; color:#078879; }
-    .word-card .word-action { border-radius:12px; min-height:36px; }
-    .word-card .word-details { border-top:1px solid #edf0f6; padding-top:12px; }
-    .word-card .word-example { border:1px solid #edf0f6; background:#f7f8fc; border-radius:14px; padding:11px 12px; }
-    .word-card .word-example-fr { color:#4e54b9; font-weight:800; line-height:1.55; }
-    .word-card .word-example-ar { color:#697690; font-size:12px; margin-top:3px; }
-    .word-card .word-example-en { color:#97a1b4; font-size:11px; margin-top:2px; }
-    html.dark .word-card { background:linear-gradient(155deg,#18213a 0%,#151d33 100%) !important; border-color:rgba(142,157,197,.17) !important; box-shadow:0 12px 28px rgba(0,0,0,.18) !important; }
-    html.dark .word-card .word-title { color:#c2baff !important; }
-    html.dark .word-card .word-translation { color:#f2f4fc !important; }
-    html.dark .word-card .word-details { border-color:rgba(154,169,207,.15); }
-    html.dark .word-card .word-example { background:rgba(35,47,77,.72); border-color:rgba(154,169,207,.12); }
-    html.dark .word-card .word-example-fr { color:#c7c2ff; }
-    html.dark .word-card .word-example-ar { color:#bac5dc; }
-    html.dark .word-card .word-status { background:rgba(111,94,220,.18); color:#c6beff; }
-    html.dark .word-card.is-mastered .word-status { background:rgba(16,185,129,.14); color:#6ee7c8; }
-    html.dark .word-card .word-action.secondary { background:rgba(255,255,255,.07) !important; border-color:rgba(255,255,255,.1) !important; color:#d5dcef !important; }
-    html.dark .word-card .word-example-en { color:#8e9bb7; }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 
   </style>
 </head>
@@ -239,75 +247,65 @@
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
 
   <!-- Top Sticky App Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
-      <div class="flex items-center justify-between gap-2 sm:gap-3">
+  <header class="sticky top-0 z-30 bg-white dark:bg-[#0d1129] border-b border-slate-200 dark:border-[#222952]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden" aria-label="2000"><svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 12c4-2 8-1 11 1v17c-3-2-7-3-11-1z" fill="#fff" fill-opacity=".92"/><path d="M31 12c-4-2-8-1-11 1v17c3-2 7-3 11-1z" fill="#fff" fill-opacity=".7"/><path d="M20 4l1.4 2.9 3.2.5-2.3 2.2.5 3.2L20 11.2l-2.8 1.6.5-3.2-2.3-2.2 3.2-.5z" fill="#fde68a"/></svg></div>
+          <div class="w-10 h-10 rounded-2xl text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden" aria-label="فرنسي ٢٠٠٠"><svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 6l-1.5 9-3.5 11-3 7h4.2l1.8-4.5h4l1.8 4.5H28l-3-7-3.5-11L20 6zm0 11.5l1.6 5.5h-3.2L20 17.5z" fill="#fff"/><rect x="26" y="29" width="10" height="6" rx="1.5" fill="#fff"/><rect x="26" y="29" width="3.3" height="6" rx="1" fill="#2563eb"/><rect x="32.7" y="29" width="3.3" height="6" rx="1" fill="#dc2626"/></svg></div>
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-lg font-black text-slate-900 dark:text-white leading-tight truncate">فرنسي ٢٠٠٠</h1>
+            <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight truncate">فرنسي ٢٠٠٠</h1>
             <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 ltr">Dictionnaire Français Trilingue</p>
           </div>
         </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div class="px-2.5 py-1.5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex items-center gap-1" title="أيام الحماس">
-            <span class="text-sm">🔥</span>
-            <span id="header-streak" class="text-xs sm:text-sm font-black text-amber-700 dark:text-amber-300 ltr">0</span>
-          </div>
-          <div class="px-2.5 py-1.5 rounded-2xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 flex items-center gap-1" title="نقاط الخبرة">
-            <span class="text-sm">⚡</span>
-            <span id="header-xp" class="text-xs sm:text-sm font-black text-violet-700 dark:text-violet-300 ltr">0 XP</span>
-          </div>
-          <button id="open-add-modal-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition cursor-pointer" title="إضافة كلمة">+ <span class="hidden sm:inline">إضافة</span></button>
-          <button id="open-settings-btn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="الإعدادات التقنية">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
+        <button id="open-settings-btn" type="button" aria-label="الإعدادات" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#171c3d] border border-slate-200 dark:border-[#28305e] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white transition cursor-pointer shrink-0"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
 
-      <nav aria-label="أقسام التطبيق" class="hidden md:flex mt-3 items-center gap-2">
-        <button data-tab="learn" class="nav-tab px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer flex items-center gap-2 bg-indigo-600 text-white shadow-xs"><span>📚</span><span>التعلّم</span></button>
-        <button data-tab="practice" class="nav-tab px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><span>🎯</span><span>التدريب</span></button>
-        <button data-tab="progress" class="nav-tab px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><span>📅</span><span>السجل</span></button>
-        <button data-tab="profile" class="nav-tab px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><span>👤</span><span>حسابي</span></button>
-      </nav>
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <div id="header-stats-pills" class="flex items-center gap-1.5 shrink-0">
+          <div class="px-2.5 py-1 rounded-full bg-violet-50 dark:bg-[#201846] border border-violet-200 dark:border-[#5939d6] flex items-center gap-1.5" title="نقاط الخبرة">
+            <span id="header-xp" class="text-xs font-black text-violet-700 dark:text-white ltr">0 XP</span>
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-[#241b1b] border border-amber-200 dark:border-[#6b3b1e] flex items-center gap-1.5" title="أيام الحماس">
+            <span id="header-streak" class="text-xs font-black text-amber-700 dark:text-amber-300 ltr">0</span>
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-amber-500" fill="currentColor"><path d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.7 1.3 3 3 3s3-1.3 3-3c0-1.2-.5-2.3-1.2-3.2 2.4 1.3 4.2 3.8 4.2 6.7a7 7 0 1 1-14 0c0-4.2 3.2-7.5 7-12z"/></svg>
+          </div>
+        </div>
+
+        <button id="header-daily-box" type="button" class="flex items-center gap-2 text-start rounded-xl px-2 py-1 hover:bg-slate-100 dark:hover:bg-[#171c3d] transition cursor-pointer min-w-0">
+          <div class="min-w-0 text-end">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">هدف اليوم المتوازن</span>
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <div class="flex items-center justify-end gap-2 mt-0.5">
+              <div class="w-16 h-1.5 bg-slate-200 dark:bg-[#1a2147] rounded-full overflow-hidden"><div id="header-daily-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div></div>
+              <span id="header-daily-text" class="text-[11px] font-black text-emerald-600 dark:text-emerald-400 ltr">0 / 20</span>
+            </div>
+          </div>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-10">
 
-    <!-- TAB 1: LEARN (Calm & Minimalist) -->
-    <section id="view-learn" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <button id="header-daily-box" type="button" class="flex-1 min-w-[220px] text-start rounded-2xl px-4 py-2.5 bg-emerald-600/15 hover:bg-emerald-600/20 border border-emerald-500/30 transition cursor-pointer flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="ico-wrap text-emerald-500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
-            <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate">هدف اليوم المتوازن</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="header-daily-text" class="text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400 ltr">0 / 20</span>
-            <div class="w-16 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="header-daily-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div></div>
-          </div>
-        </button>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-1 border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-1 shrink-0">
-          <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="px-3 py-1.5 rounded-xl text-xs font-black bg-indigo-600 text-white cursor-pointer transition">الكلمات</button>
-          <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="px-3 py-1.5 rounded-xl text-xs font-black text-slate-600 dark:text-slate-300 cursor-pointer transition">البطاقات</button>
-        </div>
+    <!-- TAB 1: LEARN (Calm & Minimalist - 1000046124.png layout) -->
+    <section id="view-learn" class="space-y-3.5">
+      <div class="bg-white dark:bg-[#121735] rounded-full p-1 border border-slate-200 dark:border-[#252d59] grid grid-cols-2 gap-1">
+        <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="py-2 rounded-full text-xs sm:text-sm font-black bg-indigo-600 text-white cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكلمات</span></button>
+        <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="py-2 rounded-full text-xs sm:text-sm font-black text-slate-600 dark:text-slate-300 cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>البطاقات</span></button>
       </div>
 
-      <div id="view-list" class="space-y-4">
+      <div id="view-list" class="space-y-3.5">
         <div class="flex items-center gap-2">
-          <div class="relative flex-1">
-            <span class="ico-wrap absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
-            <input id="search-input" type="search" placeholder="ابحث عن كلمة..." class="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pr-10 pl-24 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
-            <button id="open-learn-filter-btn" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500/20 text-xs font-black text-slate-600 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer transition">
-              <span class="ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span>
-              <span>تصفية</span>
-            </button>
+          <div class="relative flex-1 flex items-center rounded-2xl border border-slate-200 dark:border-[#252d59] bg-white dark:bg-[#121735] px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-violet-500 transition">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-400 shrink-0 ml-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="search-input" type="search" placeholder="ابحث عن كلمة..." class="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" />
+            <span class="h-5 w-px bg-slate-200 dark:bg-[#283160] mx-2.5 shrink-0"></span>
+            <button id="open-learn-filter-btn" type="button" aria-label="تصفية الكلمات" class="p-1 rounded-lg text-slate-500 dark:text-slate-300 hover:text-violet-400 cursor-pointer transition shrink-0"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
           </div>
-          <span class="hidden sm:inline-flex px-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-black text-slate-500 ltr shrink-0"><span id="stat-mastered-count">0</span>/<span id="stat-total-count">2000</span></span>
+          <span class="hidden sm:inline-flex px-3 py-2.5 rounded-2xl bg-white dark:bg-[#121735] border border-slate-200 dark:border-[#252d59] text-xs font-black text-slate-500 ltr shrink-0"><span id="stat-mastered-count">0</span>/<span id="stat-total-count">2000</span></span>
         </div>
 
         <span id="title-total-words" class="hidden">2000</span>
@@ -562,7 +560,7 @@
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v16</span></h3>
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v15</span></h3>
         <button id="close-settings-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
       </div>
 
@@ -702,10 +700,10 @@
     </div>
   </div>
 
-  <script>window.DFT_BUILD="16";</script>
-  <script src="packs.js?v=16"></script>
-  <script src="data.js?v=16"></script>
-  <script src="core.js?v=16"></script>
+  <script>window.DFT_BUILD="15";</script>
+  <script src="packs.js?v=15"></script>
+  <script src="data.js?v=15"></script>
+  <script src="core.js?v=15"></script>
     <script>
   /* ===== v15 visual helpers (global): line icons, illustrated avatars, living background ===== */
   (function () {
@@ -875,6 +873,7 @@
         for (const m of muts) m.addedNodes.forEach((n) => { if (n.nodeType === 1 || n.nodeType === 3) pending.add(n); });
         schedule();
       }).observe(document.body, { childList: true, subtree: true });
+      window.__dftIconify = iconify;
       iconify(document.body);
     }
     if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
@@ -1307,6 +1306,42 @@
       return `px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition cursor-pointer ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`;
     }
 
+    
+    const SILENT_EXCEPTIONS = new Set(['bus','fils','sac','lac','mer','fer','avec','sept','huit','neuf','dix','six','gaz','nez','riz','sud','est','ouest','nord','ours','sens','plus','tous','os','as','vis','lis','air','or','cor','sol','vol','bol','col','mal','bal','cal','sel','tel','fil','nul','mur','sur','dur','pur','car','par','bar','tar']);
+    function formatFrenchSilent(fr) {
+      if (!fr) return '';
+      if (state.silentColor === false) return esc(fr);
+      return fr.split(/(\s+)/).map((tok) => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        const m = tok.match(/^([^A-Za-zÀ-ÿ]*)([A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?)([^A-Za-zÀ-ÿ]*)$/);
+        if (!m) return esc(tok);
+        const [, pre, word, post] = m;
+        const low = word.toLowerCase();
+        if (low.length <= 2 || SILENT_EXCEPTIONS.has(low)) return esc(tok);
+        let stem = word, silent = '';
+        if (low.endsWith('ent') && low.length > 5) { stem = word.slice(0, -3); silent = word.slice(-3); }
+        else if (/[tsdpxzh]$/.test(low)) { stem = word.slice(0, -1); silent = word.slice(-1); }
+        else if (/e$/.test(low) && !/[éèêë]$/.test(low) && low.length > 3) { stem = word.slice(0, -1); silent = word.slice(-1); }
+        if (!silent) return esc(tok);
+        return esc(pre) + esc(stem) + '<span class="silent-letter">' + esc(silent) + '</span>' + esc(post);
+      }).join('');
+    }
+    function highlightTargetInExample(sentence, targetFr) {
+      if (!sentence) return '';
+      const raw = String(targetFr || '').trim();
+      if (!raw) return esc(sentence);
+      const parts = raw.split(/[\s/]+/).filter((p) => p.length >= 2).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (!parts.length) return esc(sentence);
+      const re = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + parts.join('|') + ')(?=[^A-Za-zÀ-ÿ]|$)', 'gi');
+      let out = '', last = 0, m;
+      while ((m = re.exec(sentence)) !== null) {
+        out += esc(sentence.slice(last, m.index)) + esc(m[1]) + '<span class="text-violet-400 font-black">' + esc(m[2]) + '</span>';
+        last = m.index + m[0].length;
+      }
+      out += esc(sentence.slice(last));
+      return out;
+    }
+
     function renderWordListView() {
       const pills = $('category-family-pills');
       pills.innerHTML = '';
@@ -1351,55 +1386,77 @@
       renderPaginationBar('pagination-top', state.listPage, totalPages, filtered.length, change);
       renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
 
-      grid.innerHTML = pageItems.map((w) => {
-        const md = Boolean(state.masteredMap[w.id]);
-        const examples = w.examples || [];
-        const statusLabel = md ? 'متقنة' : 'قيد التعلّم';
+      grid.innerHTML = pageItems.map((w, idx) => {
+        const md = state.masteredMap[w.id];
+        const openAttr = (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()) ? ' open' : '';
         return `
-        <article class="word-card ${md ? 'is-mastered' : ''} flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="word-meta ltr">#${esc(w.number)}</span>
-                <span class="word-status">${statusLabel}</span>
+        <details class="word-card-v20 rounded-2xl overflow-hidden transition"${openAttr}>
+          <summary class="wc-collapsed px-4 py-3.5 flex items-center justify-between gap-3 select-none">
+            <div class="min-w-0 text-start">
+              <p class="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">${esc(w.ar)}</p>
+              <p class="text-[11px] font-bold text-slate-500 dark:text-[#8e96c8] mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <span class="text-violet-400">|</span>
+                <span>الأمثلة والتفاصيل • #${esc(w.number)}</span>
+                ${w.en ? `<span class="ltr px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1b224b] text-[10px] text-slate-600 dark:text-[#a5b0e3]">${esc(w.en)}</span>` : ''}
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="ltr text-lg sm:text-xl font-black text-indigo-600 dark:text-white">${formatFrenchSilent(w.fr)}</span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </summary>
+
+          <div class="wc-expanded p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${md
+                  ? `<button type="button" data-act="master" data-id="${esc(w.id)}" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center gap-1.5 cursor-pointer" title="إلغاء الإتقان"><span>إتقان</span><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>`
+                  : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1 rounded-full text-xs font-black bg-violet-600 hover:bg-violet-500 text-white cursor-pointer transition">إتقان</button><button type="button" data-act="master" data-id="${esc(w.id)}" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black bg-slate-100 dark:bg-[#1a2046] text-slate-400 hover:text-emerald-400 border border-slate-200 dark:border-[#2a3368] cursor-pointer" title="تحديد كمتقنة">✓</button>`}
               </div>
-              <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="text-start group cursor-pointer block max-w-full">
-                <span class="flex items-center gap-2 ltr">
-                  <span class="word-title font-black truncate">${esc(w.fr)}</span>
-                  <span class="ico-wrap text-teal-500 shrink-0" aria-label="استمع للنطق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
-                </span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-400 dark:text-[#8e96c8] ltr">#${esc(w.number)}</span>
+                <button type="button" onclick="this.closest('details').removeAttribute('open')" class="p-1 text-slate-400 hover:text-white cursor-pointer" aria-label="طي البطاقة"><svg viewBox="0 0 24 24" class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-start gap-3 ltr">
+              <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="text-start group cursor-pointer flex items-center gap-2.5 min-w-0">
+                <h3 class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-white group-hover:text-violet-300 transition truncate">${formatFrenchSilent(w.fr)}</h3>
+                <span class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-500 dark:text-violet-400 flex items-center justify-center shrink-0 group-hover:bg-violet-500/25 transition"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
               </button>
-              <p class="word-translation mt-1.5">${esc(w.ar)}</p>
-              <p class="word-meta ltr mt-1">${esc(w.en || '')}</p>
             </div>
-            <div class="flex flex-col items-end gap-2 shrink-0">
-              <button type="button" data-act="master" data-id="${esc(w.id)}" class="word-action w-9 h-9 flex items-center justify-center ${md ? 'bg-emerald-500 text-white' : 'secondary bg-slate-100 border border-slate-200 text-slate-500'}" title="${md ? 'إلغاء الإتقان' : 'تحديد كمتقنة'}" aria-label="${md ? 'إلغاء الإتقان' : 'تحديد كمتقنة'}">${md ? '✓' : '○'}</button>
-              ${!md ? `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="word-action px-3 bg-gradient-to-l from-violet-600 to-indigo-600 text-white text-xs font-extrabold shadow-sm">إتقان</button>` : ''}
-            </div>
-          </div>
-          <details class="word-details group">
-            <summary class="flex items-center justify-between gap-3 text-xs font-bold text-slate-500 dark:text-slate-300 select-none">
-              <span class="flex items-center gap-2"><span class="text-teal-500">＋</span> الأمثلة والنطق <span class="word-meta">(${examples.length})</span></span>
-              <span class="transition-transform group-open:rotate-180">⌄</span>
-            </summary>
-            <div class="pt-3 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="min-w-0">
-                  ${w.ipa ? `<p class="word-meta ltr">IPA · ${esc(w.ipa)}</p>` : ''}
-                  ${w.pr ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">النطق التقريبي: <strong class="text-slate-700 dark:text-slate-200">${esc(w.pr)}</strong></p>` : ''}
-                </div>
-                <button type="button" data-act="speakslow" data-id="${esc(w.id)}" class="word-action secondary px-3 py-2 bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold">استمع ببطء</button>
+
+            <div class="border-t border-slate-100 dark:border-[#242c57] pt-3 flex items-center justify-between gap-3">
+              <p class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">${esc(w.ar)}</p>
+              <div class="text-end ltr shrink-0">
+                ${w.ipa ? `<p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-[#8e96c8]">${esc(w.ipa)}</p>` : ''}
+                ${w.en ? `<p class="text-xs font-extrabold text-indigo-600 dark:text-violet-300 mt-0.5">${esc(w.en)}</p>` : ''}
               </div>
-              ${w.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800/60">${esc(w.note)}</p>` : ''}
-              ${examples.map((ex, idx) => `<div class="word-example">
-                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${idx}" class="word-example-fr ltr text-start block w-full cursor-pointer">${esc(ex.fr)}</button>
-                <p class="word-example-ar">${esc(ex.ar)}</p>
-                ${ex.en ? `<p class="word-example-en ltr">${esc(ex.en)}</p>` : ''}
-              </div>`).join('')}
             </div>
-          </details>
-        </article>`;
+
+            ${(w.examples && w.examples.length) ? `
+            <div class="space-y-2 pt-1">
+              <p class="text-xs font-black text-slate-600 dark:text-[#a5b0e3] flex items-center gap-1.5">
+                <span class="w-1 h-3.5 rounded-full bg-violet-500 inline-block"></span>
+                <span>أمثلة في السياق</span>
+              </p>
+              ${w.examples.map((ex, i) => `
+                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${i}" class="w-full text-start rounded-xl bg-slate-50 dark:bg-[#0d1128] border border-slate-200 dark:border-[#212852] hover:border-violet-500/50 px-3.5 py-2.5 transition cursor-pointer block">
+                  <p class="ltr text-sm sm:text-base font-bold text-slate-900 dark:text-white">${highlightTargetInExample(ex.fr, w.fr)}</p>
+                  <p class="text-xs text-slate-500 dark:text-[#8e96c8] mt-1">${esc(ex.ar)}</p>
+                </button>
+              `).join('')}
+            </div>` : ''}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500 dark:text-[#8e96c8]">
+              <span>${w.pr ? `النطق: <strong class="text-slate-700 dark:text-slate-200">${esc(w.pr)}</strong>` : ''}</span>
+              <button type="button" data-act="speakslow" data-id="${esc(w.id)}" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#191f45] border border-slate-200 dark:border-[#293366] font-bold cursor-pointer hover:text-white">نطق بطيء</button>
+            </div>
+            ${w.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0d1128] border border-slate-200 dark:border-[#212852] rounded-xl px-3 py-2">${esc(w.note)}</p>` : ''}
+          </div>
+        </details>`;
       }).join('');
+      if (window.__dftIconify) window.__dftIconify(grid);
     }
 
     // ===================================================================
@@ -2257,7 +2314,7 @@
           <div class="text-center space-y-1.5 py-2"><h3 class="text-xl font-black text-slate-900 dark:text-white">${esc(it.title_fr)} — ${qr.score}/${it.questions.length} (${pct}%)</h3></div>
           <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
             <div class="flex items-center justify-between"><span class="text-xs font-black text-indigo-500">النص الكامل والترجمة</span><button type="button" data-act="qrtrans" class="px-3 py-1 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold cursor-pointer">${qr.showTrans ? 'إخفاء الترجمة' : 'عرض الترجمة'}</button></div>
-            <p class="text-sm sm:text-base leading-relaxed ltr">${esc(it.text_fr)}</p>
+            <p class="reading-passage-body text-lg sm:text-xl leading-loose ltr">${esc(it.text_fr)}</p>
             ${qr.showTrans ? `<p class="text-sm text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200 dark:border-slate-700">${esc(it.translation_ar)}</p>` : ''}
           </div>
           <div class="flex justify-center gap-2"><button type="button" data-act="qrexit" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">كل النصوص</button><button type="button" data-act="qropen" data-kind="${qr.kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">إعادة</button></div>
@@ -2283,7 +2340,7 @@
               <button type="button" data-act="qrspeak" data-rate="0.7" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold cursor-pointer">بطيء</button>
             </div>
           </div>
-          <p class="text-sm sm:text-base leading-relaxed ltr text-slate-900 dark:text-slate-100">${esc(it.text_fr)}</p>
+          <p class="reading-passage-body text-lg sm:text-xl leading-loose ltr text-slate-900 dark:text-slate-100">${esc(it.text_fr)}</p>
         </div>`;
 
       const questionShown = !listenOnly || qr.revealedQ || answered;
@@ -2470,6 +2527,8 @@
       root.setProperty('--ab-img-op', img !== 'none' ? '1' : '0');
       bg.classList.toggle('bg-custom', custom);
       document.body.classList.toggle('profile-mode', profileOn);
+      const inExam = state.activeTab === 'practice' && (Boolean(ui && ui.quizR) || Boolean(ui && ui.sec1Running) || Boolean(ui && ui.sec2Running));
+      document.body.classList.toggle('focus-mode', inExam);
     }
 
     // ---- PROFILE VIEW, SETTINGS SYNC & ANIMATED RINGS ----
@@ -2920,22 +2979,119 @@
       const diff = bw.length - aw.length;
       return out + (diff > 0 ? ` <span class="text-xs text-amber-600 font-bold">(ينقص ${diff} كلمة)</span>` : '');
     }
-    function wrTraceOverlayHtml(typed, target) {
+    function wrTraceOverlayHtml(typed, target, blind) {
       const t = wrNorm(typed), b = wrNorm(target);
-      let out = '';
-      for (let i = 0; i < b.length; i++) {
-        const ch = b[i] === ' ' ? ' ' : b[i];
-        if (i < t.length) {
-          const ok = t[i] === b[i];
-          out += `<span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/70 rounded'}">${esc(ch)}</span>`;
-        } else {
-          out += `<span class="text-slate-300 dark:text-slate-600">${esc(ch)}</span>`;
+      const tRaw = String(typed || '');
+      const bRaw = String(target || '');
+      const len = Math.max(b.length, bRaw.length);
+      // Split target into words & spaces while tracking global char index
+      let html = '';
+      let i = 0;
+      while (i < bRaw.length) {
+        if (bRaw[i] === ' ') {
+          const caret = (i === t.length) ? ' is-caret' : '';
+          const typedCh = i < t.length ? (t[i] === b[i] ? 'is-ok' : 'is-bad') : 'is-ghost';
+          html += `<span class="wr-ch ${typedCh}${caret}" style="width:0.42em">&nbsp;</span>`;
+          i++;
+          continue;
         }
+        let j = i;
+        while (j < bRaw.length && bRaw[j] !== ' ') j++;
+        const isActiveWord = t.length >= i && t.length <= j;
+        html += `<span class="wr-word-tok${isActiveWord ? ' is-active' : ''}">`;
+        for (let k = i; k < j; k++) {
+          const ch = bRaw[k];
+          const isCaret = (k === t.length);
+          let cls = blind ? 'is-blank' : 'is-ghost';
+          let disp = blind ? '_' : ch;
+          if (k < t.length) {
+            const ok = wrNorm(tRaw[k] || t[k]) === wrNorm(ch);
+            cls = ok ? 'is-ok' : 'is-bad';
+            disp = ok ? ch : (tRaw[k] || ch);
+          }
+          html += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}">${esc(disp)}</span>`;
+        }
+        html += '</span>';
+        i = j;
       }
-      return out;
+      return html;
     }
 
-    // ---- LEVEL 1: WORDS ----
+    function wrActiveWordHint(typed, target) {
+      const t = wrNorm(typed);
+      const bRaw = String(target || '');
+      let i = 0;
+      while (i < bRaw.length) {
+        if (bRaw[i] === ' ') { i++; continue; }
+        let j = i;
+        while (j < bRaw.length && bRaw[j] !== ' ') j++;
+        if (t.length <= j) return bRaw.slice(i, j);
+        i = j;
+      }
+      return bRaw.split(' ').pop() || '';
+    }
+
+    function wrCalcMetrics(typed, target, startMs) {
+      const t = wrNorm(typed), b = wrNorm(target);
+      let ok = 0;
+      for (let i = 0; i < t.length && i < b.length; i++) if (t[i] === b[i]) ok++;
+      const acc = t.length ? Math.round((100 * ok) / t.length) : 100;
+      const mins = startMs ? Math.max(0.05, (Date.now() - startMs) / 60000) : 0;
+      const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+      const wpm = mins ? Math.round(words / mins) : 0;
+      return { acc, wpm };
+    }
+
+    function wrRenderCanvasHtml(typed, target, arText, mode, startMs, speakAct) {
+      const blind = mode !== 'trace';
+      const hintWord = blind ? `${wrActiveWordHint(typed, target).length} أحرف` : wrActiveWordHint(typed, target);
+      const m = wrCalcMetrics(typed, target, startMs);
+      const spd = state.writing.speed || 1;
+      return `
+        <div class="space-y-3 text-start">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="wr-word-hint" class="ltr text-sm font-black text-white bg-[#1a2046] border border-[#2d3770] px-2.5 py-1 rounded-lg">${esc(hintWord)}</span>
+              <span class="text-xs font-bold text-slate-400">${blind ? 'اكتب في الفراغ' : 'اكتب فوق الحروف الشفافة'}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-act="wrspd" class="px-2.5 py-1.5 rounded-full bg-[#151a3b] border border-[#2b3466] text-xs font-black text-slate-200 ltr cursor-pointer hover:border-violet-500">${spd}x</button>
+              <button type="button" data-act="${speakAct}" class="w-9 h-9 rounded-full bg-violet-600 hover:bg-violet-500 text-white flex items-center justify-center shadow-md cursor-pointer" aria-label="استماع"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+
+          <div class="wr-canvas" onclick="var i=document.getElementById('wr-input');if(i)i.focus();">
+            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" aria-label="اكتب الجملة هنا" />
+            <div id="wr-trace-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml(typed, target, blind)}</div>
+          </div>
+
+          ${arText ? `<p class="text-sm sm:text-base font-bold text-slate-500 dark:text-[#8e96c8]">${esc(arText)}</p>` : ''}
+
+          <div class="flex items-center justify-center gap-2.5 pt-1">
+            <span class="wr-stat-pill"><span id="wr-wpm-val" class="ltr">${m.wpm}</span> كلمة/دقيقة</span>
+            <span class="wr-stat-pill is-glow">الدقة <span id="wr-acc-val" class="ltr">${m.acc}%</span></span>
+          </div>
+        </div>`;
+    }
+
+    function wrBindLiveCanvas(stateObj, targetFr, isBlind, onComplete) {
+      const inp = $('wr-input');
+      if (!inp) return;
+      inp.oninput = () => {
+        if (!stateObj.startMs && inp.value.length) stateObj.startMs = Date.now();
+        stateObj.typed = inp.value;
+        const g = $('wr-trace-guide');
+        if (g) g.innerHTML = wrTraceOverlayHtml(stateObj.typed, targetFr, isBlind);
+        const h = $('wr-word-hint');
+        if (h) h.textContent = isBlind ? `${wrActiveWordHint(stateObj.typed, targetFr).length} أحرف` : wrActiveWordHint(stateObj.typed, targetFr);
+        const m = wrCalcMetrics(stateObj.typed, targetFr, stateObj.startMs);
+        if ($('wr-wpm-val')) $('wr-wpm-val').textContent = m.wpm;
+        if ($('wr-acc-val')) $('wr-acc-val').textContent = m.acc + '%';
+        if (!isBlind && wrNorm(stateObj.typed) === wrNorm(targetFr)) onComplete();
+      };
+    }
+
+// ---- LEVEL 1: WORDS ----
     function wrPick() {
       const pool = wrPool(); if (!pool.length) return null;
       const W = state.writing, t = W.tests, last = ui.wr && ui.wr.id;
@@ -3296,53 +3452,45 @@
             ${rec.n ? `<p class="text-xs text-slate-500">هذه الكلمة: اختُبرت ${rec.n} • من أول مرة ${rec.a1} • فشل ${rec.f}${rec.bestMs ? ` • أسرع تتبع ${(rec.bestMs / 1000).toFixed(2)}ث` : ''}</p>` : ''}
             <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrnext" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">التالية ←</button></div></div>`;
         } else if (W.mode === 'trace') {
-          body = `<div class="text-center space-y-4">
-            <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">وضع التتبّع الشفاف — اكتب فوق الحروف الشفافة بأسرع ما يمكن</p>
-            ${cue}
-            <div class="ltr-center text-3xl sm:text-4xl font-black tracking-wide py-2 select-none" id="wr-trace-guide">${wrTraceOverlayHtml(r.typed, w.fr)}</div>
-            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-emerald-400 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none" />
-            <div class="flex items-center justify-center gap-3 text-xs font-bold text-slate-500"><span id="wr-trace-timer" class="ltr">⏱️ 0.0s</span>${rec.bestMs ? `<span class="ltr">🏆 الأفضل: ${(rec.bestMs / 1000).toFixed(2)}s</span>` : ''}</div>
-            <div class="flex justify-center gap-2"><button type="button" data-act="wrspeak" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrnext" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">تخطي ←</button></div>
+          body = `<div class="space-y-4">
+            ${wrRenderCanvasHtml(r.typed, w.fr, `${w.ar} • ${w.en}`, 'trace', r.startMs, 'wrspeak')}
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
+              ${rec.bestMs ? `<span class="ltr">الأفضل: ${(rec.bestMs / 1000).toFixed(2)}s</span>` : '<span>اضغط على النص للكتابة</span>'}
+              <button type="button" data-act="wrnext" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold cursor-pointer">تخطي ←</button>
+            </div>
           </div>`;
         } else if (W.mode === 'dictation') {
-          body = `<div class="text-center space-y-4">
-            <p class="text-xs font-bold text-violet-600 dark:text-violet-400">🎧 وضع الإملاء الصوتي — استمع جيداً ثم اكتب الكلمة</p>
-            <div class="flex justify-center gap-2">
-              <button type="button" data-act="wrspeak" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer ltr">🔊 استماع</button>
-              <button type="button" data-act="wrspeak_slow" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer">🐢 بطيء</button>
-              <button type="button" data-act="wrdictcue" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'تلميح المعنى'}</button>
+          body = `<div class="space-y-4">
+            ${wrRenderCanvasHtml(r.typed, w.fr, ui.wrDictShowCue ? `${w.ar} • ${w.en}` : '', 'dictation', r.startMs, 'wrspeak')}
+            <div class="min-h-[2rem] text-center">${r.fb || ''}</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" data-act="wrdictcue" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'تلميح المعنى'}</button>
+              <button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button>
+              <button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold text-slate-400 cursor-pointer">إظهار الحل</button>
             </div>
-            ${ui.wrDictShowCue ? cue : ''}
-            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none focus:border-indigo-500" />
-            <div class="min-h-[2.5rem]">${r.fb || ''}</div>
-            <div class="flex justify-center gap-2"><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">إظهار الحل</button></div>
           </div>`;
         } else if (!r.hidden) {
           body = `<div class="text-center space-y-3">
             <p class="text-xs font-bold text-slate-500">انظر إلى الكلمة جيداً ثم اضغط «إخفاء»</p>
-            <h3 class="text-4xl sm:text-5xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(w.fr)}</h3>
+            <h3 class="text-4xl sm:text-5xl font-black text-indigo-700 dark:text-white ltr-center">${esc(w.fr)}</h3>
             <p class="text-sm text-slate-500 ltr-center">${esc(w.ipa || '')}</p>${w.pr ? `<p class="text-sm text-slate-500">${esc(w.pr)}</p>` : ''}${cue}
-            <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrhide" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">🙈 إخفاء ثم اكتب</button></div></div>`;
+            <div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-sm font-bold cursor-pointer ltr">استماع</button><button type="button" data-act="wrhide" class="px-6 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-black cursor-pointer">إخفاء ثم اكتب</button></div></div>`;
         } else {
-          const dots = [1, 2, 3].map((n) => `<span class="w-3.5 h-3.5 rounded-full inline-block ${n < r.attempt ? 'bg-rose-500' : n === r.attempt ? 'bg-indigo-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>`).join('');
-          body = `<div class="text-center space-y-4">
-            <p class="text-xs font-bold text-slate-500">اكتب الكلمة بالفرنسية كما حفظتها</p>${cue}
+          const dots = [1, 2, 3].map((n) => `<span class="w-3.5 h-3.5 rounded-full inline-block ${n < r.attempt ? 'bg-rose-500' : n === r.attempt ? 'bg-violet-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>`).join('');
+          body = `<div class="space-y-4">
             <div class="flex items-center justify-center gap-2"><span class="text-xs font-bold text-slate-500">المحاولة</span>${dots}</div>
-            <input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-md mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-xl font-bold text-center focus:outline-none focus:border-indigo-500" />
-            <div class="min-h-[3rem]">${r.fb || ''}</div>
-            <div class="flex flex-wrap items-center justify-center gap-2"><button type="button" data-act="wrspeak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">لا أتذكرها</button></div></div>`;
+            ${wrRenderCanvasHtml(r.typed, w.fr, `${w.ar} • ${w.en}`, 'standard', r.startMs, 'wrspeak')}
+            <div class="min-h-[2rem] text-center">${r.fb || ''}</div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button>
+              <button type="button" data-act="wrgiveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold text-slate-400 cursor-pointer">لا أتذكرها</button>
+            </div>
+          </div>`;
         }
         stage.innerHTML = body;
-        if (!r.done && (W.mode !== 'standard' || r.hidden)) wrFocus();
-        if (W.mode === 'trace' && !r.done && $('wr-input')) {
-          const inp = $('wr-input');
-          inp.oninput = () => {
-            if (!r.startMs && inp.value.length) r.startMs = Date.now();
-            r.typed = inp.value;
-            const g = $('wr-trace-guide'); if (g) g.innerHTML = wrTraceOverlayHtml(r.typed, w.fr);
-            const tEl = $('wr-trace-timer'); if (tEl && r.startMs) tEl.textContent = `⏱️ ${((Date.now() - r.startMs) / 1000).toFixed(1)}s`;
-            if (wrNorm(r.typed) === wrNorm(w.fr)) wrFinish(1);
-          };
+        if (!r.done && (W.mode !== 'standard' || r.hidden)) {
+          wrFocus();
+          wrBindLiveCanvas(r, w.fr, W.mode !== 'trace', () => wrFinish(1));
         }
 
         const q = base(ui.wrSearch.trim());
@@ -3403,23 +3551,36 @@
         if (r2.done) {
           stage.innerHTML = head + `<div class="text-center space-y-3"><p class="text-4xl">${r2.ok ? '✅' : '❌'}</p><h3 class="text-2xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s.fr)}</h3>${sCue}<div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2next" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">التالية ←</button></div></div>`;
         } else if (W.mode === 'trace') {
-          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-emerald-600">تتبّع الجملة الشفافة</p>${sCue}<div id="wr-trace-guide" class="ltr-center text-xl sm:text-2xl font-black leading-relaxed select-none">${wrTraceOverlayHtml(r2.typed, s.fr)}</div><input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-emerald-400 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2next" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">تخطي ←</button></div></div>`;
+          stage.innerHTML = head + `<div class="space-y-4">
+            ${wrRenderCanvasHtml(r2.typed, s.fr, s.ar, 'trace', r2.startMs, 'wr2speak')}
+            <div class="flex justify-end"><button type="button" data-act="wr2next" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold cursor-pointer">تخطي ←</button></div>
+          </div>`;
         } else if (W.mode === 'dictation') {
-          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-violet-600">🎧 إملاء صوتي للجملة</p><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer ltr">🔊 استماع</button><button type="button" data-act="wr2speak_slow" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer">🐢 بطيء</button><button type="button" data-act="wrdictcue" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'المعنى'}</button></div>${ui.wrDictShowCue ? sCue : ''}<input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="min-h-[2.5rem]">${r2.fb || ''}</div><div class="flex justify-center gap-2"><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">إظهار الحل</button></div></div>`;
+          stage.innerHTML = head + `<div class="space-y-4">
+            ${wrRenderCanvasHtml(r2.typed, s.fr, ui.wrDictShowCue ? s.ar : '', 'dictation', r2.startMs, 'wr2speak')}
+            <div class="min-h-[2rem] text-center">${r2.fb || ''}</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" data-act="wrdictcue" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold cursor-pointer">${ui.wrDictShowCue ? 'إخفاء المعنى' : 'المعنى'}</button>
+              <button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button>
+              <button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold text-slate-400 cursor-pointer">إظهار الحل</button>
+            </div>
+          </div>`;
         } else if (!r2.hidden) {
-          stage.innerHTML = head + `<div class="text-center space-y-3"><p class="text-xs font-bold text-slate-500">اقرأ الجملة جيداً ثم اضغط «إخفاء»</p><h3 class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s.fr)}</h3>${sCue}<div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wr2hide" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">🙈 إخفاء ثم اكتب</button></div></div>`;
+          stage.innerHTML = head + `<div class="text-center space-y-3"><p class="text-xs font-bold text-slate-500">اقرأ الجملة جيداً ثم اضغط «إخفاء»</p><h3 class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-white ltr-center">${esc(s.fr)}</h3>${sCue}<div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-sm font-bold cursor-pointer ltr">استماع</button><button type="button" data-act="wr2hide" class="px-6 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-black cursor-pointer">إخفاء ثم اكتب</button></div></div>`;
         } else {
-          stage.innerHTML = head + `<div class="text-center space-y-4"><p class="text-xs font-bold text-slate-500">المحاولة ${r2.attempt} من ٣</p>${sCue}<input id="wr-input" type="text" lang="fr" dir="ltr" value="${esc(r2.typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="..." class="ltr w-full max-w-xl mx-auto block rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-bold text-center focus:outline-none" /><div class="min-h-[2.5rem]">${r2.fb || ''}</div><div class="flex justify-center gap-2"><button type="button" data-act="wr2speak" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold cursor-pointer ltr">🔊</button><button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button><button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 cursor-pointer">لا أتذكرها</button></div></div>`;
+          stage.innerHTML = head + `<div class="space-y-4">
+            <p class="text-xs font-bold text-slate-500 text-center">المحاولة ${r2.attempt} من ٣</p>
+            ${wrRenderCanvasHtml(r2.typed, s.fr, s.ar, 'standard', r2.startMs, 'wr2speak')}
+            <div class="min-h-[2rem] text-center">${r2.fb || ''}</div>
+            <div class="flex justify-center gap-2">
+              <button type="button" data-act="wrcheck" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer">تحقق ✓</button>
+              <button type="button" data-act="wr2giveup" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#191f45] text-xs font-bold text-slate-400 cursor-pointer">لا أتذكرها</button>
+            </div>
+          </div>`;
         }
-        if (!r2.done && (W.mode !== 'standard' || r2.hidden)) wrFocus();
-        if (W.mode === 'trace' && !r2.done && $('wr-input')) {
-          const inp = $('wr-input');
-          inp.oninput = () => {
-            if (!r2.startMs && inp.value.length) r2.startMs = Date.now();
-            r2.typed = inp.value;
-            const g = $('wr-trace-guide'); if (g) g.innerHTML = wrTraceOverlayHtml(r2.typed, s.fr);
-            if (wrNorm(r2.typed) === wrNorm(s.fr)) wr2FinishSentence(true);
-          };
+        if (!r2.done && (W.mode !== 'standard' || r2.hidden)) {
+          wrFocus();
+          wrBindLiveCanvas(r2, s.fr, W.mode !== 'trace', () => wr2FinishSentence(true));
         }
         sec.innerHTML = '';
         return;
@@ -3485,6 +3646,10 @@
     function switchTab(tab) {
       const next = TABS.includes(tab) ? tab : 'learn';
       const changed = next !== state.activeTab;
+      if (!changed && $('view-' + next) && !$('view-' + next).classList.contains('hidden')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       state.activeTab = next;
       // 1) instant visual response: tab bar + visible section (cheap, no data work)
       document.querySelectorAll('.bottom-tab').forEach((btn) => btn.classList.toggle('is-on', btn.dataset.tab === next));
@@ -3887,6 +4052,7 @@
         case 'fcnext': fcStep(1); break;
         case 'wrhide': if (ui.wr) { ui.wr.hidden = true; renderWritingView(); } break;
         case 'wrcheck': wrCheck(); break;
+        case 'wrspd': { const spds = [1, 1.25, 0.75]; const cur = state.writing.speed || 1; state.writing.speed = spds[(spds.indexOf(cur) + 1) % spds.length]; saveState(); renderWritingView(); break; }
         case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR'); break; }
         case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR', 0.65); break; }
         case 'wrdictcue': ui.wrDictShowCue = !ui.wrDictShowCue; renderWritingView(); break;
