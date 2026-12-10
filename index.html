@@ -312,8 +312,35 @@
     .sub-tab-btn { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
     body.kbd-open #mobile-bottom-nav { display: none !important; }
 
+  
+    /* Pure dark/black background for all non-profile tabs; blobs/stars/wallpaper ONLY on Profile */
+    body:not(.profile-mode),
+    body:not(.profile-mode) #app-bg { background: #05070e !important; }
+    body:not(.profile-mode) #app-bg > * { display: none !important; }
+    body.keyboard-open #mobile-bottom-nav,
+    body.kbd-open #mobile-bottom-nav { display: none !important; }
+
+    /* Unified high-contrast dark surfaces in both Light & Dark modes (prevents white-on-white disappearing text) */
+    html:not(.dark) .text-slate-900,
+    html:not(.dark) .text-slate-800,
+    html:not(.dark) .text-slate-700 { color: #f1f5f9 !important; }
+    html:not(.dark) .text-slate-600,
+    html:not(.dark) .text-slate-500 { color: #94a3b8 !important; }
+    html:not(.dark) .bg-white,
+    html:not(.dark) .bg-slate-50 { background-color: #131735 !important; border-color: #242c57 !important; }
+    html:not(.dark) .bg-slate-100 { background-color: #191f45 !important; border-color: #293366 !important; }
+
+    /* SentenceStep-style distraction-free Reading & Listening */
+    .pk-open-stage { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    .pk-passage-text { font-family: 'Inter', 'Tajawal', system-ui, sans-serif; font-size: 1.32rem; line-height: 2.1; font-weight: 600; color: #f8fafc; letter-spacing: -0.01em; }
+    @media (min-width: 640px) { .pk-passage-text { font-size: 1.52rem; line-height: 2.15; } }
+    .pk-speaker-badge { display: inline-block; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; margin-inline-end: 0.35rem; vertical-align: middle; }
+    .pk-word { display: inline; border-radius: 0.3rem; padding: 0.05rem 0.1rem; transition: background-color .12s ease, color .12s ease; }
+    .pk-word.is-spoken { background: rgba(139, 92, 246, 0.42); color: #ffffff; box-shadow: 0 0 12px rgba(139, 92, 246, 0.5); }
+    .pk-q-sheet { background: #10142c; border: 1px solid #242c57; border-radius: 1.5rem; padding: 1.15rem; box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.55); }
+
   </style>
-<style>/* v28 requested polish */
+<style>/* v30 requested polish */
 header{position:static!important;top:auto!important}
 #learn-sub-track{padding:0!important;overflow:hidden;gap:0}
 #learn-sub-track .sub-tab-pill{top:0!important;bottom:0!important;left:0!important;border-radius:9999px}
@@ -599,6 +626,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           </select>
         </div>
         <div id="category-family-pills" class="hidden"></div>
+      </div>
+      <div class="px-5 py-3 border-t border-[#242c57] bg-[#10142c] flex items-center justify-between gap-2 shrink-0">
+        <button type="button" data-act="resetfilters" class="px-4 py-2 rounded-xl bg-[#191f45] text-slate-300 text-xs font-black cursor-pointer hover:text-white">إعادة ضبط</button>
+        <button type="button" data-act="closefilter" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-black cursor-pointer">تطبيق ✓</button>
       </div>
     </div>
   </div>
@@ -1285,6 +1316,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const a = new Audio(src);
         a.playbackRate = pbRate;
         _activeAudio = a;
+        if (window.__pkSyncWeights) startPkWordSync(a, window.__pkSyncWeights);
         await a.play();
         return true;
       };
@@ -1307,6 +1339,66 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     function playNeuralExampleAudio(wordId, exIdx, fallbackFr, rate) {
       return playNeuralPath(wordId ? `./audio/ex/${encodeURIComponent(wordId)}_${Number(exIdx)}.mp3` : '', fallbackFr, rate);
     }
+    
+    let _pkSyncRaf = 0;
+    function clearPkWordSync() {
+      if (_pkSyncRaf) { cancelAnimationFrame(_pkSyncRaf); _pkSyncRaf = 0; }
+      document.querySelectorAll('.pk-word.is-spoken').forEach((el) => el.classList.remove('is-spoken'));
+    }
+    function formatPassageInteractiveHtml(text) {
+      const words = [];
+      // Detect speaker turns like "Leo:" or "Grandma:" or "A:"
+      const tokens = String(text || '').split(/(\s+)/);
+      const speakerColors = ['text-sky-400', 'text-violet-400', 'text-emerald-400', 'text-amber-400'];
+      const speakerMap = new Map();
+      let wi = 0;
+      const htmlOut = tokens.map((tok) => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        const spk = tok.match(/^([A-Za-zÀ-ÿ]{1,16}):$/);
+        if (spk) {
+          const name = spk[1];
+          if (!speakerMap.has(name)) speakerMap.set(name, speakerColors[speakerMap.size % speakerColors.length]);
+          return `<span class="pk-speaker-badge ${speakerMap.get(name)}">${esc(name)}</span>`;
+        }
+        const idx = wi++;
+        words.push(tok.length);
+        return `<span class="pk-word" data-wi="${idx}">${esc(tok)}</span>`;
+      }).join('');
+      return { html: htmlOut, weights: words };
+    }
+    function startPkWordSync(audioEl, weights) {
+      clearPkWordSync();
+      if (!audioEl || !weights || !weights.length) return;
+      const totalW = weights.reduce((a, b) => a + b + 1.5, 0) || 1;
+      const cum = [];
+      let acc = 0;
+      for (let i = 0; i < weights.length; i++) {
+        acc += weights[i] + 1.5;
+        cum.push(acc / totalW);
+      }
+      const tick = () => {
+        if (!_activeAudio || _activeAudio !== audioEl || audioEl.paused || audioEl.ended) {
+          if (audioEl.ended) clearPkWordSync();
+          return;
+        }
+        const dur = audioEl.duration;
+        if (dur && isFinite(dur) && dur > 0) {
+          const frac = Math.min(1, Math.max(0, audioEl.currentTime / dur));
+          let wi = cum.findIndex((c) => frac <= c);
+          if (wi < 0) wi = cum.length - 1;
+          const prev = document.querySelector('.pk-word.is-spoken');
+          const next = document.querySelector(`.pk-word[data-wi="${wi}"]`);
+          if (prev !== next) {
+            if (prev) prev.classList.remove('is-spoken');
+            if (next) next.classList.add('is-spoken');
+          }
+        }
+        _pkSyncRaf = requestAnimationFrame(tick);
+      };
+      _pkSyncRaf = requestAnimationFrame(tick);
+      audioEl.addEventListener('ended', clearPkWordSync, { once: true });
+    }
+
     function playNeuralPackAudio(packId, fallbackFr, rate) {
       return playNeuralPath(packId ? `./audio/pk/${encodeURIComponent(packId)}.mp3` : '', fallbackFr, rate);
     }
@@ -1609,17 +1701,17 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
     function renderWordListView() {
       const pills = $('category-family-pills');
-      pills.innerHTML = '';
+      if (pills) { pills.innerHTML = '';
       const addPill = (label, active, onClick) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = pillClass(active); b.textContent = label; b.onclick = onClick; pills.appendChild(b);
       };
       addPill(`🌐 جميع الأقسام (${getAllWords().length} كلمة)`, state.selectedFamily === 'all', () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); });
-      FAMILIES.forEach((f) => addPill(`${f.icon} ${f.name}`, state.selectedFamily === f.id, () => { state.selectedFamily = f.id; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); }));
+      FAMILIES.forEach((f) => addPill(`${f.icon} ${f.name}`, state.selectedFamily === f.id, () => { state.selectedFamily = f.id; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); })); }
 
       const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
       if (state.selectedGroup !== 'all' && !visibleGroups.some((g) => g.id === state.selectedGroup)) state.selectedGroup = 'all';
       const drop = $('group-select-dropdown');
-      drop.innerHTML = `<option value="all">${state.selectedFamily === 'all' ? `كل المحاور (${CURRICULUM.groups.length} محور)` : 'كل محاور هذا القسم'}</option>` +
+      if (drop) drop.innerHTML = `<option value="all">${state.selectedFamily === 'all' ? `كل المحاور (${CURRICULUM.groups.length} محور)` : 'كل محاور هذا القسم'}</option>` +
         visibleGroups.map((g) => `<option value="${g.id}" ${state.selectedGroup === g.id ? 'selected' : ''}>${esc(shortGroupTitle(g))}</option>`).join('');
       $('status-filter').value = state.statusFilter;
       if ($('search-input') !== document.activeElement) $('search-input').value = state.searchQuery;
@@ -2297,7 +2389,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         return Object.assign({}, q, { options_fr: sh.opts, answer: sh.ans });
       });
       ui.quizR = { kind, item: Object.assign({}, raw, { questions }), qIdx: 0, score: 0, picked: null, showTrans: false, revealedQ: false, done: false };
-      if (kind === 'listen') speakText(raw.text_fr, 'fr-FR');
+      if (kind === 'listen') setTimeout(() => playNeuralPackAudio(raw.id, raw.text_fr, 1), 60);
       renderPracticeView();
     }
 
@@ -2323,6 +2415,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       const list = pool.filter((x) => x.tier === state.quizPackFilter);
       if (!ui.quizR) {
         if (sub) sub.classList.remove('hidden');
+        stage.classList.remove('pk-open-stage');
         stage.innerHTML = list.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[560px] overflow-y-auto pr-1">${list.map((it) => {
           const pr = state.quizProgress[it.id];
           return `<div class="p-4 rounded-2xl border ${pr && pr.done ? 'border-emerald-400/50 bg-emerald-500/10' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50'} flex flex-col justify-between gap-3">
@@ -2341,95 +2434,72 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
 
       if (sub) sub.classList.add('hidden');
+      stage.classList.add('pk-open-stage');
       const qr = ui.quizR, it = qr.item, listenOnly = (qr.kind === 'listen');
       const mode = qr.mode || 'quiz';
 
       const sents = splitStorySentences(it.text_fr);
       const totalDots = mode === 'dictation' ? sents.length : it.questions.length;
       const curDot = mode === 'dictation' ? (qr.dIdx || 0) : (qr.done ? totalDots : qr.qIdx);
+      const pct = totalDots ? Math.round((curDot / totalDots) * 100) : 0;
+      const showTr = Boolean(qr.showTr);
+      const spd = qr.speed || 1;
       const focusTop = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200/70 dark:border-slate-800">
-          <div class="flex items-center gap-2 min-w-0">
-            <button type="button" data-act="qrexit" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white font-black flex items-center justify-center cursor-pointer" title="خروج">×</button>
-            <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white ltr truncate max-w-[170px] sm:max-w-xs">${esc(it.title_fr)}</span>
+        <div class="space-y-3 pb-4">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-act="qrexit" class="px-3.5 py-2 rounded-full bg-[#121735] border border-[#242c57] text-xs font-black text-white flex items-center gap-1.5 cursor-pointer hover:border-violet-500"><span>←</span><span>كل النصوص</span></button>
+            <div class="flex items-center gap-1.5 bg-[#121735] border border-[#242c57] rounded-full p-1">
+              <button type="button" data-act="qrsubmode" data-val="quiz" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'quiz' ? 'bg-violet-600 text-white' : 'text-slate-400'}">القراءة</button>
+              <button type="button" data-act="qrsubmode" data-val="dictation" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'dictation' ? 'bg-violet-600 text-white' : 'text-slate-400'}">إملاء</button>
+              <button type="button" data-act="qrspd" class="px-2.5 py-1 rounded-full text-[11px] font-black text-slate-300 ltr cursor-pointer">${spd}x</button>
+              <button type="button" data-act="qrtr" class="w-7 h-7 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة">ع</button>
+            </div>
           </div>
-          <div class="bg-slate-100 dark:bg-slate-800 rounded-xl p-1 flex items-center gap-1">
-            <button type="button" data-act="qrmode" data-val="quiz" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${mode === 'quiz' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">أسئلة الفهم</button>
-            <button type="button" data-act="qrmode" data-val="dictation" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${mode === 'dictation' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">إملاء القصة</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-center gap-1.5 mb-5">${Array.from({ length: totalDots }, (_, i) => `<span class="h-1.5 rounded-full transition-all ${i < curDot ? 'w-5 bg-emerald-500' : (i === curDot ? 'w-6 bg-indigo-500' : 'w-2 bg-slate-300 dark:bg-slate-700')}"></span>`).join('')}</div>`;
+          <div class="w-full h-1.5 bg-[#161c3d] rounded-full overflow-hidden"><div class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width:${pct}%"></div></div>
+        </div>`;
 
       if (mode === 'dictation') {
+        window.__pkSyncWeights = null;
         const dIdx = qr.dIdx || 0;
         if (dIdx >= sents.length) {
           const acc = qr.dTotalChars ? Math.max(0, Math.round(100 * (1 - (qr.dErrors || 0) / qr.dTotalChars))) : 100;
           state.xp += 15; saveState(); updateHeaderAndMetrics();
-          stage.innerHTML = focusTop + `<div class="text-center space-y-4 py-6">
-            <h3 class="text-xl font-black text-emerald-500">أتممت إملاء القصة كاملة</h3>
-            <p class="text-sm font-bold text-slate-500">الدقة: <span class="ltr text-slate-900 dark:text-white font-black">${acc}%</span> • +15 XP</p>
-            <div class="flex justify-center gap-2 pt-2">
-              <button type="button" data-act="qrexit" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-black cursor-pointer">كل النصوص</button>
-              <button type="button" data-act="qrmode" data-val="dictation" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">إعادة الإملاء</button>
-            </div>
+          stage.innerHTML = focusTop + `<div class="text-center space-y-4 py-8">
+            <h3 class="text-xl font-black text-emerald-400">أتممت إملاء القصة كاملة</h3>
+            <p class="text-sm font-bold text-slate-400">الدقة: <span class="ltr text-white font-black">${acc}%</span> • +15 XP</p>
+            <div class="flex justify-center gap-2"><button type="button" data-act="qrdictrestart" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة الإملاء</button><button type="button" data-act="qrexit" class="px-5 py-2.5 rounded-xl bg-[#191f45] text-slate-200 text-xs font-black cursor-pointer">كل النصوص</button></div>
           </div>`;
           return;
         }
         const target = sents[dIdx];
         const typed = qr.dTyped || '';
-        const normCh = (c) => c.toLowerCase();
-        const lettersHtml = target.split('').map((ch, idx) => {
-          if (idx < typed.length) {
-            const ok = normCh(typed[idx]) === normCh(ch);
-            return `<span class="${ok ? 'text-emerald-500' : 'text-rose-500 bg-rose-500/15 rounded'}">${esc(ch)}</span>`;
-          }
-          if (idx === typed.length) {
-            return `<span class="border-b-2 border-indigo-400 text-slate-400/50">${listenOnly ? '·' : esc(ch)}</span>`;
-          }
-          return `<span class="text-slate-400/35">${listenOnly ? '·' : esc(ch)}</span>`;
-        }).join('');
-        const arSents = splitStorySentences(it.translation_ar || '');
-        const arLine = arSents[dIdx] || it.translation_ar || '';
         stage.innerHTML = focusTop + `
-          <div class="max-w-xl mx-auto space-y-5">
+          <div class="space-y-4 py-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-500 ltr">الجملة ${dIdx + 1} / ${sents.length}</span>
-              <div class="flex items-center gap-2">
-                <button type="button" data-act="qrdspeak" data-rate="0.72" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">0.75x</button>
-                <button type="button" data-act="qrdspeak" data-rate="0.95" class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">استماع</button>
-              </div>
+              <span class="text-xs font-black text-slate-400 ltr">${esc(it.cefr)} • ${dIdx + 1} / ${sents.length}</span>
+              <button type="button" data-act="qrdictspeak" class="px-4 py-2 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"><span>▶</span><span>استمع للجملة</span></button>
             </div>
-            <div class="rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 space-y-4">
-              <div class="text-lg sm:text-xl font-bold leading-relaxed ltr select-none tracking-wide">${lettersHtml}</div>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200/70 dark:border-slate-700/60">${esc(arLine)}</p>
+            <div class="wr-canvas" onclick="var i=document.getElementById('qr-dict-input');if(i)i.focus();">
+              <input id="qr-dict-input" type="text" lang="fr" dir="ltr" maxlength="${target.length}" value="${esc(typed)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+              <div id="qr-dict-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml(typed, target, true)}</div>
             </div>
-            <input id="qrd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(typed)}" placeholder="اكتب ما تسمعه حرفاً بحرف..." class="w-full rounded-2xl border-2 border-indigo-400/50 bg-white dark:bg-slate-900 px-4 py-3.5 text-base sm:text-lg font-bold ltr focus:outline-none focus:border-indigo-500" />
-            <div class="flex items-center justify-between text-xs text-slate-500">
-              <button type="button" data-act="qrdhint" class="font-bold hover:text-indigo-400 cursor-pointer">تلميح الحرف التالي</button>
-              <span class="ltr">${typed.length} / ${target.length}</span>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <button type="button" data-act="qrdictpeek" class="px-3.5 py-2 rounded-xl bg-[#191f45] text-xs font-bold text-slate-300 cursor-pointer">${qr.dPeek ? 'إخفاء النص' : 'إظهار الجملة'}</button>
+              <button type="button" data-act="qrdictnext" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">التالي ←</button>
             </div>
+            ${qr.dPeek ? `<p class="ltr text-base font-bold text-amber-300 pt-1">${esc(target)}</p>` : ''}
           </div>`;
-        const inp = $('qrd-input');
-        if (inp) {
-          inp.focus();
-          inp.setSelectionRange(inp.value.length, inp.value.length);
-          inp.oninput = () => {
-            const val = inp.value;
-            if (val.length > (qr.dTyped || '').length) {
-              const lastIdx = val.length - 1;
-              qr.dTotalChars = (qr.dTotalChars || 0) + 1;
-              if (lastIdx < target.length && val[lastIdx].toLowerCase() !== target[lastIdx].toLowerCase()) {
-                qr.dErrors = (qr.dErrors || 0) + 1;
-              }
-            }
-            qr.dTyped = val;
-            if (val.trim().toLowerCase() === target.trim().toLowerCase()) {
-              qr.dIdx = dIdx + 1;
-              qr.dTyped = '';
-              renderPassageStage(kind);
-              const nextS = sents[qr.dIdx];
-              if (nextS) setTimeout(() => speakQueue([nextS], 'fr-FR', 0.95), 200);
-            } else {
+        const dinp = $('qr-dict-input');
+        if (dinp) {
+          dinp.focus();
+          dinp.oninput = () => {
+            if (dinp.value.length > target.length) dinp.value = dinp.value.slice(0, target.length);
+            qr.dTyped = dinp.value;
+            const g = $('qr-dict-guide'); if (g) g.innerHTML = wrTraceOverlayHtml(qr.dTyped, target, true);
+            if (wrNorm(qr.dTyped) === wrNorm(target)) {
+              qr.dTotalChars = (qr.dTotalChars || 0) + target.length;
+              qr.dIdx = (qr.dIdx || 0) + 1;
+              qr.dTyped = ''; qr.dPeek = false;
               renderPassageStage(kind);
             }
           };
@@ -2438,69 +2508,83 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
 
       if (qr.done) {
-        const pct = Math.round((100 * qr.score) / it.questions.length);
-        stage.innerHTML = focusTop + `<div class="space-y-4">
-          <div class="text-center space-y-1.5 py-2"><h3 class="text-xl font-black text-slate-900 dark:text-white">${esc(it.title_fr)} — ${qr.score}/${it.questions.length} (${pct}%)</h3></div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-            <div class="flex items-center justify-between"><span class="text-xs font-black text-indigo-500">النص الكامل والترجمة</span><button type="button" data-act="qrtrans" class="px-3 py-1 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold cursor-pointer">${qr.showTrans ? 'إخفاء الترجمة' : 'عرض الترجمة'}</button></div>
-            <p class="reading-passage-body text-lg sm:text-xl leading-loose ltr">${esc(it.text_fr)}</p>
-            ${qr.showTrans ? `<p class="text-sm text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200 dark:border-slate-700">${esc(it.translation_ar)}</p>` : ''}
+        window.__pkSyncWeights = null;
+        const pctScore = Math.round((100 * qr.score) / Math.max(1, it.questions.length));
+        stage.innerHTML = focusTop + `<div class="text-center space-y-4 py-8">
+          <p class="text-4xl font-black text-emerald-400 ltr">${pctScore}%</p>
+          <p class="text-base font-black text-white">أتممت «${esc(it.title_fr)}» بنجاح</p>
+          <div class="flex justify-center gap-2">
+            <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة</button>
+            <button type="button" data-act="qrexit" class="px-5 py-2.5 rounded-xl bg-[#191f45] text-slate-200 text-xs font-black cursor-pointer">كل النصوص</button>
           </div>
-          <div class="flex justify-center gap-2"><button type="button" data-act="qrexit" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">كل النصوص</button><button type="button" data-act="qropen" data-kind="${qr.kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">إعادة</button></div>
         </div>`;
         return;
       }
 
-      const q = it.questions[qr.qIdx], answered = qr.picked !== null;
-      const passageBox = listenOnly ? `
-        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-center space-y-2.5 mb-5">
-          <div class="flex justify-center gap-2 flex-wrap">
-            <button type="button" data-act="qrspeak" data-rate="1" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">استماع للنص</button>
-            <button type="button" data-act="qrspeak" data-rate="0.7" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">بطيء</button>
-            ${!qr.revealedQ && !answered ? `<button type="button" data-act="qrreveal" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 text-xs font-bold cursor-pointer">إظهار نص السؤال (-٢ نقطة)</button>` : ''}
-          </div>
-          ${qr.revealedQ ? `<p class="text-xs font-bold text-slate-600 dark:text-slate-300 ltr pt-2">${esc(q.question_fr)}</p>` : ''}
-        </div>` : `
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-3 mb-5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-indigo-500">اقرأ النص</span>
-            <div class="flex gap-1.5">
-              <button type="button" data-act="qrspeak" data-rate="1" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">استماع</button>
-              <button type="button" data-act="qrspeak" data-rate="0.7" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold cursor-pointer">بطيء</button>
+      const q = it.questions[qr.qIdx];
+      const parsed = formatPassageInteractiveHtml(it.text_fr);
+      window.__pkSyncWeights = parsed.weights;
+      const ans = qr.picked;
+      const isRight = ans !== null && ans === q.answer;
+      stage.innerHTML = focusTop + `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-black text-violet-400 ltr">${esc(it.cefr)} • ${esc(it.topic)}</p>
+              <h3 class="text-2xl sm:text-3xl font-black text-white ltr mt-1">${esc(it.title_fr)}</h3>
             </div>
+            <button type="button" data-act="qrspeak" data-rate="${spd}" class="px-5 py-2.5 rounded-full bg-violet-500 hover:bg-violet-400 text-white text-sm font-black flex items-center gap-2 shadow-lg shrink-0 cursor-pointer"><span>▶</span><span>استمع</span></button>
           </div>
-          <p class="reading-passage-body text-lg sm:text-xl leading-loose ltr text-slate-900 dark:text-slate-100">${esc(it.text_fr)}</p>
-        </div>`;
 
-      const questionShown = !listenOnly || qr.revealedQ || answered;
-      const opts = (q._shuffled || q.options_fr.map((t, i) => ({ t, ok: i === q.answer_index })));
-      stage.innerHTML = focusTop + passageBox + `
-        <div class="space-y-2.5">
-          <p class="text-base font-black text-slate-900 dark:text-white ltr">${questionShown ? esc(q.question_fr) : 'استمع للنص ثم اختر الإجابة الصحيحة'}</p>
-          ${opts.map((opt, idx) => {
-            let cls = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
-            if (answered) {
-              if (opt.ok) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-300';
-              else if (qr.picked === idx) cls = 'bg-rose-500/15 border-rose-500 text-rose-600 dark:text-rose-300';
-            }
-            return `<button type="button" data-act="qrpick" data-i="${idx}" ${answered ? 'disabled' : ''} class="w-full text-start px-4 py-3 rounded-2xl border text-sm font-bold ltr cursor-pointer transition ${cls}">${esc(opt.t)}</button>`;
-          }).join('')}
-        </div>
-        ${answered ? `<div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-          <p class="text-xs font-black ${opts[qr.picked].ok ? 'text-emerald-500' : 'text-rose-500'}">${opts[qr.picked].ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</p>
-          ${q.explanation_ar ? `<p class="text-xs text-slate-600 dark:text-slate-300">${esc(q.explanation_ar)}</p>` : ''}
-          <button type="button" data-act="qrnext" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black cursor-pointer">${qr.qIdx + 1 >= it.questions.length ? 'إنهاء النص' : 'السؤال التالي'}</button>
-        </div>` : ''}`;
+          ${(!listenOnly || qr.revealedText) ? `
+          <div class="space-y-3 py-1">
+            <div class="pk-passage-text ltr">${parsed.html}</div>
+            ${showTr && it.translation_ar ? `<p class="text-base leading-relaxed text-[#94a3b8] pt-2">${esc(it.translation_ar)}</p>` : ''}
+          </div>` : `
+          <div class="py-6 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-400">استمع جيداً للنص ثم أجب عن السؤال بالأسفل</p>
+            <button type="button" data-act="qrreveal" class="px-4 py-2 rounded-full bg-[#191f45] text-xs font-bold text-slate-300 cursor-pointer">إظهار النص المقروء</button>
+          </div>`}
+
+          <div class="pk-q-sheet space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#1b224b] text-[11px] font-black text-slate-200">سؤال ${qr.qIdx + 1} / ${it.questions.length}</span>
+              ${q.q_ar ? `<button type="button" data-act="qrtr" class="text-xs font-bold text-slate-400 hover:text-white cursor-pointer">${showTr ? 'إخفاء الترجمة' : 'ترجمة السؤال'}</button>` : ''}
+            </div>
+            <p class="ltr text-base sm:text-lg font-black text-white">${esc(q.q_fr)}</p>
+            ${showTr && q.q_ar ? `<p class="text-sm text-[#94a3b8]">${esc(q.q_ar)}</p>` : ''}
+            <div class="space-y-2">
+              ${q.options_fr.map((opt, idx) => {
+                let cls = 'bg-[#0b0e20] border-[#242c57] text-slate-200 hover:border-violet-500/60';
+                let mark = '';
+                if (ans !== null) {
+                  if (idx === q.answer) { cls = 'bg-emerald-950/60 border-emerald-500 text-emerald-200'; mark = '<span class="text-emerald-400 font-black">✓</span>'; }
+                  else if (idx === ans) { cls = 'bg-rose-950/60 border-rose-500 text-rose-200'; mark = '<span class="text-rose-400 font-black">×</span>'; }
+                }
+                return `<button type="button" data-act="qrpick" data-i="${idx}" ${ans !== null ? 'disabled' : ''} class="w-full text-start px-4 py-3 rounded-2xl border ${cls} flex items-center justify-between gap-2 transition cursor-pointer">
+                  <span class="ltr text-sm sm:text-base font-bold">${esc(opt)}</span>${mark}
+                </button>`;
+              }).join('')}
+            </div>
+            ${ans !== null ? `
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <span class="text-xs font-black ${isRight ? 'text-emerald-400' : 'text-rose-400'}">${isRight ? 'إجابة صحيحة!' : 'إجابة غير صحيحة'}</span>
+              <button type="button" data-act="qrnext" class="px-5 py-2.5 rounded-full bg-violet-500 hover:bg-violet-400 text-white text-xs font-black cursor-pointer">السؤال التالي ←</button>
+            </div>` : ''}
+          </div>
+        </div>`;
     }
 
-    // ---- PRACTICE HUB & ROUTING ----
-    function openPracticeModule(mod) {
+function openPracticeModule(mod) {
+      if (!mod) return;
+      stopSpeech(); wrClearTimers(); clearPkWordSync();
+      if ($('quiz-stage')) $('quiz-stage').classList.remove('pk-open-stage');
+      ui.quizR = null;
       state.quizSection = mod;
       ui.prOpen = true;
       saveState();
       renderPracticeView();
     }
-
     function renderPracticeView() {
       const packs = getAllPacks();
       const hub = $('practice-hub'), wrap = $('practice-module-wrap');
@@ -2564,7 +2648,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       pairs.forEach(([selId, lblId]) => {
         const sel = $(selId), lbl = $(lblId);
         if (!sel || !lbl) return;
-        const opt = sel.options[sel.selectedIndex];
+        const opt = sel.options && sel.options[sel.selectedIndex];
         lbl.textContent = opt ? opt.textContent : 'اختر المحور';
       });
     }
@@ -2642,23 +2726,28 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     };
     function applyLiveBackground() {
       const bg = document.getElementById('app-bg');
-      if (!bg) return;
       const root = document.documentElement.style;
       const profileOn = state.activeTab === 'profile';
-      const preset = profileOn ? (BG_GRADS[state.appBg] ? state.appBg : 'nebula') : 'midnight';
+      document.body.classList.toggle('profile-mode', profileOn);
+      if (!bg) return;
+      if (!profileOn) {
+        root.setProperty('--ab-grad', '#05070e');
+        root.setProperty('--ab-img', 'none');
+        root.setProperty('--ab-img-op', '0');
+        bg.classList.remove('bg-custom');
+        return;
+      }
+      const preset = BG_GRADS[state.appBg] ? state.appBg : 'nebula';
       root.setProperty('--ab-grad', BG_GRADS[preset]);
       let img = 'none', custom = false;
-      if (profileOn && state.avatar === 'custom' && state.avatarCustom) {
-        img = `url("${state.avatarCustom}")`;                    // profile: blurred full-screen avatar
+      if (state.avatar === 'custom' && state.avatarCustom) {
+        img = `url("${state.avatarCustom}")`;
       } else if (state.appBg === 'custom' && state.appBgCustom) {
-        img = `url("${state.appBgCustom}")`; custom = true;      // user's own wallpaper
+        img = `url("${state.appBgCustom}")`; custom = true;
       }
       root.setProperty('--ab-img', img);
       root.setProperty('--ab-img-op', img !== 'none' ? '1' : '0');
       bg.classList.toggle('bg-custom', custom);
-      document.body.classList.toggle('profile-mode', profileOn);
-      const inExam = state.activeTab === 'practice' && (Boolean(ui && ui.quizR) || Boolean(ui && ui.sec1Running) || Boolean(ui && ui.sec2Running));
-      document.body.classList.toggle('focus-mode', inExam);
     }
 
     // ---- PROFILE VIEW, SETTINGS SYNC & ANIMATED RINGS ----
@@ -4073,7 +4162,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     document.addEventListener('click', (ev) => {
       const el = ev.target.closest('[data-act]');
       if (!el) return;
-      const act = el.dataset.act, id = el.dataset.id, w = id ? getWordById(id) : null;
+      const act = el.dataset.act, id = el.dataset.id, val = el.dataset.val, w = id ? getWordById(id) : null;
       switch (act) {
         case 'master': if (state.masteredMap[id]) toggleMasterWord(id); else startWordRitual(id); break;
         case 'dailymaster': if (state.masteredMap[id]) toggleMasterWord(id); else startWordRitual(id); renderDailyPlanModal(); break;
@@ -4150,7 +4239,15 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         } break;
         case 'qrmode': state.quizReadMode = el.dataset.val; saveState(); renderPracticeView(); break;
         case 'qropen': openReadingItem(id); break;
-        case 'qrexit': stopSpeech(); ui.quizR = null; renderPracticeView(); break;
+        case 'qrexit': stopSpeech(); clearPkWordSync(); if ($('quiz-stage')) $('quiz-stage').classList.remove('pk-open-stage'); ui.quizR = null; renderPracticeView(); break;
+        case 'qrsubmode': if (ui.quizR) { ui.quizR.mode = el.dataset.val; ui.quizR.dIdx = 0; ui.quizR.dTyped = ''; ui.quizR.dTotalChars = 0; ui.quizR.dErrors = 0; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrspd': if (ui.quizR) { const s = [1, 0.7]; ui.quizR.speed = s[(s.indexOf(ui.quizR.speed || 1) + 1) % s.length]; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrtr': if (ui.quizR) { ui.quizR.showTr = !ui.quizR.showTr; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrreveal': if (ui.quizR) { ui.quizR.revealedText = true; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrdictrestart': if (ui.quizR) { ui.quizR.dIdx = 0; ui.quizR.dTyped = ''; ui.quizR.dTotalChars = 0; ui.quizR.dErrors = 0; ui.quizR.dPeek = false; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrdictspeak': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const s = sents[ui.quizR.dIdx || 0]; if (s) speakQueue([s], 'fr-FR', Number(ui.quizR.speed) || 1); } break;
+        case 'qrdictpeek': if (ui.quizR) { ui.quizR.dPeek = !ui.quizR.dPeek; renderPassageStage(ui.quizR.kind); } break;
+        case 'qrdictnext': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const target = sents[ui.quizR.dIdx || 0] || ''; ui.quizR.dTotalChars = (ui.quizR.dTotalChars || 0) + target.length; ui.quizR.dIdx = (ui.quizR.dIdx || 0) + 1; ui.quizR.dTyped = ''; ui.quizR.dPeek = false; renderPassageStage(ui.quizR.kind); } break;
         case 'qrspeak': if (ui.quizR) playNeuralPackAudio(ui.quizR.item.id, ui.quizR.item.text_fr, Number(el.dataset.rate) || 1); break;
         case 'qrmode': if (ui.quizR) { ui.quizR.mode = el.dataset.val; ui.quizR.dIdx = 0; ui.quizR.dTyped = ''; ui.quizR.dTotalChars = 0; ui.quizR.dErrors = 0; renderPassageStage(ui.quizR.kind); } break;
         case 'qrdspeak': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const s = sents[ui.quizR.dIdx || 0]; if (s) speakQueue([s], 'fr-FR', Number(el.dataset.rate) || 1); } break;
@@ -4173,6 +4270,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         } break;
 
         case 'speakfr': if (w) playNeuralWordAudio(w.id, w.fr); break;
+        case 'speakslow': if (w) playNeuralWordAudio(w.id, w.fr, 0.7); break;
         case 'speaken': if (w) speakText(w.en, 'en-US'); break;
         case 'speakex': if (w && w.examples[+el.dataset.i]) playNeuralExampleAudio(w.id, +el.dataset.i, w.examples[+el.dataset.i].fr); break;
         case 'openfc': { const idx = getAllWords().findIndex((x) => x.id === id); state.fcGroupId = 'all'; state.fcIndex = Math.max(0, idx); ui.fcRevealed = false; state.learnSub = 'fc'; switchTab('learn'); break; }
@@ -4199,7 +4297,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         case 'wrcheck': wrCheck(); break;
         case 'wrspd': { const spds = [1, 1.25, 0.75]; const cur = state.writing.speed || 1; state.writing.speed = spds[(spds.indexOf(cur) + 1) % spds.length]; saveState(); renderWritingView(); break; }
         case 'settopic': { state.selectedTopic = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
-        case 'setfam': { state.selectedFamily = val || 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
+        case 'setfam': { state.selectedFamily = (val && val !== 'all' && state.selectedFamily === val) ? 'all' : (val || 'all'); state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
+        case 'resetfilters': { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.selectedTopic = 'all'; state.statusFilter = 'all'; state.searchQuery = ''; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
+        case 'closefilter': { if ($('learn-filter-modal')) $('learn-filter-modal').classList.add('hidden'); break; }
         case 'setgrp': { state.selectedGroup = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) playNeuralWordAudio(x.id, x.fr, state.writing.speed || 1); break; }
         case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) playNeuralWordAudio(x.id, x.fr, 0.7); break; }
@@ -4323,7 +4423,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       e.target.value = '';
     };
     $('fc-group-select').onchange = (e) => { state.fcGroupId = e.target.value; state.fcIndex = 0; ui.fcRevealed = false; saveState(); renderFlashcardsView(); };
-    if ($('open-learn-filter-btn')) $('open-learn-filter-btn').onclick = () => $('learn-filter-modal').classList.remove('hidden');
+    if ($('open-learn-filter-btn')) $('open-learn-filter-btn').onclick = () => { renderFilterModalControls(); $('learn-filter-modal').classList.remove('hidden'); };
     if ($('learn-filter-close')) $('learn-filter-close').onclick = () => $('learn-filter-modal').classList.add('hidden');
     if ($('learn-filter-modal')) $('learn-filter-modal').onclick = (e) => { if (e.target === $('learn-filter-modal')) $('learn-filter-modal').classList.add('hidden'); };
     $('axis-picker-close').onclick = () => $('axis-picker-modal').classList.add('hidden');
@@ -4344,16 +4444,16 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       e.target.value = '';
     };
 
-    $('open-add-modal-btn').onclick = openAddModal;
-    $('close-add-modal-btn').onclick = closeAddModal;
-    $('cancel-add-modal-btn').onclick = closeAddModal;
-    $('add-word-modal').addEventListener('click', (e) => { if (e.target === $('add-word-modal')) closeAddModal(); });
+    if ($('open-add-modal-btn')) $('open-add-modal-btn').onclick = openAddModal;
+    if ($('close-add-modal-btn')) $('close-add-modal-btn').onclick = closeAddModal;
+    if ($('cancel-add-modal-btn')) $('cancel-add-modal-btn').onclick = closeAddModal;
+    if ($('add-word-modal')) $('add-word-modal').addEventListener('click', (e) => { if (e.target === $('add-word-modal')) closeAddModal(); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeAddModal(); $('settings-modal').classList.add('hidden'); }
       if (e.key === 'Enter' && e.target && e.target.id === 'wr-input') { e.preventDefault(); wrCheck(); }
     });
-    $('manual-word-form').addEventListener('submit', submitNewWord);
-    $('gemini-generate-btn').onclick = generateWithGemini;
+    if ($('manual-word-form')) $('manual-word-form').addEventListener('submit', submitNewWord);
+    if ($('gemini-generate-btn')) $('gemini-generate-btn').onclick = generateWithGemini;
 
     const keyboardTargets = 'input,textarea,[contenteditable=true]';
     document.addEventListener('focusin', e => { if (e.target && e.target.matches(keyboardTargets)) document.body.classList.add('keyboard-open'); });
@@ -4374,6 +4474,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     };
     window.dftSetAuthUi(null);
     switchTab(TABS.includes(state.activeTab) ? state.activeTab : 'learn');
+    refreshAllUI();
     moveTabPill(true); moveLearnSubPill(true);
     requestAnimationFrame(() => moveTabPill(true));
     setTimeout(checkReminder, 1500);

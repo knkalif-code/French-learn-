@@ -1,8 +1,8 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v28';
+const VERSION = 'dft2000-v30';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
-const AUDIO_CACHE = 'dft-audio-v2';
+const AUDIO_CACHE = 'dft-audio-v3';
 
 self.addEventListener('install', (e) => {
   // 'reload' bypasses the browser HTTP cache so a fresh copy of every file is stored
