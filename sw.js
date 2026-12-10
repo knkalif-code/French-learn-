@@ -1,7 +1,8 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v21';
+const VERSION = 'dft2000-v24';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
+const AUDIO_CACHE = 'dft-audio-v1';
 
 self.addEventListener('install', (e) => {
   // 'reload' bypasses the browser HTTP cache so a fresh copy of every file is stored
@@ -10,10 +11,21 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== META).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== META && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
+const AUDIO_FILE = /\/audio\/[^/]+\.mp3$/i;
+async function audioCacheFirst(req) {
+  const cache = await caches.open(AUDIO_CACHE);
+  const cached = await cache.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (e) { return Response.error(); }
+}
 const APP_FILE = /(?:\/|\.html|\.js|\.webmanifest|\.json)$/i;
 
 async function networkFirst(req) {

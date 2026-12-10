@@ -229,7 +229,7 @@
     @media (prefers-reduced-motion: reduce) { #app-bg .ab-blob, #app-bg .ab-stars { animation: none; } }
     html.dark .bg-slate-50 { background-color: transparent !important; }
     html.dark .border-slate-200, html.dark .dark\:border-slate-800 { border-color: rgba(167,139,250,.2) !important; }
-    html.dark header { background: rgba(10,12,32,.62) !important; }
+    html.dark header { background: transparent !important; border-bottom:0 !important; box-shadow:none !important; }
     body.profile-mode header { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 
     /* icons + avatars */
@@ -260,7 +260,7 @@
     .view-anim { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
 
   </style>
-<style>/* v22 requested polish */
+<style>/* v24 requested polish */
 header{position:static!important;top:auto!important}
 #learn-sub-track{padding:0!important;overflow:hidden;gap:0}
 #learn-sub-track .sub-tab-pill{top:0!important;bottom:0!important;left:0!important;border-radius:9999px}
@@ -270,11 +270,14 @@ header{position:static!important;top:auto!important}
 #open-learn-filter-btn{background:transparent!important;border:0!important;box-shadow:none!important;padding:.35rem!important}
 #open-learn-filter-btn svg{stroke-width:1.65!important}
 #daily-plan-modal{align-items:stretch!important;padding:0!important}
-#daily-plan-modal>div{width:100%!important;max-width:none!important;max-height:none!important;height:100dvh!important;margin:0!important;border-radius:0!important;padding:1rem!important;overflow:hidden}
-#daily-plan-list{padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+#daily-plan-modal>div{width:100%!important;max-width:none!important;max-height:none!important;height:100dvh!important;height:100svh!important;margin:0!important;border-radius:0!important;padding:1rem!important;overflow:hidden;display:flex!important;flex-direction:column!important}
+#daily-plan-list{padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+#daily-plan-modal .word-card-v21{background:#131735!important;border:1px solid #293366!important}
 #mobile-bottom-nav{transition:transform .22s ease,opacity .22s ease}
-body.keyboard-open #mobile-bottom-nav{transform:translateY(110%);opacity:0;pointer-events:none}
+body.keyboard-open #mobile-bottom-nav{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
 body.keyboard-open main{padding-bottom:1rem!important}
+html,body{max-width:100%;overflow-x:hidden}
+#mobile-bottom-nav .tab-pill{background:linear-gradient(135deg,rgba(167,139,250,.42),rgba(99,102,241,.30))!important;border:1px solid rgba(196,181,253,.45);box-shadow:0 0 18px rgba(139,92,246,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .view-anim{animation:fadeSlide .18s ease both}
 .wr-hidden-input{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important}
 #learn-filter-modal{align-items:flex-start!important}
@@ -737,10 +740,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     </div>
   </div>
 
-  <script>window.DFT_BUILD="15";</script>
-  <script src="packs.js?v=15"></script>
-  <script src="data.js?v=15"></script>
-  <script src="core.js?v=15"></script>
+  <script>window.DFT_BUILD="22";</script>
+  <script src="packs.js?v=22"></script>
+  <script src="data.js?v=22"></script>
+  <script src="core.js?v=22"></script>
     <script>
   /* ===== v15 visual helpers (global): line icons, illustrated avatars, living background ===== */
   (function () {
@@ -1209,6 +1212,36 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       } catch (e) { showToast('تعذر تشغيل الصوت على هذا المتصفح.', 'error'); }
     }
     const speakText = (t, l, r) => speakQueue([t], l, r);
+
+    const _missingAudioIds = new Set();
+    let _activeAudio = null;
+    function playNeuralWordAudio(wordId, fallbackFr, rate) {
+      const spd = rate || (state.writing && state.writing.speed) || state.voiceRate || 1;
+      if (!wordId || _missingAudioIds.has(wordId)) {
+        speakText(fallbackFr, 'fr-FR', spd);
+        return;
+      }
+      try {
+        if (_activeAudio) { try { _activeAudio.pause(); } catch (e) {} }
+        if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+        const a = new Audio(`./audio/${encodeURIComponent(wordId)}.mp3`);
+        a.playbackRate = Math.min(2, Math.max(0.5, spd));
+        _activeAudio = a;
+        let fellBack = false;
+        const fallback = () => {
+          if (fellBack) return;
+          fellBack = true;
+          _missingAudioIds.add(wordId);
+          speakText(fallbackFr, 'fr-FR', spd);
+        };
+        a.onerror = fallback;
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(fallback);
+      } catch (e) {
+        speakText(fallbackFr, 'fr-FR', spd);
+      }
+    }
+
 
     // ===================================================================
     // 3. HEADER & METRICS
@@ -1848,7 +1881,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       state.paraPage = Math.min(Math.max(1, state.paraPage), totalPages);
       const pageParas = paras.slice((state.paraPage - 1) * state.paraPageSize, state.paraPage * state.paraPageSize);
       const change = (p) => { state.paraPage = p; saveState(); renderParagraphsView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      renderPaginationBar('para-pagination-top', state.paraPage, totalPages, paras.length, change);
       renderPaginationBar('para-pagination-bottom', state.paraPage, totalPages, paras.length, change);
 
       $('paragraphs-list').innerHTML = pageParas.map((p) => {
@@ -2018,44 +2050,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         </div>`;
       }).join('');
     }
-    function openDailyPlanModal() {
-      renderDailyPlanModal();
-      $('daily-plan-modal').classList.remove('hidden');
-    }
-    function renderDailyPlanModal() {
-      const today = getTodayDateStr();
-      const todayDone = getWordsMasteredOnDate(today).length;
-      const plan = buildBalancedDailyWords();
-      $('daily-plan-subtitle').textContent = plan.need
-        ? `أنجزت ${todayDone} / ${DAILY_GOAL} اليوم — إليك ${plan.words.length} كلمة متبقية موزعة بتوازن على الأقسام الـ ٩`
-        : `أتممت هدف اليوم بالكامل (${todayDone} / ${DAILY_GOAL}) 🎉`;
-      const box = $('daily-plan-list');
-      if (!plan.words.length) {
-        box.innerHTML = `<div class="text-center py-8 space-y-2"><p class="text-4xl">🏆</p><p class="text-base font-black text-emerald-600">أحسنت! أكملت ٢٠ كلمة اليوم.</p></div>`;
-        return;
-      }
-      box.innerHTML = plan.words.map((w) => {
-        const fam = FAMILIES.find((f) => f.id === w.family);
-        const ex = (w.examples && w.examples[0]) || null;
-        return `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • ${esc(w.number)}</span>
-            
-          </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-2 ltr">
-            <span class="text-xl font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</span>
-            <span class="text-xs text-slate-500">${esc(w.ipa || '')}</span>
-          </div>
-          <p class="text-base font-black text-slate-900 dark:text-white">${esc(w.ar)} <span class="text-xs font-bold text-slate-500 ltr">(${esc(w.en)})</span></p>
-          ${ex ? `<div class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200/70 dark:border-slate-700"><button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="0" class="ltr font-bold block text-start cursor-pointer">🔊 ${esc(ex.fr)}</button><span class="text-[11px] text-slate-500">${esc(ex.ar)}</span></div>` : ''}
-          <div class="flex gap-2 pt-1">
-            <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer ltr">🔊 FR</button>
-            <button type="button" data-act="speaken" data-id="${esc(w.id)}" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer ltr">🔊 EN</button>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
     // ---- SECTION 1: SIMPLE WORDS & SENTENCES (5 TEMPLATES) ----
     function pickDistractors(word, count, mapFn, filterFn) {
       const same = getAllWords().filter((w) => w.id !== word.id && w.family === word.family);
@@ -3170,6 +3164,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     function wrBindLiveCanvas(stateObj, targetFr, isBlind, onComplete) {
       const inp = $('wr-input');
       if (!inp) return;
+      inp.maxLength = String(targetFr || '').length;
+      inp.setAttribute('maxlength', String(targetFr || '').length);
       inp.oninput = () => {
         if (!stateObj.startMs && inp.value.length) stateObj.startMs = Date.now();
         if (inp.value.length > targetFr.length) inp.value = inp.value.slice(0, targetFr.length); inp.setAttribute('maxlength', String(targetFr.length));
@@ -4117,7 +4113,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           renderPracticeView();
         } break;
 
-        case 'speakfr': if (w) speakText(w.fr, 'fr-FR'); break;
+        case 'speakfr': if (w) playNeuralWordAudio(w.id, w.fr); break;
         case 'speaken': if (w) speakText(w.en, 'en-US'); break;
         case 'speakex': if (w && w.examples[+el.dataset.i]) speakText(w.examples[+el.dataset.i].fr, 'fr-FR'); break;
         case 'openfc': { const idx = getAllWords().findIndex((x) => x.id === id); state.fcGroupId = 'all'; state.fcIndex = Math.max(0, idx); ui.fcRevealed = false; state.learnSub = 'fc'; switchTab('learn'); break; }
@@ -4146,8 +4142,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         case 'settopic': { state.selectedTopic = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'setfam': { state.selectedFamily = val || 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'setgrp': { state.selectedGroup = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
-        case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR'); break; }
-        case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) speakText(x.fr, 'fr-FR', 0.65); break; }
+        case 'wrspeak': { const x = ui.wr && getWordById(ui.wr.id); if (x) playNeuralWordAudio(x.id, x.fr, state.writing.speed || 1); break; }
+        case 'wrspeak_slow': { const x = ui.wr && getWordById(ui.wr.id); if (x) playNeuralWordAudio(x.id, x.fr, 0.7); break; }
         case 'wrdictcue': ui.wrDictShowCue = !ui.wrDictShowCue; renderWritingView(); break;
         case 'wrgiveup': if (ui.wr && !ui.wr.done) wrFinish(0); break;
         case 'wrnext': wrNew(); renderWritingView(); break;
