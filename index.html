@@ -69,33 +69,32 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    html.dark .word-card-v22 {
+    html.dark .word-card-v21 {
       background: #131735 !important;
       border: 1px solid #242c57 !important;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
-    html.dark .word-card-v22[open] {
+    html.dark .word-card-v21[open] {
       background: #14193a !important;
       border-color: #5b3fd6 !important;
       box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 14px 34px -14px rgba(109, 74, 255, 0.35);
     }
-    .word-card-v22[open] .wc-collapsed { display: none; }
-    .word-card-v22:not([open]) .wc-expanded { display: none; }
+    .word-card-v21[open] .wc-collapsed { display: none; }
+    .word-card-v21:not([open]) .wc-expanded { display: none; }
     .silent-letter { color: #8c95c6; opacity: 0.68; font-weight: 700; }
     html:not(.dark) .silent-letter { color: #94a3b8; opacity: 0.78; }
 
     
     /* Sub-tabs sliding pill (الكلمات | البطاقات) */
-    .sub-tab-track { position: relative; overflow: hidden; }
+    .sub-tab-track { position: relative; }
     .sub-tab-pill {
-      position: absolute; top: 0; bottom: 0; left: 0; z-index: 0; border-radius: 9999px; pointer-events: none;
+      position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: 0; border-radius: 9999px; pointer-events: none;
       background: linear-gradient(135deg, #7c3aed, #6366f1);
       box-shadow: 0 4px 18px rgba(124,58,237,.55), inset 0 1px 1px rgba(255,255,255,.32);
       transition: transform .28s cubic-bezier(.22, 1, .36, 1), width .28s cubic-bezier(.22, 1, .36, 1);
       will-change: transform;
     }
-    .sub-tab-btn { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-    body.kbd-open #mobile-bottom-nav { display: none !important; }
+    .sub-tab-btn { position: relative; z-index: 1; }
 
     /* Glowing glass pill for bottom navigation */
     #mobile-bottom-nav .tab-pill {
@@ -261,43 +260,66 @@
     .view-anim { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
 
   </style>
-</head>
+<style>/* v22 requested polish */
+header{position:static!important;top:auto!important}
+#learn-sub-track{padding:0!important;overflow:hidden;gap:0}
+#learn-sub-track .sub-tab-pill{top:0!important;bottom:0!important;left:0!important;border-radius:9999px}
+#learn-sub-track .sub-tab-btn{min-height:48px;color:#fff!important}
+#learn-sub-track .sub-tab-btn svg{color:#fff!important}
+#learn-sub-track .sub-tab-btn span{font-size:1rem}
+#open-learn-filter-btn{background:transparent!important;border:0!important;box-shadow:none!important;padding:.35rem!important}
+#open-learn-filter-btn svg{stroke-width:1.65!important}
+#daily-plan-modal{align-items:stretch!important;padding:0!important}
+#daily-plan-modal>div{width:100%!important;max-width:none!important;max-height:none!important;height:100dvh!important;margin:0!important;border-radius:0!important;padding:1rem!important;overflow:hidden}
+#daily-plan-list{padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+#mobile-bottom-nav{transition:transform .22s ease,opacity .22s ease}
+body.keyboard-open #mobile-bottom-nav{transform:translateY(110%);opacity:0;pointer-events:none}
+body.keyboard-open main{padding-bottom:1rem!important}
+.view-anim{animation:fadeSlide .18s ease both}
+.wr-hidden-input{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important}
+#learn-filter-modal{align-items:flex-start!important}
+#learn-filter-modal>div{margin-top:max(0px,env(safe-area-inset-top))!important;border-radius:0 0 1.5rem 1.5rem!important;max-height:88dvh!important;width:100%!important}
+html.dark body,html.dark #app-bg{background-color:#070a1f!important}
+</style></head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
 
   <!-- Top Sticky App Header -->
-  <header class="relative z-20 bg-transparent border-0 shadow-none" style="background:transparent!important;border:0!important;box-shadow:none!important;">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl text-white flex items-center justify-center shadow-lg shrink-0 overflow-hidden" aria-label="فرنسي ٢٠٠٠"><svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 6l-1.5 9-3.5 11-3 7h4.2l1.8-4.5h4l1.8 4.5H28l-3-7-3.5-11L20 6zm0 11.5l1.6 5.5h-3.2L20 17.5z" fill="#fff"/><rect x="26" y="29" width="10" height="6" rx="1.5" fill="#fff"/><rect x="26" y="29" width="3.3" height="6" rx="1" fill="#2563eb"/><rect x="32.7" y="29" width="3.3" height="6" rx="1" fill="#dc2626"/></svg></div>
-        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight truncate">فرنسي ٢٠٠٠</h1>
+  <header class="relative z-20 bg-transparent">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden" aria-label="فرنسي ٢٠٠٠"><svg viewBox="0 0 40 40" class="w-full h-full"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 6l-1.5 9-3.5 11-3 7h4.2l1.8-4.5h4l1.8 4.5H28l-3-7-3.5-11L20 6zm0 11.5l1.6 5.5h-3.2L20 17.5z" fill="#fff"/><rect x="26" y="29" width="10" height="6" rx="1.5" fill="#fff"/><rect x="26" y="29" width="3.3" height="6" rx="1" fill="#2563eb"/><rect x="32.7" y="29" width="3.3" height="6" rx="1" fill="#dc2626"/></svg></div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight truncate">فرنسي ٢٠٠٠</h1>
+            <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 ltr">Dictionnaire Français Trilingue</p>
+          </div>
+        </div>
+        <button id="open-settings-btn" type="button" aria-label="الإعدادات" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#171c3d] border border-slate-200 dark:border-[#28305e] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white transition cursor-pointer shrink-0"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
 
-      <div class="mt-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="open-settings-btn" type="button" aria-label="الإعدادات" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#171c3d] border border-slate-200 dark:border-[#28305e] flex items-center justify-center text-slate-600 dark:text-slate-200 hover:text-white transition cursor-pointer shrink-0"><svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-          <div id="header-stats-pills" class="flex items-center gap-1.5 shrink-0">
-            <div class="px-3 py-1.5 rounded-full bg-violet-50 dark:bg-[#201846] border border-violet-200 dark:border-[#5939d6] flex items-center gap-1.5" title="نقاط الخبرة">
-              <span id="header-xp" class="text-xs font-black text-violet-700 dark:text-white ltr">0 XP</span>
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-            </div>
-            <div class="px-3 py-1.5 rounded-full bg-amber-50 dark:bg-[#241b1b] border border-amber-200 dark:border-[#6b3b1e] flex items-center gap-1.5" title="أيام الحماس">
-              <span id="header-streak" class="text-xs font-black text-amber-700 dark:text-amber-300 ltr">0</span>
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-amber-500" fill="currentColor"><path d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.7 1.3 3 3 3s3-1.3 3-3c0-1.2-.5-2.3-1.2-3.2 2.4 1.3 4.2 3.8 4.2 6.7a7 7 0 1 1-14 0c0-4.2 3.2-7.5 7-12z"/></svg>
-            </div>
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <div id="header-stats-pills" class="flex items-center gap-1.5 shrink-0">
+          <div class="px-2.5 py-1 rounded-full bg-violet-50 dark:bg-[#201846] border border-violet-200 dark:border-[#5939d6] flex items-center gap-1.5" title="نقاط الخبرة">
+            <span id="header-xp" class="text-xs font-black text-violet-700 dark:text-white ltr">0 XP</span>
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-[#241b1b] border border-amber-200 dark:border-[#6b3b1e] flex items-center gap-1.5" title="أيام الحماس">
+            <span id="header-streak" class="text-xs font-black text-amber-700 dark:text-amber-300 ltr">0</span>
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-amber-500" fill="currentColor"><path d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.7 1.3 3 3 3s3-1.3 3-3c0-1.2-.5-2.3-1.2-3.2 2.4 1.3 4.2 3.8 4.2 6.7a7 7 0 1 1-14 0c0-4.2 3.2-7.5 7-12z"/></svg>
           </div>
         </div>
 
-        <button id="header-daily-box" type="button" class="flex items-center gap-2 text-start rounded-xl px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-[#171c3d]/60 transition cursor-pointer min-w-0">
+        <button id="header-daily-box" type="button" class="flex items-center gap-2 text-start rounded-xl px-2 py-1 hover:bg-slate-100 dark:hover:bg-[#171c3d] transition cursor-pointer min-w-0">
           <div class="min-w-0 text-end">
             <div class="flex items-center justify-end gap-1.5">
-              <span class="text-xs font-bold text-slate-600 dark:text-slate-200 truncate">هدف اليوم المتوازن</span>
-              <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">هدف اليوم المتوازن</span>
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
             </div>
-            <div class="flex items-center justify-end gap-2 mt-1">
-              <div class="w-20 h-1.5 bg-slate-200 dark:bg-[#1a2147] rounded-full overflow-hidden"><div id="header-daily-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div></div>
-              <span id="header-daily-text" class="text-xs font-black text-emerald-600 dark:text-emerald-400 ltr">0 / 20</span>
+            <div class="flex items-center justify-end gap-2 mt-0.5">
+              <div class="w-16 h-1.5 bg-slate-200 dark:bg-[#1a2147] rounded-full overflow-hidden"><div id="header-daily-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div></div>
+              <span id="header-daily-text" class="text-[11px] font-black text-emerald-600 dark:text-emerald-400 ltr">0 / 20</span>
             </div>
           </div>
         </button>
@@ -309,19 +331,19 @@
 
     <!-- TAB 1: LEARN (Calm & Minimalist - 1000046124.png layout) -->
     <section id="view-learn" class="space-y-3.5">
-      <div id="learn-sub-track" class="sub-tab-track bg-white dark:bg-[#121735] rounded-full border border-slate-200 dark:border-[#252d59] grid grid-cols-2">
+      <div id="learn-sub-track" class="sub-tab-track bg-white dark:bg-[#121735] rounded-full p-1 border border-slate-200 dark:border-[#252d59] grid grid-cols-2">
         <span id="learn-sub-pill" class="sub-tab-pill" aria-hidden="true"></span>
-        <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="sub-tab-btn py-3 rounded-full text-sm sm:text-base font-black text-white cursor-pointer transition"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="currentColor"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5v-16zM22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5v-16z"/></svg><span>الكلمات</span></button>
-        <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="sub-tab-btn py-3 rounded-full text-sm sm:text-base font-black text-slate-600 dark:text-slate-300 cursor-pointer transition"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h10M7 14h6"/></svg><span>البطاقات</span></button>
+        <button id="learn-sub-list" type="button" data-act="learnsub" data-val="list" class="sub-tab-btn py-2.5 rounded-full text-sm sm:text-base font-black text-white cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكلمات</span></button>
+        <button id="learn-sub-fc" type="button" data-act="learnsub" data-val="fc" class="sub-tab-btn py-2.5 rounded-full text-sm sm:text-base font-black text-slate-600 dark:text-slate-300 cursor-pointer transition flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>البطاقات</span></button>
       </div>
 
       <div id="view-list" class="space-y-3.5">
         <div class="flex items-center gap-2">
           <div class="relative flex-1 flex items-center rounded-2xl border border-slate-200 dark:border-[#252d59] bg-white dark:bg-[#121735] px-4 py-3 focus-within:ring-2 focus-within:ring-violet-500 transition">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
             <input id="search-input" type="search" placeholder="ابحث عن كلمة..." class="w-full bg-transparent text-sm sm:text-base font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" />
             <span class="h-6 w-px bg-slate-200 dark:bg-[#2a3368] mx-3 shrink-0"></span>
-            <button id="open-learn-filter-btn" type="button" aria-label="تصفية الكلمات" class="p-1 text-slate-400 dark:text-slate-300 hover:text-violet-400 cursor-pointer transition shrink-0 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="1.8" fill="#121735" stroke="currentColor" stroke-width="1.6"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="1.8" fill="#121735" stroke="currentColor" stroke-width="1.6"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="1.8" fill="#121735" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button id="open-learn-filter-btn" type="button" aria-label="تصفية الكلمات" class="p-1.5 rounded-xl bg-slate-100 dark:bg-[#1b2147] text-slate-600 dark:text-slate-200 hover:text-violet-400 cursor-pointer transition shrink-0 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
           </div>
           <span class="hidden sm:inline-flex px-3.5 py-3 rounded-2xl bg-white dark:bg-[#121735] border border-slate-200 dark:border-[#252d59] text-xs font-black text-slate-500 ltr shrink-0"><span id="stat-mastered-count">0</span>/<span id="stat-total-count">2000</span></span>
         </div>
@@ -499,8 +521,8 @@
   </nav>
 
   <!-- MODAL: LEARN FILTERS (CLEAN) -->
-  <div id="learn-filter-modal" class="hidden fixed inset-0 z-50 bg-[#050816]/85 flex items-start justify-center sm:p-4">
-    <div class="sheet-anim bg-white dark:bg-[#131735] border-b sm:border border-slate-200 dark:border-[#2a3368] w-full sm:max-w-lg rounded-b-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+  <div id="learn-filter-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-start justify-center sm:p-4">
+    <div class="sheet-anim bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/30 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <h3 class="text-base font-black text-slate-900 dark:text-white">تصفية الكلمات</h3>
         <button id="learn-filter-close" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black flex items-center justify-center cursor-pointer">×</button>
@@ -516,9 +538,12 @@
           <select id="group-select-dropdown" class="hidden"></select>
         </div>
         <div class="space-y-1.5">
-          <span class="text-xs font-extrabold text-slate-400 block">حالة الإتقان</span>
-          <input id="status-filter" type="hidden" value="all" />
-          <div id="filter-status-pills" class="grid grid-cols-3 gap-2"></div>
+          <label for="status-filter" class="text-xs font-extrabold text-slate-400">حالة الإتقان</label>
+          <select id="status-filter" class="w-full rounded-2xl border border-slate-300 dark:border-[#2a3368] bg-slate-50 dark:bg-[#191f45] px-4 py-2.5 text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+            <option value="all">جميع الكلمات</option>
+            <option value="mastered">المتقنة فقط</option>
+            <option value="unmastered">غير المتقنة فقط</option>
+          </select>
         </div>
         <div id="category-family-pills" class="hidden"></div>
       </div>
@@ -699,7 +724,7 @@
   </div>
 
   <!-- MODAL: DAILY BALANCED PLAN (20 WORDS) -->
-  <div id="daily-plan-modal" class="fixed inset-0 z-50 hidden bg-[#070917] overflow-y-auto">
+  <div id="daily-plan-modal" class="fixed inset-0 z-50 hidden bg-[#070917] flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 my-8 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 shrink-0">
         <div>
@@ -1377,17 +1402,6 @@
 
     
     function renderFilterModalControls() {
-      const sBox = $('filter-status-pills');
-      if (sBox) {
-        sBox.innerHTML = [
-          { id: 'all', l: 'الكل' },
-          { id: 'mastered', l: 'المتقنة فقط' },
-          { id: 'unmastered', l: 'غير المتقنة' }
-        ].map((st) => {
-          const on = state.statusFilter === st.id;
-          return `<button type="button" data-act="setstatus" data-val="${st.id}" class="py-2 rounded-xl text-xs font-black cursor-pointer transition ${on ? 'bg-violet-600 text-white' : 'bg-[#191f45] text-slate-300 border border-[#2a3368]'}">${st.l}</button>`;
-        }).join('');
-      }
       const tBox = $('filter-topic-pills');
       if (tBox) {
         const counts = {};
@@ -1420,11 +1434,55 @@
       }
     }
 
-    function renderWordCardHtml(w, openByDefault) {
-      const md = state.masteredMap[w.id];
-      const openAttr = openByDefault ? ' open' : '';
-      return `
-        <details class="word-card-v19 rounded-2xl overflow-hidden transition"${openAttr}>
+    function renderWordListView() {
+      const pills = $('category-family-pills');
+      pills.innerHTML = '';
+      const addPill = (label, active, onClick) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = pillClass(active); b.textContent = label; b.onclick = onClick; pills.appendChild(b);
+      };
+      addPill(`🌐 جميع الأقسام (${getAllWords().length} كلمة)`, state.selectedFamily === 'all', () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); });
+      FAMILIES.forEach((f) => addPill(`${f.icon} ${f.name}`, state.selectedFamily === f.id, () => { state.selectedFamily = f.id; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); }));
+
+      const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
+      if (state.selectedGroup !== 'all' && !visibleGroups.some((g) => g.id === state.selectedGroup)) state.selectedGroup = 'all';
+      const drop = $('group-select-dropdown');
+      drop.innerHTML = `<option value="all">${state.selectedFamily === 'all' ? `كل المحاور (${CURRICULUM.groups.length} محور)` : 'كل محاور هذا القسم'}</option>` +
+        visibleGroups.map((g) => `<option value="${g.id}" ${state.selectedGroup === g.id ? 'selected' : ''}>${esc(shortGroupTitle(g))}</option>`).join('');
+      $('status-filter').value = state.statusFilter;
+      if ($('search-input') !== document.activeElement) $('search-input').value = state.searchQuery;
+
+      const q = base(state.searchQuery.trim());
+      const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
+      const filtered = getAllWords().filter((w) => {
+        if (allowed && !allowed.has(w.group)) return false;
+        if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
+        if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
+        const m = Boolean(state.masteredMap[w.id]);
+        if (state.statusFilter === 'mastered' && !m) return false;
+        if (state.statusFilter === 'unmastered' && m) return false;
+        if (!q) return true;
+        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
+      });
+      $('stat-filtered-count').textContent = filtered.length;
+
+      const grid = $('words-grid'), emptyEl = $('words-empty-state');
+      if (!filtered.length) {
+        grid.innerHTML = ''; emptyEl.classList.remove('hidden');
+        renderPaginationBar('pagination-bottom', 1, 1, 0);
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
+      const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
+      const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
+
+      grid.innerHTML = pageItems.map((w, idx) => {
+        const md = state.masteredMap[w.id];
+        const openAttr = (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()) ? ' open' : '';
+        return `
+        <details class="word-card-v21 rounded-2xl overflow-hidden transition"${openAttr}>
           <summary class="wc-collapsed px-4 py-3.5 flex items-center justify-between gap-3 select-none">
             <div class="min-w-0 text-start">
               <p class="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">${esc(w.ar)}</p>
@@ -1489,53 +1547,7 @@
             ${w.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0d1128] border border-slate-200 dark:border-[#212852] rounded-xl px-3 py-2">${esc(w.note)}</p>` : ''}
           </div>
         </details>`;
-    }
-    
-    function renderWordListView() {
-      const pills = $('category-family-pills');
-      pills.innerHTML = '';
-      const addPill = (label, active, onClick) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = pillClass(active); b.textContent = label; b.onclick = onClick; pills.appendChild(b);
-      };
-      addPill(`🌐 جميع الأقسام (${getAllWords().length} كلمة)`, state.selectedFamily === 'all', () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); });
-      FAMILIES.forEach((f) => addPill(`${f.icon} ${f.name}`, state.selectedFamily === f.id, () => { state.selectedFamily = f.id; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderWordListView(); }));
-
-      const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
-      if (state.selectedGroup !== 'all' && !visibleGroups.some((g) => g.id === state.selectedGroup)) state.selectedGroup = 'all';
-      const drop = $('group-select-dropdown');
-      drop.innerHTML = `<option value="all">${state.selectedFamily === 'all' ? `كل المحاور (${CURRICULUM.groups.length} محور)` : 'كل محاور هذا القسم'}</option>` +
-        visibleGroups.map((g) => `<option value="${g.id}" ${state.selectedGroup === g.id ? 'selected' : ''}>${esc(shortGroupTitle(g))}</option>`).join('');
-      $('status-filter').value = state.statusFilter;
-      if ($('search-input') !== document.activeElement) $('search-input').value = state.searchQuery;
-
-      const q = base(state.searchQuery.trim());
-      const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
-      const filtered = getAllWords().filter((w) => {
-        if (allowed && !allowed.has(w.group)) return false;
-        if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
-        if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
-        const m = Boolean(state.masteredMap[w.id]);
-        if (state.statusFilter === 'mastered' && !m) return false;
-        if (state.statusFilter === 'unmastered' && m) return false;
-        if (!q) return true;
-        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
-      });
-      $('stat-filtered-count').textContent = filtered.length;
-
-      const grid = $('words-grid'), emptyEl = $('words-empty-state');
-      if (!filtered.length) {
-        grid.innerHTML = ''; emptyEl.classList.remove('hidden');
-        renderPaginationBar('pagination-bottom', 1, 1, 0);
-        return;
-      }
-      emptyEl.classList.add('hidden');
-      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
-      state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
-      const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
-      const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
-
-      grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, idx === 0 && state.listPage === 1 && !state.searchQuery.trim())).join('');
+      }).join('');
       if (window.__dftIconify) window.__dftIconify(grid);
     }
 
@@ -1976,7 +1988,35 @@
         box.innerHTML = `<div class="text-center py-8 space-y-2"><p class="text-4xl">🏆</p><p class="text-base font-black text-emerald-500">أحسنت! أكملت ٢٠ كلمة اليوم.</p></div>`;
         return;
       }
-      box.innerHTML = plan.words.map((w, idx) => renderWordCardHtml(w, idx === 0)).join('');
+      box.innerHTML = plan.words.map((w) => {
+        const fam = FAMILIES.find((f) => f.id === w.family);
+        const exs = Array.isArray(w.examples) ? w.examples.slice(0, 3) : [];
+        const md = Boolean(state.masteredMap[w.id]);
+        return `<div class="word-card-v21 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-500">${fam ? fam.icon + ' ' + esc(fam.name) : ''} • ${esc(w.number)}</span>
+            <div class="flex items-center gap-1.5">
+              ${md
+                ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black">مُتقنة ✓</span>`
+                : `<button type="button" data-act="startritual" data-id="${esc(w.id)}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer">✨ طقس الإتقان</button>
+                   `}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 ltr">
+            <span class="text-xl font-black text-indigo-600 dark:text-indigo-300">${esc(w.fr)}</span>
+            <span class="text-xs text-slate-500">${esc(w.ipa || '')}</span>
+          </div>
+          <p class="text-base font-black text-slate-900 dark:text-white">${esc(w.ar)} <span class="text-xs font-bold text-slate-500 ltr">(${esc(w.en)})</span></p>
+          ${exs.length ? `<div class="space-y-1.5 pt-2 border-t border-slate-200/70 dark:border-slate-700">${exs.map((ex, idx) => `
+            <div class="text-xs text-slate-600 dark:text-slate-300">
+              <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${idx}" class="ltr font-bold block text-start hover:text-indigo-400 cursor-pointer">🔊 ${esc(ex.fr)}</button>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block">${esc(ex.ar)}</span>
+            </div>`).join('')}</div>` : ''}
+          <div class="flex gap-2 pt-1">
+            <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">🔊 نطق الكلمة</button>
+          </div>
+        </div>`;
+      }).join('');
     }
     function openDailyPlanModal() {
       renderDailyPlanModal();
@@ -2567,9 +2607,9 @@
       const bg = document.getElementById('app-bg');
       if (!bg) return;
       const root = document.documentElement.style;
-      const profileOn = state.activeTab === 'profile';
-      const preset = profileOn ? (BG_GRADS[state.appBg] ? state.appBg : 'nebula') : 'midnight';
+      const preset = BG_GRADS[state.appBg] ? state.appBg : 'midnight';
       root.setProperty('--ab-grad', BG_GRADS[preset]);
+      const profileOn = state.activeTab === 'profile';
       let img = 'none', custom = false;
       if (profileOn && state.avatar === 'custom' && state.avatarCustom) {
         img = `url("${state.avatarCustom}")`;                    // profile: blurred full-screen avatar
@@ -2959,7 +2999,7 @@
       const dots = [1, 2, 3].map((n) => `<span class="w-4 h-4 rounded-full ${reps >= n ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'} inline-block"></span>`).join('');
       box.innerHTML = `
       <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6 text-center">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-500"><span>#${esc(w.number)} • ${groupLabel(w)}</span><span>${(() => { const wr = state.writing.words[w.id], rv = state.review.words[w.id]; const p = [esc(w.pos)]; if (wr && wr.n) p.push(`✍️ ${wr.n} (✓${wr.a1 + wr.a2 + wr.a3} ✗${wr.f})`); if (rv && rv.count) p.push(`🔄 ${rv.count}`); return p.join(' • '); })()}</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-500"><span>${esc(w.number)} • ${groupLabel(w)}</span><span>${(() => { const wr = state.writing.words[w.id], rv = state.review.words[w.id]; const p = [esc(w.pos)]; if (wr && wr.n) p.push(`✍️ ${wr.n} (✓${wr.a1 + wr.a2 + wr.a3} ✗${wr.f})`); if (rv && rv.count) p.push(`🔄 ${rv.count}`); return p.join(' • '); })()}</span></div>
         <div class="ltr-center">
           <h3 class="text-4xl sm:text-5xl font-black text-indigo-700 dark:text-indigo-400">${esc(w.fr)}</h3>
           <p class="text-sm text-slate-500 mt-2">${esc(w.ipa || '')}</p>
@@ -3132,7 +3172,7 @@
       if (!inp) return;
       inp.oninput = () => {
         if (!stateObj.startMs && inp.value.length) stateObj.startMs = Date.now();
-        if (inp.value.length > targetFr.length) inp.value = inp.value.slice(0, targetFr.length);
+        if (inp.value.length > targetFr.length) inp.value = inp.value.slice(0, targetFr.length); inp.setAttribute('maxlength', String(targetFr.length));
         stateObj.typed = inp.value;
         const g = $('wr-trace-guide');
         if (g) g.innerHTML = wrTraceOverlayHtml(stateObj.typed, targetFr, isBlind);
@@ -3211,7 +3251,7 @@
       if (state.writing.level === 3) { wr3Check(); return; }
       const r = ui.wr; if (!r || r.done) return;
       if (mode === 'standard' && !r.hidden) return;
-      const inp = $('wr-input'); const typed = inp ? inp.value : '';
+      const inp = $('wr-input'); if (inp && ui.wr) inp.value = inp.value.slice(0, (getWordById(ui.wr.id)||{}).fr?.length || inp.value.length); const typed = inp ? inp.value : '';
       r.typed = typed;
       if (!wrNorm(typed)) { showToast('اكتب الكلمة أولاً', 'info'); return; }
       const w = getWordById(r.id); if (!w) return;
@@ -3980,8 +4020,8 @@
       if (!el) return;
       const act = el.dataset.act, id = el.dataset.id, w = id ? getWordById(id) : null;
       switch (act) {
-        case 'master': toggleMasterWord(id); break;
-        case 'dailymaster': toggleMasterWord(id); renderDailyPlanModal(); break;
+        case 'master': if (state.masteredMap[id]) toggleMasterWord(id); else startWordRitual(id); break;
+        case 'dailymaster': if (state.masteredMap[id]) toggleMasterWord(id); else startWordRitual(id); renderDailyPlanModal(); break;
         case 'learnsub': state.learnSub = el.dataset.val; saveState(); refreshAllUI(); break;
         case 'propen': openPracticeModule(el.dataset.val); break;
         case 'prback': stopSpeech(); wrClearTimers(); ui.prOpen = false; renderPracticeView(); break;
@@ -4097,13 +4137,12 @@
           if (n === 3) { showToast('✓ كررتها ٣ مرات! اضغط «متقنة» إن حفظتها.', 'success'); }
           renderFlashcardsView(); break;
         }
-        case 'fcmaster': { const l = fcList(), x = l[state.fcIndex]; if (x) toggleMasterWord(x.id); break; }
+        case 'fcmaster': { const l = fcList(), x = l[state.fcIndex]; if (x) { if (state.masteredMap[x.id]) toggleMasterWord(x.id); else startWordRitual(x.id); } break; }
         case 'fcprev': fcStep(-1); break;
         case 'fcnext': fcStep(1); break;
         case 'wrhide': if (ui.wr) { ui.wr.hidden = true; renderWritingView(); } break;
         case 'wrcheck': wrCheck(); break;
         case 'wrspd': { const spds = [1, 1.25, 0.75]; const cur = state.writing.speed || 1; state.writing.speed = spds[(spds.indexOf(cur) + 1) % spds.length]; saveState(); renderWritingView(); break; }
-        case 'setstatus': { state.statusFilter = val || 'all'; if ($('status-filter')) $('status-filter').value = state.statusFilter; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'settopic': { state.selectedTopic = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'setfam': { state.selectedFamily = val || 'all'; state.selectedGroup = 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
         case 'setgrp': { state.selectedGroup = val || 'all'; state.listPage = 1; saveState(); renderFilterModalControls(); renderWordListView(); break; }
@@ -4211,7 +4250,7 @@
 
     if ($('para-family-filter')) $('para-family-filter').onchange = (e) => { state.paraFamily = e.target.value; state.paraPage = 1; saveState(); renderParagraphsView(); };
     if ($('insp-speak-btn')) $('insp-speak-btn').onclick = () => { const w = getWordById(ui.inspectorId); if (w) speakText(w.fr, 'fr-FR'); };
-    if ($('insp-master-btn')) $('insp-master-btn').onclick = () => { if (ui.inspectorId) toggleMasterWord(ui.inspectorId); };
+    if ($('insp-master-btn')) $('insp-master-btn').onclick = () => { if (ui.inspectorId) { if (state.masteredMap[ui.inspectorId]) toggleMasterWord(ui.inspectorId); else startWordRitual(ui.inspectorId); } };
     if ($('insp-close-btn')) $('insp-close-btn').onclick = () => { ui.inspectorId = null; renderInspector(); };
 
     if ($('header-daily-box')) $('header-daily-box').onclick = openDailyPlanModal;
@@ -4229,7 +4268,7 @@
       e.target.value = '';
     };
     $('fc-group-select').onchange = (e) => { state.fcGroupId = e.target.value; state.fcIndex = 0; ui.fcRevealed = false; saveState(); renderFlashcardsView(); };
-    if ($('open-learn-filter-btn')) $('open-learn-filter-btn').onclick = () => { renderFilterModalControls(); $('learn-filter-modal').classList.remove('hidden'); };
+    if ($('open-learn-filter-btn')) $('open-learn-filter-btn').onclick = () => $('learn-filter-modal').classList.remove('hidden');
     if ($('learn-filter-close')) $('learn-filter-close').onclick = () => $('learn-filter-modal').classList.add('hidden');
     if ($('learn-filter-modal')) $('learn-filter-modal').onclick = (e) => { if (e.target === $('learn-filter-modal')) $('learn-filter-modal').classList.add('hidden'); };
     $('axis-picker-close').onclick = () => $('axis-picker-modal').classList.add('hidden');
@@ -4261,6 +4300,9 @@
     $('manual-word-form').addEventListener('submit', submitNewWord);
     $('gemini-generate-btn').onclick = generateWithGemini;
 
+    const keyboardTargets = 'input,textarea,[contenteditable=true]';
+    document.addEventListener('focusin', e => { if (e.target && e.target.matches(keyboardTargets)) document.body.classList.add('keyboard-open'); });
+    document.addEventListener('focusout', e => { if (e.target && e.target.matches(keyboardTargets)) setTimeout(() => { if (!document.querySelector(keyboardTargets+':focus')) document.body.classList.remove('keyboard-open'); }, 180); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminder(); updateHeaderAndMetrics(); } });
     setInterval(checkReminder, 30000);
 
