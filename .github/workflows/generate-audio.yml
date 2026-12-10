@@ -6,12 +6,20 @@ on:
       voice:
         description: 'French Neural Voice'
         required: true
-        default: 'fr-FR-DeniseNeural'
+        default: 'fr-FR-HenriNeural'
         type: choice
         options:
-          - fr-FR-DeniseNeural
           - fr-FR-HenriNeural
+          - fr-FR-DeniseNeural
           - fr-FR-EloiseNeural
+      overwrite:
+        description: 'Overwrite existing audio files'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
 
 permissions:
   contents: write
@@ -31,43 +39,66 @@ jobs:
       - name: Install edge-tts
         run: pip install -q edge-tts
 
-      - name: Generate MP3 files from data.js
+      - name: Generate MP3 files (words, examples, passages)
         env:
           VOICE: ${{ github.event.inputs.voice }}
+          OVERWRITE: ${{ github.event.inputs.overwrite }}
         run: |
           python3 - << 'EOF'
           import asyncio, json, os, re, edge_tts
 
-          voice = os.environ.get("VOICE", "fr-FR-DeniseNeural")
-          out_dir = "audio"
-          os.makedirs(out_dir, exist_ok=True)
+          voice = os.environ.get("VOICE", "fr-FR-HenriNeural")
+          overwrite = os.environ.get("OVERWRITE", "true") == "true"
+          os.makedirs("audio/ex", exist_ok=True)
+          os.makedirs("audio/pk", exist_ok=True)
 
+          tasks = []
+
+          # 1. Words + 6,000 Example Sentences from data.js
           with open("data.js", "r", encoding="utf-8") as f:
               raw = f.read()
-
           m = re.search(r"window\.DFT_DATA\s*=\s*(\{.*\});?", raw, re.S)
           entries = json.loads(m.group(1))["entries"]
-          sem = asyncio.Semaphore(12)
+          for e in entries:
+              wid = f"w{e[0]:04d}"
+              clean_w = re.sub(r"\([^)]*\)", "", e[4]).split("/")[0].strip()
+              if clean_w:
+                  tasks.append((f"audio/{wid}.mp3", clean_w))
+              for idx, ex in enumerate(e[10] or []):
+                  if ex and ex[0]:
+                      tasks.append((f"audio/ex/{wid}_{idx}.mp3", ex[0].strip()))
 
-          async def gen_one(idx, text):
-              out = os.path.join(out_dir, f"w{idx:04d}.mp3")
-              if os.path.exists(out) and os.path.getsize(out) > 200:
+          # 2. Reading & Listening Passages from packs.js
+          if os.path.exists("packs.js"):
+              with open("packs.js", "r", encoding="utf-8") as f:
+                  praw = f.read()
+              pm = re.search(r"window\.DFT_PACKS\s*=\s*(\{.*\});?", praw, re.S)
+              if pm:
+                  pdata = json.loads(pm.group(1))
+                  for k in ("R", "A"):
+                      for it in (pdata.get(k, {}) or {}).get("items", []):
+                          if it.get("id") and it.get("text_fr"):
+                              tasks.append((f"audio/pk/{it['id']}.mp3", it["text_fr"].strip()))
+
+          print(f"Total audio targets: {len(tasks)} using {voice} (overwrite={overwrite})")
+          sem = asyncio.Semaphore(14)
+
+          async def gen_one(out, text):
+              if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
                   return
-              clean = re.sub(r"\([^)]*\)", "", text).split("/")[0].strip()
               async with sem:
                   for attempt in range(3):
                       try:
-                          await edge_tts.Communicate(clean, voice).save(out)
+                          await edge_tts.Communicate(text, voice).save(out)
                           return
                       except Exception as e:
                           if attempt == 2:
-                              print(f"Failed w{idx:04d} ({clean}): {e}")
+                              print(f"Failed {out}: {e}")
                           await asyncio.sleep(1.5 * (attempt + 1))
 
           async def main():
-              await asyncio.gather(*(gen_one(e[0], e[4]) for e in entries))
-              files = [f for f in os.listdir(out_dir) if f.endswith(".mp3")]
-              print(f"Done! Generated {len(files)} MP3 files using {voice}.")
+              await asyncio.gather(*(gen_one(out, txt) for out, txt in tasks))
+              print("All audio generation finished!")
 
           asyncio.run(main())
           EOF
@@ -78,8 +109,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add audio/
           if git diff --staged --quiet; then
-            echo "No new audio files to commit."
+            echo "No audio changes to commit."
           else
-            git commit -m "Add neural French audio files"
+            git commit -m "Generate male neural French audio (words, examples, passages)"
             git push
           fi
