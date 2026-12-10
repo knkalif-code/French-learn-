@@ -313,7 +313,7 @@
     body.kbd-open #mobile-bottom-nav { display: none !important; }
 
   </style>
-<style>/* v26 requested polish */
+<style>/* v27 requested polish */
 header{position:static!important;top:auto!important}
 #learn-sub-track{padding:0!important;overflow:hidden;gap:0}
 #learn-sub-track .sub-tab-pill{top:0!important;bottom:0!important;left:0!important;border-radius:9999px}
@@ -1264,31 +1264,33 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     const speakText = (t, l, r) => speakQueue([t], l, r);
 
     const _missingAudioPaths = new Set();
+    const _audioBlobCache = new Map();
     let _activeAudio = null;
-    function playNeuralPath(relPath, fallbackFr, rate) {
-      const spd = rate || (state.writing && state.writing.speed) || state.voiceRate || 1;
+    async function playNeuralPath(relPath, fallbackFr, rate) {
+      const reqRate = Number(rate);
+      const spd = (reqRate > 0 && Math.abs(reqRate - 1) > 0.08) ? Math.min(1.75, Math.max(0.6, reqRate)) : 1.0;
       if (!relPath || _missingAudioPaths.has(relPath)) {
-        speakText(fallbackFr, 'fr-FR', spd);
+        speakText(fallbackFr, 'fr-FR', reqRate || 1);
         return;
       }
       try {
         if (_activeAudio) { try { _activeAudio.pause(); } catch (e) {} }
         if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
-        const a = new Audio(relPath);
-        a.playbackRate = Math.min(2, Math.max(0.5, spd));
+        let src = _audioBlobCache.get(relPath);
+        if (!src) {
+          const res = await fetch(relPath);
+          if (!res || !res.ok) throw new Error('missing');
+          const blob = await res.blob();
+          src = URL.createObjectURL(blob);
+          _audioBlobCache.set(relPath, src);
+        }
+        const a = new Audio(src);
+        a.playbackRate = spd;
         _activeAudio = a;
-        let fellBack = false;
-        const fallback = () => {
-          if (fellBack) return;
-          fellBack = true;
-          _missingAudioPaths.add(relPath);
-          speakText(fallbackFr, 'fr-FR', spd);
-        };
-        a.onerror = fallback;
-        const p = a.play();
-        if (p && typeof p.catch === 'function') p.catch(fallback);
+        await a.play();
       } catch (e) {
-        speakText(fallbackFr, 'fr-FR', spd);
+        _missingAudioPaths.add(relPath);
+        speakText(fallbackFr, 'fr-FR', reqRate || 1);
       }
     }
     function playNeuralWordAudio(wordId, fallbackFr, rate) {
@@ -2445,7 +2447,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       const passageBox = listenOnly ? `
         <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-center space-y-2.5 mb-5">
           <div class="flex justify-center gap-2 flex-wrap">
-            <button type="button" data-act="qrspeak" data-rate="0.92" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">استماع للنص</button>
+            <button type="button" data-act="qrspeak" data-rate="1" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">استماع للنص</button>
             <button type="button" data-act="qrspeak" data-rate="0.7" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">بطيء</button>
             ${!qr.revealedQ && !answered ? `<button type="button" data-act="qrreveal" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 text-xs font-bold cursor-pointer">إظهار نص السؤال (-٢ نقطة)</button>` : ''}
           </div>
@@ -2455,7 +2457,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-black text-indigo-500">اقرأ النص</span>
             <div class="flex gap-1.5">
-              <button type="button" data-act="qrspeak" data-rate="0.92" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">استماع</button>
+              <button type="button" data-act="qrspeak" data-rate="1" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">استماع</button>
               <button type="button" data-act="qrspeak" data-rate="0.7" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold cursor-pointer">بطيء</button>
             </div>
           </div>
@@ -4141,9 +4143,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         case 'qrmode': state.quizReadMode = el.dataset.val; saveState(); renderPracticeView(); break;
         case 'qropen': openReadingItem(id); break;
         case 'qrexit': stopSpeech(); ui.quizR = null; renderPracticeView(); break;
-        case 'qrspeak': if (ui.quizR) playNeuralPackAudio(ui.quizR.item.id, ui.quizR.item.text_fr, Number(el.dataset.rate) || 0.95); break;
+        case 'qrspeak': if (ui.quizR) playNeuralPackAudio(ui.quizR.item.id, ui.quizR.item.text_fr, Number(el.dataset.rate) || 1); break;
         case 'qrmode': if (ui.quizR) { ui.quizR.mode = el.dataset.val; ui.quizR.dIdx = 0; ui.quizR.dTyped = ''; ui.quizR.dTotalChars = 0; ui.quizR.dErrors = 0; renderPassageStage(ui.quizR.kind); } break;
-        case 'qrdspeak': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const s = sents[ui.quizR.dIdx || 0]; if (s) speakQueue([s], 'fr-FR', Number(el.dataset.rate) || 0.95); } break;
+        case 'qrdspeak': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const s = sents[ui.quizR.dIdx || 0]; if (s) speakQueue([s], 'fr-FR', Number(el.dataset.rate) || 1); } break;
         case 'qrdhint': if (ui.quizR) { const sents = splitStorySentences(ui.quizR.item.text_fr); const target = sents[ui.quizR.dIdx || 0] || ''; const t = ui.quizR.dTyped || ''; if (t.length < target.length) { ui.quizR.dTyped = t + target[t.length]; ui.quizR.dErrors = (ui.quizR.dErrors || 0) + 1; renderPassageStage(ui.quizR.kind); } } break;
         case 'qrtrans': if (ui.quizR) { ui.quizR.showTrans = !ui.quizR.showTrans; renderPracticeView(); } break;
         case 'qrspeaktext': if (ui.quizR) speakText(ui.quizR.item.text_fr, 'fr-FR', 0.9); break;
