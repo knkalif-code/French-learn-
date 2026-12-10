@@ -1,0 +1,85 @@
+name: Generate Neural French Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: 'French Neural Voice'
+        required: true
+        default: 'fr-FR-DeniseNeural'
+        type: choice
+        options:
+          - fr-FR-DeniseNeural
+          - fr-FR-HenriNeural
+          - fr-FR-EloiseNeural
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install edge-tts
+        run: pip install -q edge-tts
+
+      - name: Generate MP3 files from data.js
+        env:
+          VOICE: ${{ github.event.inputs.voice }}
+        run: |
+          python3 - << 'EOF'
+          import asyncio, json, os, re, edge_tts
+
+          voice = os.environ.get("VOICE", "fr-FR-DeniseNeural")
+          out_dir = "audio"
+          os.makedirs(out_dir, exist_ok=True)
+
+          with open("data.js", "r", encoding="utf-8") as f:
+              raw = f.read()
+
+          m = re.search(r"window\.DFT_DATA\s*=\s*(\{.*\});?", raw, re.S)
+          entries = json.loads(m.group(1))["entries"]
+          sem = asyncio.Semaphore(12)
+
+          async def gen_one(idx, text):
+              out = os.path.join(out_dir, f"w{idx:04d}.mp3")
+              if os.path.exists(out) and os.path.getsize(out) > 200:
+                  return
+              clean = re.sub(r"\([^)]*\)", "", text).split("/")[0].strip()
+              async with sem:
+                  for attempt in range(3):
+                      try:
+                          await edge_tts.Communicate(clean, voice).save(out)
+                          return
+                      except Exception as e:
+                          if attempt == 2:
+                              print(f"Failed w{idx:04d} ({clean}): {e}")
+                          await asyncio.sleep(1.5 * (attempt + 1))
+
+          async def main():
+              await asyncio.gather(*(gen_one(e[0], e[4]) for e in entries))
+              files = [f for f in os.listdir(out_dir) if f.endswith(".mp3")]
+              print(f"Done! Generated {len(files)} MP3 files using {voice}.")
+
+          asyncio.run(main())
+          EOF
+
+      - name: Commit and push audio files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add audio/
+          if git diff --staged --quiet; then
+            echo "No new audio files to commit."
+          else
+            git commit -m "Add neural French audio files"
+            git push
+          fi
