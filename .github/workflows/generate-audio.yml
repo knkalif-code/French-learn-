@@ -6,9 +6,11 @@ on:
       voice:
         description: 'French Neural Voice'
         required: true
-        default: 'fr-FR-HenriNeural'
+        default: 'fr-FR-RemyMultilingualNeural'
         type: choice
         options:
+          - fr-FR-RemyMultilingualNeural
+          - fr-FR-VivienneMultilingualNeural
           - fr-FR-HenriNeural
           - fr-FR-DeniseNeural
           - fr-FR-EloiseNeural
@@ -47,7 +49,7 @@ jobs:
           python3 - << 'EOF'
           import asyncio, json, os, re, edge_tts
 
-          voice = os.environ.get("VOICE", "fr-FR-HenriNeural")
+          voice = os.environ.get("VOICE", "fr-FR-RemyMultilingualNeural")
           overwrite = os.environ.get("OVERWRITE", "true") == "true"
           os.makedirs("audio/ex", exist_ok=True)
           os.makedirs("audio/pk", exist_ok=True)
