@@ -1,5 +1,5 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v24';
+const VERSION = 'dft2000-v26';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v1';
@@ -15,7 +15,7 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-const AUDIO_FILE = /\/audio\/[^/]+\.mp3$/i;
+const AUDIO_FILE = /\/audio\/(?:.+\/)?[^/]+\.mp3$/i;
 async function audioCacheFirst(req) {
   const cache = await caches.open(AUDIO_CACHE);
   const cached = await cache.match(req, { ignoreSearch: true });
