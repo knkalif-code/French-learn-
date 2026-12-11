@@ -38,7 +38,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -93,18 +93,28 @@ jobs:
                           tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
                       if ex and len(ex) > 1 and ex[1]:
                           tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
-              sem_tri = asyncio.Semaphore(8)
+              tri_tasks = [(o, t, v) for o, t, v in tri_tasks if re.search(r"[A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]", t)]
+              total_tri = len(tri_tasks)
+              print(f"Total trilingual targets: {total_tri} | overwrite={overwrite}", flush=True)
+              sem_tri = asyncio.Semaphore(12)
+              done_tri = [0]
               async def gen_tri(out, text, v_name):
                   if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      done_tri[0] += 1
                       return
                   async with sem_tri:
-                      for attempt in range(5):
+                      for attempt in range(3):
                           try:
                               await edge_tts.Communicate(text, v_name).save(out)
-                              return
+                              break
                           except Exception as ex_err:
-                              if attempt == 4: print(f"Failed {out}: {ex_err}")
-                              await asyncio.sleep(1.5 * (attempt + 1))
+                              if attempt == 2:
+                                  print(f"Failed {out}: {ex_err}", flush=True)
+                              else:
+                                  await asyncio.sleep(1.0 * (attempt + 1))
+                  done_tri[0] += 1
+                  if done_tri[0] % 500 == 0 or done_tri[0] == total_tri:
+                      print(f"Progress: {done_tri[0]}/{total_tri}", flush=True)
               async def main_tri():
                   await asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks))
               asyncio.run(main_tri())
