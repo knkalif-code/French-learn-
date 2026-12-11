@@ -394,8 +394,8 @@ html,body{max-width:100%;overflow-x:hidden}
 #learn-filter-modal>div{margin-top:max(0px,env(safe-area-inset-top))!important;border-radius:0 0 1.5rem 1.5rem!important;max-height:88dvh!important;width:100%!important}
 html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 </style>
-<style id="v38-practice-redesign">
-  /* Longer seamless fade on Practice Hub cards */
+<style id="v39-practice-redesign">
+  /* Practice Hub cards: longer seamless fade into #0c1020 */
   #practice-cards-grid .pr-card-row {
     min-height: 92px;
     border-radius: 1.25rem;
@@ -421,24 +421,31 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     background: linear-gradient(90deg, rgba(12,16,32,0.04) 0%, rgba(12,16,32,0.42) 38%, rgba(12,16,32,0.92) 70%, #0c1020 88%) !important;
   }
 
-  /* Module top atmospheric hero: full-bleed fade at top of screen, NO icon box, NO card border */
+  /* Zero top gap above hero images (matches <main> py-4=1rem / sm:py-6=1.5rem) */
+  .pr-hero-wrap,
   #pr-mod-hero {
     position: relative;
     overflow: hidden;
-    margin: -1.25rem -0.75rem 0.5rem;
-    min-height: 180px;
+    margin: -1rem -0.75rem 0.5rem !important;
+    min-height: 190px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.25rem 1rem 1.35rem;
-    background: #05070e;
+    padding: 1rem 1rem 1.35rem;
+    background: #05070e !important;
+    border-radius: 0 !important;
   }
   @media (min-width: 640px) {
+    .pr-hero-wrap,
     #pr-mod-hero {
-      margin: -1.5rem -1.5rem 0.75rem;
-      min-height: 205px;
-      padding: 1.5rem 1.75rem 1.5rem;
+      margin: -1.5rem -1.5rem 0.75rem !important;
+      min-height: 215px;
+      padding: 1.25rem 1.75rem 1.5rem;
     }
+  }
+  .pr-hero-scrim {
+    background: linear-gradient(90deg, rgba(5,7,14,0.12) 0%, rgba(5,7,14,0.68) 46%, rgba(5,7,14,0.97) 78%),
+                linear-gradient(180deg, rgba(5,7,14,0.15) 0%, rgba(5,7,14,0.12) 42%, #05070e 100%) !important;
   }
   #pr-mod-hero-img {
     position: absolute;
@@ -448,18 +455,31 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     object-fit: cover;
     object-position: center;
     opacity: 0.36;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.48) 58%, rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.48) 58%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.5) 56%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.5) 56%, rgba(0,0,0,0) 100%);
     pointer-events: none;
   }
   #pr-mod-hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(5,7,14,0.16) 0%, rgba(5,7,14,0.68) 64%, #05070e 100%);
+    background: linear-gradient(180deg, rgba(5,7,14,0.14) 0%, rgba(5,7,14,0.68) 62%, #05070e 100%);
     pointer-events: none;
   }
 
-  /* Frameless stages for all modules */
+  /* Focus Mode inside ANY active test: pure dark #05070e & hide bottom nav */
+  body.pr-focus-active {
+    background: #05070e !important;
+  }
+  body.pr-focus-active nav,
+  body.pr-focus-active #bottom-nav,
+  body.pr-focus-active .bottom-nav {
+    display: none !important;
+  }
+  body.pr-focus-active main {
+    padding-bottom: 1rem !important;
+  }
+
+  /* Frameless stages */
   #practice-quiz-box,
   #quiz-subcontrols,
   #quiz-stage,
@@ -474,10 +494,29 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     padding: 0 !important;
   }
 
-  /* Split-screen active test layout: prompt at top, choices comfortably above bottom nav */
+  /* Typography scale matching 1000045969.jpg */
+  .pr-q-heading {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .pr-q-body,
+  .pk-passage-text {
+    font-size: clamp(18px, 4.2vw, 22px) !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    color: #f1f5f9;
+  }
+  .pr-q-caption {
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* Split-screen active test layout with sleek bottom sheet (1000045969.jpg style) */
   .pr-quiz-split {
-    min-height: calc(100dvh - 13.5rem);
-    padding-bottom: 1.25rem;
+    min-height: calc(100dvh - 3.5rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -488,32 +527,66 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     flex-direction: column;
     gap: 0.9rem;
   }
-  .pr-quiz-bottom {
+  .pr-quiz-bottom-sheet {
     margin-top: auto;
-    padding-top: 0.75rem;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    padding: 1.1rem 1rem 1.25rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: #0c0f1a;
+    border-top: 1px solid #1e2545;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
   }
+  @media (min-width: 640px) {
+    .pr-quiz-bottom-sheet {
+      margin-left: 0;
+      margin-right: 0;
+      border-radius: 1.5rem;
+      border: 1px solid #1e2545;
+      padding: 1.25rem;
+    }
+  }
   .pr-opt-btn {
     width: 100%;
     text-align: start;
-    padding: 0.95rem 1.1rem;
+    padding: 0.9rem 1.1rem;
     border-radius: 1rem;
-    border: 1px solid #232c54;
-    background: #0e1326;
+    border: 1px solid #222a4a;
+    background: #111526;
     color: #f1f5f9;
-    font-weight: 800;
+    font-weight: 700;
     transition: border-color .15s ease, background .15s ease, transform .1s ease;
     cursor: pointer;
   }
   .pr-opt-btn:hover:not(:disabled) {
     border-color: rgba(139,92,246,0.65);
-    background: #141a34;
+    background: #171d35;
   }
   .pr-opt-btn:active:not(:disabled) {
     transform: scale(0.99);
   }
+
+  /* Mastery Ritual dark lock + canvas input reliability */
+  #ritual-modal > div {
+    background: #0b1022 !important;
+    border-color: #242d58 !important;
+    color: #f1f5f9 !important;
+  }
+  #ritual-modal h3 { color: #ffffff !important; }
+  #ritual-close-btn { background: #171d3f !important; color: #cbd5e1 !important; }
+  .wr-canvas { position: relative !important; cursor: text; }
+  .wr-hidden-input {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    font-size: 16px !important;
+    z-index: 5;
+  }
+
   /* Dark-harmonized overrides inside writing & review modules */
   #view-writing .bg-white, #view-writing .bg-slate-50, #view-writing .bg-slate-100,
   #practice-review-box .bg-white, #practice-review-box .bg-slate-50, #practice-review-box .bg-slate-100 {
@@ -2850,21 +2923,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       const qz = ui.quiz;
       if (qz.done) {
         const pct = Math.round((qz.score / qz.questions.length) * 100);
-        stage.innerHTML = `<div class="pr-quiz-split"><div class="pr-quiz-top text-center py-10 space-y-3"><p class="text-5xl">${pct >= 80 ? '🏆' : '👏'}</p><h3 class="text-2xl font-black text-white">النتيجة: <span class="ltr">${qz.score} / ${qz.questions.length}</span> (${pct}%)</h3></div><div class="pr-quiz-bottom"><button type="button" data-act="quizagain" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer">🔄 جولة جديدة</button><button type="button" data-act="sec1exit" class="w-full py-3 rounded-2xl bg-[#121735] border border-[#242e59] text-slate-300 text-xs font-black cursor-pointer">العودة لقائمة المحاور</button></div></div>`;
+        stage.innerHTML = `<div class="pr-quiz-split"><div class="pr-quiz-top text-center py-10 space-y-3"><p class="text-5xl">${pct >= 80 ? '🏆' : '👏'}</p><h3 class="text-2xl font-black text-white">النتيجة: <span class="ltr">${qz.score} / ${qz.questions.length}</span> (${pct}%)</h3></div><div class="pr-quiz-bottom-sheet"><button type="button" data-act="quizagain" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer">🔄 جولة جديدة</button><button type="button" data-act="sec1exit" class="w-full py-3 rounded-2xl bg-[#121735] border border-[#242e59] text-slate-300 text-xs font-black cursor-pointer">العودة لقائمة المحاور</button></div></div>`;
         return;
       }
       const q = qz.questions[qz.idx];
-      const topNav = `<div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-400">
-        <button type="button" data-act="sec1exit" class="px-3 py-1.5 rounded-full bg-[#121735] border border-[#242e59] text-white font-black cursor-pointer">✕ القائمة</button>
-        <span class="text-violet-300 font-black">${SEC1_LABELS[q.type]}</span>
-        <span class="ltr font-black">${qz.idx + 1} / ${qz.questions.length} • ✓ ${qz.score}</span>
+      const topNav = `<div class="flex items-center justify-between gap-2">
+        <button type="button" data-act="prback" class="px-3.5 py-1.5 rounded-full bg-[#121735] border border-[#242e59] text-white pr-q-caption cursor-pointer flex items-center gap-1.5"><span>→</span><span>العودة</span></button>
+        <span class="pr-q-caption text-violet-300">${SEC1_LABELS[q.type]}</span>
+        <span class="pr-q-caption text-slate-400 ltr">${qz.idx + 1} / ${qz.questions.length} • ✓ ${qz.score}</span>
       </div>
-      <div class="w-full h-1.5 rounded-full bg-[#161c3d] overflow-hidden"><div class="h-full bg-violet-500 transition-all" style="width:${(qz.idx / qz.questions.length) * 100}%"></div></div>`;
+      ${renderSegBar(qz.questions.length, qz.idx)}`;
 
       if (q.type === 'quick_match') {
         stage.innerHTML = `<div class="pr-quiz-split">
           <div class="pr-quiz-top">${topNav}<div class="pt-4"><p class="text-sm font-black text-slate-300 text-center">صِل كل كلمة فرنسية بمعناها العربي</p></div></div>
-          <div class="pr-quiz-bottom">
+          <div class="pr-quiz-bottom-sheet">
             <div class="grid grid-cols-2 gap-2.5">
               <div class="space-y-2">${q.left.map((it) => `<button type="button" data-act="qzmatch" data-side="l" data-id="${esc(it.id)}" ${q.matched[it.id] ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl border text-sm font-black ltr-center cursor-pointer transition ${q.matched[it.id] ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 opacity-60' : q.selL === it.id ? 'bg-violet-600 text-white border-violet-500' : 'bg-[#0e1326] border-[#232c54] text-white'}">${esc(it.text)}</button>`).join('')}</div>
               <div class="space-y-2">${q.right.map((it) => `<button type="button" data-act="qzmatch" data-side="r" data-id="${esc(it.id)}" ${q.matched[it.id] ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl border text-sm font-bold text-center cursor-pointer transition ${q.matched[it.id] ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 opacity-60' : q.selR === it.id ? 'bg-violet-600 text-white border-violet-500' : 'bg-[#0e1326] border-[#232c54] text-white'}">${esc(it.text)}</button>`).join('')}</div>
@@ -2876,10 +2949,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
       const answered = qz.picked !== null;
       let promptHtml = '';
-      if (q.type === 'meaning') promptHtml = `<p class="text-xs font-bold text-slate-400">ما معنى هذه الكلمة؟</p><p class="text-4xl font-black text-white ltr mt-2">${esc(q.prompt)}</p><p class="text-xs text-slate-400 ltr mt-1">${esc(q.hint)}</p><button type="button" data-act="quizspeak" class="mt-4 px-4 py-2 rounded-full bg-[#161c3d] border border-[#2a3469] text-violet-300 text-xs font-black cursor-pointer ltr inline-flex items-center gap-1.5">🔊 استماع</button>`;
-      else if (q.type === 'reverse') promptHtml = `<p class="text-xs font-bold text-slate-400">اختر الكلمة الفرنسية المناسبة:</p><p class="text-3xl font-black text-white mt-2">${esc(q.prompt)}</p><p class="text-xs text-slate-400 ltr mt-1">${esc(q.hint)}</p>`;
-      else if (q.type === 'listen_fr') promptHtml = `<p class="text-xs font-bold text-slate-400">استمع ثم اختر الكلمة الفرنسية الصحيحة:</p><button type="button" data-act="quizspeak" class="mt-4 px-6 py-3.5 rounded-full bg-violet-600 text-white text-sm font-black cursor-pointer ltr">🔊 استماع للكلمة</button>`;
-      else promptHtml = `<p class="text-xs font-bold text-slate-400">اختر الجملة الفرنسية المطابقة للمعنى:</p><p class="text-2xl font-black text-white mt-2 leading-relaxed">${esc(q.prompt)}</p><p class="text-xs text-slate-400 ltr mt-1">${esc(q.hint)}</p>`;
+      if (q.type === 'meaning') promptHtml = `<p class="pr-q-caption text-slate-400">ما معنى هذه الكلمة؟</p><p class="pr-q-heading ltr mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p><button type="button" data-act="quizspeak" class="mt-4 px-5 py-2.5 rounded-full bg-[#6d76ff] text-white text-xs font-black cursor-pointer ltr inline-flex items-center gap-1.5">▶ استماع</button>`;
+      else if (q.type === 'reverse') promptHtml = `<p class="pr-q-caption text-slate-400">اختر الكلمة الفرنسية المناسبة:</p><p class="pr-q-heading mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p>`;
+      else if (q.type === 'listen_fr') promptHtml = `<p class="pr-q-caption text-slate-400">استمع ثم اختر الكلمة الفرنسية الصحيحة:</p><button type="button" data-act="quizspeak" class="mt-4 px-6 py-3 rounded-full bg-[#6d76ff] text-white text-sm font-black cursor-pointer ltr">▶ استماع للكلمة</button>`;
+      else promptHtml = `<p class="pr-q-caption text-slate-400">اختر الجملة الفرنسية المطابقة للمعنى:</p><p class="pr-q-body mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p>`;
 
       const opts = q.options.map((o, i) => {
         let cls = 'pr-opt-btn';
@@ -2896,7 +2969,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           ${topNav}
           <div class="pt-6 pb-2 text-center">${promptHtml}</div>
         </div>
-        <div class="pr-quiz-bottom">
+        <div class="pr-quiz-bottom-sheet">
           <div class="grid grid-cols-1 gap-2.5">${opts}</div>
           ${answered ? `<button type="button" data-act="quiznext" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer mt-1">${qz.idx + 1 >= qz.questions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>` : ''}
         </div>
@@ -2962,19 +3035,19 @@ function quizPick(i) {
       const qp = ui.quizP;
       if (qp.done) {
         const pct = Math.round((100 * qp.score) / qp.rounds.length);
-        stage.innerHTML = `<div class="pr-quiz-split"><div class="pr-quiz-top text-center py-10 space-y-3"><p class="text-5xl">${pct >= 80 ? '🏆' : '👏'}</p><h3 class="text-2xl font-black text-white">${esc(qp.title)}</h3><p class="text-lg font-black text-violet-300 ltr">${qp.score} / ${qp.rounds.length} (${pct}%)</p></div><div class="pr-quiz-bottom"><button type="button" data-act="qpstart" data-id="${esc(qp.testId)}" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer">إعادة الاختبار 🔄</button><button type="button" data-act="qpexit" class="w-full py-3 rounded-2xl bg-[#121735] border border-[#242e59] text-slate-300 text-xs font-black cursor-pointer">كل الاختبارات</button></div></div>`;
+        stage.innerHTML = `<div class="pr-quiz-split"><div class="pr-quiz-top text-center py-10 space-y-3"><p class="text-5xl">${pct >= 80 ? '🏆' : '👏'}</p><h3 class="text-2xl font-black text-white">${esc(qp.title)}</h3><p class="text-lg font-black text-violet-300 ltr">${qp.score} / ${qp.rounds.length} (${pct}%)</p></div><div class="pr-quiz-bottom-sheet"><button type="button" data-act="qpstart" data-id="${esc(qp.testId)}" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer">إعادة الاختبار 🔄</button><button type="button" data-act="qpexit" class="w-full py-3 rounded-2xl bg-[#121735] border border-[#242e59] text-slate-300 text-xs font-black cursor-pointer">كل الاختبارات</button></div></div>`;
         return;
       }
       const r = qp.rounds[qp.idx];
-      const topNav = `<div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-400">
-        <button type="button" data-act="qpexit" class="px-3 py-1.5 rounded-full bg-[#121735] border border-[#242e59] text-white font-black cursor-pointer">✕ القائمة</button>
-        <span class="truncate text-violet-300 font-black">${esc(qp.title)}</span>
-        <span class="ltr font-black shrink-0">${qp.idx + 1} / ${qp.rounds.length}</span>
+      const topNav = `<div class="flex items-center justify-between gap-2">
+        <button type="button" data-act="prback" class="px-3.5 py-1.5 rounded-full bg-[#121735] border border-[#242e59] text-white pr-q-caption cursor-pointer flex items-center gap-1.5 shrink-0"><span>→</span><span>العودة</span></button>
+        <span class="truncate pr-q-caption text-violet-300">${esc(qp.title)}</span>
+        <span class="pr-q-caption text-slate-400 ltr shrink-0">${qp.idx + 1} / ${qp.rounds.length}</span>
       </div>
-      <div class="w-full h-1.5 rounded-full bg-[#161c3d] overflow-hidden"><div class="h-full bg-violet-500 transition-all" style="width:${(qp.idx / qp.rounds.length) * 100}%"></div></div>`;
+      ${renderSegBar(qp.rounds.length, qp.idx)}`;
 
       const cueHtml = `<div class="pt-4 space-y-1.5">
-        <p class="text-xl sm:text-2xl font-black text-white leading-relaxed">${esc(r.ar)}</p>
+        <p class="pr-q-heading">${esc(r.ar)}</p>
         ${r.en ? `<p class="text-xs font-bold text-slate-400 ltr">${esc(r.en)}</p>` : ''}
       </div>`;
 
@@ -2989,7 +3062,7 @@ function quizPick(i) {
             <div class="min-h-[3.5rem] p-3.5 rounded-2xl border-2 border-dashed border-violet-500/45 bg-[#0a0f1f]/60 flex flex-wrap gap-2 justify-center items-center ltr mt-2">${r.built.length ? r.built.map((ti, pos) => `<button type="button" data-act="qpunbuild" data-i="${pos}" ${qp.checked ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-sm font-black cursor-pointer">${esc(r.tokens[ti])}</button>`).join('') : '<span class="text-xs text-slate-500">اضغط على الكلمات بالأسفل...</span>'}</div>
             ${qp.checked ? `<div class="p-3 rounded-xl text-xs font-black ${isOk ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">${isOk ? '✓ جملة صحيحة!' : `الإجابة الصحيحة: <span class="ltr font-black">${esc(r.answer_fr)}</span>`}</div>` : ''}
           </div>
-          <div class="pr-quiz-bottom">
+          <div class="pr-quiz-bottom-sheet">
             <div class="flex flex-wrap gap-2 justify-center ltr pb-2">${r.tokens.map((tok, ti) => {
               const used = r.built.includes(ti);
               return `<button type="button" data-act="qpbuild" data-i="${ti}" ${used || qp.checked ? 'disabled' : ''} class="px-3.5 py-2.5 rounded-xl border text-sm font-black cursor-pointer transition ${used ? 'opacity-25 bg-[#0e1326] border-[#1f2850] text-slate-500' : 'bg-[#0e1326] border-[#26315e] text-white hover:border-violet-500'}">${esc(tok)}</button>`;
@@ -3018,7 +3091,7 @@ function quizPick(i) {
           ${cueHtml}
           ${r.pattern ? `<p class="text-xs font-bold text-slate-400 ltr">${esc(r.pattern)}</p>` : ''}
         </div>
-        <div class="pr-quiz-bottom">
+        <div class="pr-quiz-bottom-sheet">
           <div class="grid grid-cols-1 gap-2.5">${opts}</div>
           ${answered ? `<button type="button" data-act="qpnext" class="w-full py-3.5 rounded-2xl bg-violet-600 text-white text-sm font-black cursor-pointer mt-1">${qp.idx + 1 >= qp.rounds.length ? 'عرض النتيجة' : 'التالي ←'}</button>` : ''}
         </div>
@@ -3094,7 +3167,7 @@ function openPassageItem(kind, itemId) {
       const focusTop = `
         <div class="space-y-3 pb-4">
           <div class="flex items-center justify-between gap-2">
-            <button type="button" data-act="qrexit" class="px-3.5 py-2 rounded-full bg-[#121735] border border-[#242c57] text-xs font-black text-white flex items-center gap-1.5 cursor-pointer hover:border-violet-500"><span>←</span><span>كل النصوص</span></button>
+            <button type="button" data-act="prback" class="px-3.5 py-2 rounded-full bg-[#121735] border border-[#242c57] pr-q-caption text-white flex items-center gap-1.5 cursor-pointer hover:border-violet-500"><span>→</span><span>العودة</span></button>
             <div class="flex items-center gap-1.5 bg-[#121735] border border-[#242c57] rounded-full p-1">
               <button type="button" data-act="qrsubmode" data-val="quiz" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'quiz' ? 'bg-violet-600 text-white' : 'text-slate-400'}">القراءة</button>
               <button type="button" data-act="qrsubmode" data-val="dictation" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'dictation' ? 'bg-violet-600 text-white' : 'text-slate-400'}">إملاء</button>
@@ -3102,7 +3175,7 @@ function openPassageItem(kind, itemId) {
               <button type="button" data-act="qrtr" class="w-7 h-7 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة">ع</button>
             </div>
           </div>
-          <div class="w-full h-1.5 bg-[#161c3d] rounded-full overflow-hidden"><div class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width:${pct}%"></div></div>
+          ${renderSegBar(totalDots, curDot)}
         </div>`;
 
       if (mode === 'dictation') {
@@ -3265,8 +3338,18 @@ function openPassageItem(kind, itemId) {
         </section>`;
       }).join('');
     }
+    function renderSegBar(total, current) {
+      const n = Math.max(1, Math.min(24, Number(total) || 1));
+      const cur = Math.max(0, Number(current) || 0);
+      let out = '<div class="flex items-center gap-1.5 w-full">';
+      for (let i = 0; i < n; i++) {
+        out += `<span class="h-1 flex-1 rounded-full transition-colors ${i <= cur ? 'bg-violet-400' : 'bg-[#1b2240]'}"></span>`;
+      }
+      return out + '</div>';
+    }
     function syncModHero(mod, isActiveTest, badgeText) {
       const hero = $('pr-mod-hero'), img = $('pr-mod-hero-img'), badge = $('practice-module-badge');
+      document.body.classList.toggle('pr-focus-active', Boolean(isActiveTest));
       if (!hero) return;
       hero.classList.toggle('hidden', Boolean(isActiveTest));
       if (img && PR_IMAGES[mod]) img.src = PR_IMAGES[mod];
@@ -3293,6 +3376,7 @@ function openPassageItem(kind, itemId) {
       const packs = getAllPacks();
       const hub = $('practice-hub'), wrap = $('practice-module-wrap');
       if (!ui.prOpen) {
+        document.body.classList.remove('pr-focus-active');
         hub.classList.remove('hidden'); wrap.classList.add('hidden');
         const cards = [
           { id: 'sec1', title: 'المفردات والجمل البسيطة', img: PR_IMAGES.sec1 },
@@ -3719,7 +3803,7 @@ function openPassageItem(kind, itemId) {
             <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 text-xs font-black cursor-pointer">استماع للنطق</button>
           </div>
           <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
             <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, true)}</div>
           </div>
           <div class="flex items-center justify-between text-xs font-bold text-slate-400">
@@ -3757,7 +3841,7 @@ function openPassageItem(kind, itemId) {
           </div>
           <form id="ritual-blind-form" class="space-y-3">
             <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
               <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, false)}</div>
             </div>
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-black cursor-pointer">تحقّق (${RITUAL.blindDone + 1} / 3)</button>
@@ -3815,7 +3899,7 @@ function openPassageItem(kind, itemId) {
             <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${exIdx}" class="px-4 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black cursor-pointer">استماع للجملة</button>
           </div>
           <div class="wr-canvas" onclick="var i=document.getElementById('ritual-sent-input');if(i)i.focus();">
-            <input id="ritual-sent-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <input id="ritual-sent-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length + 12}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
             <div id="ritual-sent-guide" class="ltr text-lg sm:text-xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2 gap-y-1.5 select-none pointer-events-none">${wrTraceOverlayHtml('', ex.fr, true)}</div>
           </div>
           <button id="ritual-sent-skip" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">أكملت كتابتها — تحقّق</button>`;
@@ -5215,7 +5299,18 @@ function openPassageItem(kind, itemId) {
         case 'dailymaster': if (state.masteredMap[id]) toggleMasterWord(id); else startWordRitual(id); renderDailyPlanModal(); break;
         case 'learnsub': state.learnSub = el.dataset.val; saveState(); refreshAllUI(); requestAnimationFrame(() => moveLearnSubPill(false)); break;
         case 'propen': openPracticeModule(el.dataset.val); break;
-        case 'prback': stopSpeech(); wrClearTimers(); ui.prOpen = false; renderPracticeView(); break;
+        case 'prback': {
+          stopSpeech(); wrClearTimers(); clearPkWordSync();
+          if ($('quiz-stage')) $('quiz-stage').classList.remove('pk-open-stage');
+          if (ui.quiz || ui.quizP || ui.quizR || ui.rev || ui.wrActive) {
+            ui.quiz = null; ui.quizP = null; ui.quizR = null; ui.rev = null; ui.wrActive = false;
+            renderPracticeView();
+          } else {
+            ui.prOpen = false;
+            renderPracticeView();
+          }
+          break;
+        }
         case 'qrtier': state.quizPackFilter = el.dataset.val; ui.quizR = null; saveState(); renderPracticeView(); break;
         case 'qropen': openPassageItem(el.dataset.kind, id); syncModHero(el.dataset.kind, Boolean(ui.quizR)); break;
         case 'qrrevealq': if (ui.quizR && !ui.quizR.revealedQ) { ui.quizR.revealedQ = true; state.xp = Math.max(0, state.xp - 2); saveState(); updateHeaderAndMetrics(); renderPracticeView(); } break;
