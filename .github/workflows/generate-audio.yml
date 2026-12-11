@@ -22,6 +22,11 @@ on:
           - both
           - slow_only
           - normal_only
+          - trilingual_ar_en
+          - trilingual_ar_en
+          - trilingual_ar_en
+          - trilingual_ar_en
+          - trilingual_ar_en
       overwrite:
         description: 'Overwrite existing audio files'
         required: true
@@ -62,6 +67,206 @@ jobs:
           voice = os.environ.get("VOICE", "fr-FR-RemyMultilingualNeural")
           speed_set = os.environ.get("SPEED_SET", "both")
           overwrite = os.environ.get("OVERWRITE", "false") == "true"
+
+
+          if speed_set == "trilingual_ar_en":
+              ar_voice = "ar-SA-HamedNeural"
+              en_voice = "en-US-AndrewMultilingualNeural"
+              fr_voice = voice
+              for d in ("audio/ar", "audio/en", "audio/ex_ar", "audio/ex_en", "audio/conn"):
+                  os.makedirs(d, exist_ok=True)
+              tri_tasks = [
+                  ("audio/conn/ar_means.mp3", "وتعني:", ar_voice),
+                  ("audio/conn/ar_ex.mp3", "أمثلة في السياق:", ar_voice),
+                  ("audio/conn/fr_means.mp3", "Cela signifie :", fr_voice),
+                  ("audio/conn/fr_ex.mp3", "Par exemple :", fr_voice),
+                  ("audio/conn/en_means.mp3", "Which means:", en_voice),
+                  ("audio/conn/en_ex.mp3", "For example:", en_voice),
+              ]
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  if e[6]: tri_tasks.append((f"audio/ar/{wid}.mp3", e[6].strip(), ar_voice))
+                  if e[5]: tri_tasks.append((f"audio/en/{wid}.mp3", e[5].strip(), en_voice))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and len(ex) > 2 and ex[2]:
+                          tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
+                      if ex and len(ex) > 1 and ex[1]:
+                          tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
+              sem_tri = asyncio.Semaphore(8)
+              async def gen_tri(out, text, v_name):
+                  if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      return
+                  async with sem_tri:
+                      for attempt in range(5):
+                          try:
+                              await edge_tts.Communicate(text, v_name).save(out)
+                              return
+                          except Exception as ex_err:
+                              if attempt == 4: print(f"Failed {out}: {ex_err}")
+                              await asyncio.sleep(1.5 * (attempt + 1))
+              asyncio.run((lambda: asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks)))())
+              print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
+              raise SystemExit(0)
+
+
+          if speed_set == "trilingual_ar_en":
+              ar_voice = "ar-SA-HamedNeural"
+              en_voice = "en-US-AndrewMultilingualNeural"
+              fr_voice = voice
+              for d in ("audio/ar", "audio/en", "audio/ex_ar", "audio/ex_en", "audio/conn"):
+                  os.makedirs(d, exist_ok=True)
+              tri_tasks = [
+                  ("audio/conn/ar_means.mp3", "وتعني:", ar_voice),
+                  ("audio/conn/ar_ex.mp3", "أمثلة في السياق:", ar_voice),
+                  ("audio/conn/fr_means.mp3", "Cela signifie :", fr_voice),
+                  ("audio/conn/fr_ex.mp3", "Par exemple :", fr_voice),
+                  ("audio/conn/en_means.mp3", "Which means:", en_voice),
+                  ("audio/conn/en_ex.mp3", "For example:", en_voice),
+              ]
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  if e[6]: tri_tasks.append((f"audio/ar/{wid}.mp3", e[6].strip(), ar_voice))
+                  if e[5]: tri_tasks.append((f"audio/en/{wid}.mp3", e[5].strip(), en_voice))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and len(ex) > 2 and ex[2]:
+                          tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
+                      if ex and len(ex) > 1 and ex[1]:
+                          tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
+              sem_tri = asyncio.Semaphore(8)
+              async def gen_tri(out, text, v_name):
+                  if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      return
+                  async with sem_tri:
+                      for attempt in range(5):
+                          try:
+                              await edge_tts.Communicate(text, v_name).save(out)
+                              return
+                          except Exception as ex_err:
+                              if attempt == 4: print(f"Failed {out}: {ex_err}")
+                              await asyncio.sleep(1.5 * (attempt + 1))
+              asyncio.run((lambda: asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks)))())
+              print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
+              raise SystemExit(0)
+
+
+          if speed_set == "trilingual_ar_en":
+              ar_voice = "ar-SA-HamedNeural"
+              en_voice = "en-US-AndrewMultilingualNeural"
+              fr_voice = voice
+              for d in ("audio/ar", "audio/en", "audio/ex_ar", "audio/ex_en", "audio/conn"):
+                  os.makedirs(d, exist_ok=True)
+              tri_tasks = [
+                  ("audio/conn/ar_means.mp3", "وتعني:", ar_voice),
+                  ("audio/conn/ar_ex.mp3", "أمثلة في السياق:", ar_voice),
+                  ("audio/conn/fr_means.mp3", "Cela signifie :", fr_voice),
+                  ("audio/conn/fr_ex.mp3", "Par exemple :", fr_voice),
+                  ("audio/conn/en_means.mp3", "Which means:", en_voice),
+                  ("audio/conn/en_ex.mp3", "For example:", en_voice),
+              ]
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  if e[6]: tri_tasks.append((f"audio/ar/{wid}.mp3", e[6].strip(), ar_voice))
+                  if e[5]: tri_tasks.append((f"audio/en/{wid}.mp3", e[5].strip(), en_voice))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and len(ex) > 2 and ex[2]:
+                          tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
+                      if ex and len(ex) > 1 and ex[1]:
+                          tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
+              sem_tri = asyncio.Semaphore(8)
+              async def gen_tri(out, text, v_name):
+                  if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      return
+                  async with sem_tri:
+                      for attempt in range(5):
+                          try:
+                              await edge_tts.Communicate(text, v_name).save(out)
+                              return
+                          except Exception as ex_err:
+                              if attempt == 4: print(f"Failed {out}: {ex_err}")
+                              await asyncio.sleep(1.5 * (attempt + 1))
+              asyncio.run((lambda: asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks)))())
+              print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
+              raise SystemExit(0)
+
+
+          if speed_set == "trilingual_ar_en":
+              ar_voice = "ar-SA-HamedNeural"
+              en_voice = "en-US-AndrewMultilingualNeural"
+              fr_voice = voice
+              for d in ("audio/ar", "audio/en", "audio/ex_ar", "audio/ex_en", "audio/conn"):
+                  os.makedirs(d, exist_ok=True)
+              tri_tasks = [
+                  ("audio/conn/ar_means.mp3", "وتعني:", ar_voice),
+                  ("audio/conn/ar_ex.mp3", "أمثلة في السياق:", ar_voice),
+                  ("audio/conn/fr_means.mp3", "Cela signifie :", fr_voice),
+                  ("audio/conn/fr_ex.mp3", "Par exemple :", fr_voice),
+                  ("audio/conn/en_means.mp3", "Which means:", en_voice),
+                  ("audio/conn/en_ex.mp3", "For example:", en_voice),
+              ]
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  if e[6]: tri_tasks.append((f"audio/ar/{wid}.mp3", e[6].strip(), ar_voice))
+                  if e[5]: tri_tasks.append((f"audio/en/{wid}.mp3", e[5].strip(), en_voice))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and len(ex) > 2 and ex[2]:
+                          tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
+                      if ex and len(ex) > 1 and ex[1]:
+                          tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
+              sem_tri = asyncio.Semaphore(8)
+              async def gen_tri(out, text, v_name):
+                  if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      return
+                  async with sem_tri:
+                      for attempt in range(5):
+                          try:
+                              await edge_tts.Communicate(text, v_name).save(out)
+                              return
+                          except Exception as ex_err:
+                              if attempt == 4: print(f"Failed {out}: {ex_err}")
+                              await asyncio.sleep(1.5 * (attempt + 1))
+              asyncio.run((lambda: asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks)))())
+              print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
+              raise SystemExit(0)
+
+
+          if speed_set == "trilingual_ar_en":
+              ar_voice = "ar-SA-HamedNeural"
+              en_voice = "en-US-AndrewMultilingualNeural"
+              fr_voice = voice
+              for d in ("audio/ar", "audio/en", "audio/ex_ar", "audio/ex_en", "audio/conn"):
+                  os.makedirs(d, exist_ok=True)
+              tri_tasks = [
+                  ("audio/conn/ar_means.mp3", "وتعني:", ar_voice),
+                  ("audio/conn/ar_ex.mp3", "أمثلة في السياق:", ar_voice),
+                  ("audio/conn/fr_means.mp3", "Cela signifie :", fr_voice),
+                  ("audio/conn/fr_ex.mp3", "Par exemple :", fr_voice),
+                  ("audio/conn/en_means.mp3", "Which means:", en_voice),
+                  ("audio/conn/en_ex.mp3", "For example:", en_voice),
+              ]
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  if e[6]: tri_tasks.append((f"audio/ar/{wid}.mp3", e[6].strip(), ar_voice))
+                  if e[5]: tri_tasks.append((f"audio/en/{wid}.mp3", e[5].strip(), en_voice))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and len(ex) > 2 and ex[2]:
+                          tri_tasks.append((f"audio/ex_ar/{wid}_{idx}.mp3", ex[2].strip(), ar_voice))
+                      if ex and len(ex) > 1 and ex[1]:
+                          tri_tasks.append((f"audio/ex_en/{wid}_{idx}.mp3", ex[1].strip(), en_voice))
+              sem_tri = asyncio.Semaphore(8)
+              async def gen_tri(out, text, v_name):
+                  if not overwrite and os.path.exists(out) and os.path.getsize(out) > 200:
+                      return
+                  async with sem_tri:
+                      for attempt in range(5):
+                          try:
+                              await edge_tts.Communicate(text, v_name).save(out)
+                              return
+                          except Exception as ex_err:
+                              if attempt == 4: print(f"Failed {out}: {ex_err}")
+                              await asyncio.sleep(1.5 * (attempt + 1))
+              asyncio.run((lambda: asyncio.gather(*(gen_tri(o, t, v) for o, t, v in tri_tasks)))())
+              print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
+              raise SystemExit(0)
 
           for d in ("audio/ex", "audio/pk", "audio/slow/ex", "audio/slow/pk"):
               os.makedirs(d, exist_ok=True)
