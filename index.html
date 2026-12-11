@@ -1812,10 +1812,26 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       return state.audioReader;
     }
     const _arRun = { active: false, token: 0, list: [], idx: 0, prevId: null };
+    const _arAudioEl = (typeof Audio !== 'undefined') ? new Audio() : null;
+    if (_arAudioEl) { try { _arAudioEl.setAttribute('playsinline', ''); _arAudioEl.preload = 'auto'; } catch (_) {} }
+    function unlockArAudio() {
+      if (!_arAudioEl) return;
+      try {
+        if (!_arAudioEl.src || _arAudioEl.paused) {
+          _arAudioEl.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          _arAudioEl.volume = 0.01;
+          const p = _arAudioEl.play();
+          if (p && p.then) p.then(() => { try { _arAudioEl.pause(); _arAudioEl.volume = 1; } catch (_) {} }).catch(() => {});
+        }
+      } catch (_) {}
+    }
 
     function stopAudioReader() {
       _arRun.active = false;
       _arRun.token++;
+      if (_arAudioEl) {
+        try { _arAudioEl.onended = null; _arAudioEl.onerror = null; _arAudioEl.pause(); } catch (_) {}
+      }
       stopSpeech();
       const bar = $('audio-reader-bar');
       if (bar) bar.classList.add('hidden');
@@ -1824,6 +1840,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     function playClipPromise(path, fallbackTxt, lang, rate, token) {
       return new Promise((resolve) => {
         if (!_arRun.active || _arRun.token !== token) return resolve();
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(safetyTimer);
+          resolve();
+        };
+        const safetyTimer = setTimeout(done, 16000);
         const tryPlay = async () => {
           if (path && !_missingAudioPaths.has(path)) {
             try {
@@ -1834,17 +1858,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
                 else _missingAudioPaths.add(path);
               }
               if (src && _arRun.active && _arRun.token === token) {
-                const a = new Audio(src);
+                const a = _arAudioEl || new Audio();
+                a.onended = null;
+                a.onerror = null;
+                a.src = src;
+                a.volume = 1;
                 a.playbackRate = rate || 1;
                 _activeAudio = a;
-                a.onended = () => resolve();
-                a.onerror = () => resolve();
+                a.onended = () => done();
+                a.onerror = () => done();
                 await a.play();
                 return;
               }
             } catch (_) {}
           }
-          if (!_arRun.active || _arRun.token !== token) return resolve();
+          if (!_arRun.active || _arRun.token !== token) return done();
           if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
             try {
               window.speechSynthesis.cancel();
@@ -1855,14 +1883,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
               const lp = u.lang.slice(0, 2).toLowerCase();
               const v = vs.find((x) => (x.lang || '').toLowerCase().startsWith(lp));
               if (v) u.voice = v;
-              u.onend = () => resolve();
-              u.onerror = () => resolve();
+              u.onend = () => done();
+              u.onerror = () => done();
               window.speechSynthesis.speak(u);
-              setTimeout(resolve, Math.min(9000, Math.max(1800, String(fallbackTxt || '').length * 85)));
+              setTimeout(done, Math.min(9000, Math.max(1800, String(fallbackTxt || '').length * 85)));
               return;
             } catch (_) {}
           }
-          setTimeout(resolve, 1000);
+          setTimeout(done, 900);
         };
         tryPlay();
       });
@@ -5002,7 +5030,7 @@ function openPracticeModule(mod) {
         
         case 'openaudioreader': renderAudioReaderModal(); if ($('audio-reader-modal')) $('audio-reader-modal').classList.remove('hidden'); break;
         case 'closeaudioreader': if ($('audio-reader-modal')) $('audio-reader-modal').classList.add('hidden'); break;
-        case 'startaudioreader': if ($('audio-reader-modal')) $('audio-reader-modal').classList.add('hidden'); startAudioReader(); break;
+        case 'startaudioreader': unlockArAudio(); if ($('audio-reader-modal')) $('audio-reader-modal').classList.add('hidden'); startAudioReader(); break;
         case 'stopaudioreader': stopAudioReader(); break;
         case 'arset': {
           const cfg = getArCfg();
@@ -5185,14 +5213,17 @@ function openPracticeModule(mod) {
     // ===================================================================
     
     // Long-press on any word listen button (speakfr / fcspeak) launches Full-Card Audio Reader from that word
-    let _lpTimer = 0, _lpTriggered = false;
+    let _lpTimer = 0, _lpTriggered = false, _lpX = 0, _lpY = 0;
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target && e.target.closest ? e.target.closest('[data-act="speakfr"], [data-act="fcspeak"]') : null;
       if (!btn) return;
       _lpTriggered = false;
+      _lpX = e.clientX || 0;
+      _lpY = e.clientY || 0;
       clearTimeout(_lpTimer);
       _lpTimer = setTimeout(() => {
         _lpTriggered = true;
+        unlockArAudio();
         let wid = btn.dataset.id;
         if (!wid && btn.dataset.act === 'fcspeak') {
           const l = fcList(); if (l[state.fcIndex]) wid = l[state.fcIndex].id;
@@ -5200,9 +5231,23 @@ function openPracticeModule(mod) {
         if (wid) { showToast('بدء القراءة الصوتية الشاملة', 'success'); startAudioReader(wid); }
       }, 520);
     });
-    ['pointerup', 'pointercancel', 'pointermove'].forEach((ev) => {
-      document.addEventListener(ev, () => clearTimeout(_lpTimer));
+    document.addEventListener('pointermove', (e) => {
+      if (!_lpTimer) return;
+      if (Math.hypot((e.clientX || 0) - _lpX, (e.clientY || 0) - _lpY) > 12) {
+        clearTimeout(_lpTimer);
+        _lpTimer = 0;
+      }
     });
+    ['pointerup', 'pointercancel'].forEach((ev) => {
+      document.addEventListener(ev, () => { clearTimeout(_lpTimer); _lpTimer = 0; });
+    });
+    document.addEventListener('click', (e) => {
+      if (_lpTriggered) {
+        _lpTriggered = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
 
     window.addEventListener('error', (e) => console.error('App error:', e.message));
     applyTheme();
