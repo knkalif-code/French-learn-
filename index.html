@@ -1900,6 +1900,22 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       return new Promise((r) => setTimeout(() => r(), ms));
     }
 
+    function getFilteredWords() {
+      const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
+      const q = base((state.searchQuery || '').trim());
+      const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
+      return getAllWords().filter((w) => {
+        if (allowed && !allowed.has(w.group)) return false;
+        if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
+        if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
+        const m = Boolean(state.masteredMap[w.id]);
+        if (state.statusFilter === 'mastered' && !m) return false;
+        if (state.statusFilter === 'unmastered' && m) return false;
+        if (!q) return true;
+        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
+      });
+    }
+
     function getArWordList(scope) {
       if (scope === 'all') return getAllWords();
       if (scope === 'mastered') return getAllWords().filter((w) => Boolean(state.masteredMap[w.id]));
@@ -2008,18 +2024,19 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const w = _arRun.list[_arRun.idx];
         // Focus & Auto-Expand/Collapse in Words view or step Flashcards
         if (state.activeTab === 'learn' && state.learnSub === 'list') {
-          if (_arRun.prevId && _arRun.prevId !== w.id) delete state.expandedIds[_arRun.prevId];
-          state.expandedIds[w.id] = true;
           _arRun.prevId = w.id;
           const filtered = getFilteredWords();
           const fIdx = filtered.findIndex((x) => x.id === w.id);
           if (fIdx >= 0) {
-            const perPage = 24;
+            const perPage = state.pageSize || 24;
             state.listPage = Math.floor(fIdx / perPage) + 1;
           }
           renderWordListView();
-          const cardEl = document.querySelector(`[data-id="${w.id}"]`)?.closest('article');
-          if (cardEl && cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const cardEl = document.querySelector(`[data-id="${w.id}"]`)?.closest('details');
+          if (cardEl) {
+            cardEl.open = true;
+            if (cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         } else if (state.activeTab === 'learn' && state.learnSub === 'fc') {
           const fl = fcList();
           const fi = fl.findIndex((x) => x.id === w.id);
@@ -2118,7 +2135,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
 
-      grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, idx === 0 && state.listPage === 1 && !state.searchQuery.trim())).join('');
+      grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, _arRun.active ? (w.id === _arRun.prevId) : (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()))).join('');
       if (window.__dftIconify) window.__dftIconify(grid);
     }
 
