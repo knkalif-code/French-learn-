@@ -414,6 +414,45 @@
   .wr-ch.is-typed { color: #e2e8f0; }
   .pr-card-img-listen { object-position: 50% 15% !important; }
 
+
+  /* v42: Critical visual & layout fixes from live screenshots */
+  #pr-mod-hero.hidden,
+  body.pr-focus-active #pr-mod-hero {
+    display: none !important;
+  }
+  .pr-quiz-split {
+    min-height: calc(100dvh - 1.75rem) !important;
+    gap: 0.75rem !important;
+  }
+  .pr-quiz-bottom-sheet {
+    padding: 0.85rem 0.9rem 1rem !important;
+    gap: 0.5rem !important;
+  }
+  .pr-opt-btn {
+    padding: 0.78rem 1rem !important;
+  }
+  #ritual-modal {
+    background: rgba(4, 6, 13, 0.94) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+  }
+  body.ritual-open main,
+  body.ritual-open header,
+  body.ritual-open #mobile-bottom-nav {
+    filter: blur(20px) brightness(0.22) !important;
+    pointer-events: none !important;
+  }
+  .wr-hidden-input {
+    caret-color: transparent !important;
+  }
+  .pr-hero-wrap {
+    justify-content: flex-start !important;
+  }
+  .pr-hero-scrim {
+    background: linear-gradient(90deg, rgba(5,7,14,0.08) 0%, rgba(5,7,14,0.45) 42%, rgba(5,7,14,0.88) 76%, rgba(5,7,14,0.96) 100%),
+                linear-gradient(180deg, rgba(5,7,14,0.12) 0%, rgba(5,7,14,0.22) 48%, #05070e 100%) !important;
+  }
+
 </style>
 <style>/* v34 requested polish */
 header{position:static!important;top:auto!important}
@@ -3083,16 +3122,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
       const answered = qz.picked !== null;
       let promptHtml = '';
-      if (q.type === 'meaning') promptHtml = `<p class="pr-q-caption text-slate-400">ما معنى هذه الكلمة؟</p><p class="pr-q-heading ltr mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p><button type="button" data-act="quizspeak" class="mt-4 px-5 py-2.5 rounded-full bg-[#6d76ff] text-white text-xs font-black cursor-pointer ltr inline-flex items-center gap-1.5">▶ استماع</button>`;
-      else if (q.type === 'reverse') promptHtml = `<p class="pr-q-caption text-slate-400">اختر الكلمة الفرنسية المناسبة:</p><p class="pr-q-heading mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p>`;
-      else if (q.type === 'listen_fr') promptHtml = `<p class="pr-q-caption text-slate-400">استمع ثم اختر الكلمة الفرنسية الصحيحة:</p><button type="button" data-act="quizspeak" class="mt-4 px-6 py-3 rounded-full bg-[#6d76ff] text-white text-sm font-black cursor-pointer ltr">▶ استماع للكلمة</button>`;
-      else promptHtml = `<p class="pr-q-caption text-slate-400">اختر الجملة الفرنسية المطابقة للمعنى:</p><p class="pr-q-body mt-2">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr mt-1.5">${esc(q.hint)}</p>`;
+      if (q.type === 'meaning') promptHtml = `<div class="text-center"><p class="pr-q-caption text-slate-400">ما معنى هذه الكلمة؟</p><p class="text-4xl sm:text-5xl font-black text-white ltr-center mt-2 tracking-tight">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr-center mt-1.5">${esc(q.hint)}</p><button type="button" data-act="quizspeak" class="mt-4 px-5 py-2.5 rounded-full bg-[#6d76ff] hover:bg-[#5b65f5] text-white text-xs font-black cursor-pointer ltr inline-flex items-center gap-1.5 shadow-lg">▶ استماع</button></div>`;
+      else if (q.type === 'reverse') promptHtml = `<div class="text-center"><p class="pr-q-caption text-slate-400">اختر الكلمة الفرنسية المناسبة:</p><p class="pr-q-heading mt-2 text-center">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr-center mt-1.5">${esc(q.hint)}</p></div>`;
+      else if (q.type === 'listen_fr') promptHtml = `<div class="text-center"><p class="pr-q-caption text-slate-400">استمع ثم اختر الكلمة الفرنسية الصحيحة:</p><button type="button" data-act="quizspeak" class="mt-4 px-6 py-3 rounded-full bg-[#6d76ff] hover:bg-[#5b65f5] text-white text-sm font-black cursor-pointer ltr shadow-lg">▶ استماع للكلمة</button></div>`;
+      else promptHtml = `<div class="text-center"><p class="pr-q-caption text-slate-400">اختر الجملة الفرنسية المطابقة للمعنى:</p><p class="pr-q-body mt-2 text-center">${esc(q.prompt)}</p><p class="pr-q-caption text-slate-400 ltr-center mt-1.5">${esc(q.hint)}</p></div>`;
+
+      if (!answered && qz._spokenIdx !== qz.idx && (q.type === 'meaning' || q.type === 'listen_fr') && q.word) {
+        qz._spokenIdx = qz.idx;
+        setTimeout(() => { try { playNeuralWordAudio(q.word.id, q.word.fr); } catch (_) {} }, 120);
+      }
 
       const opts = q.options.map((o, i) => {
         let cls = 'pr-opt-btn';
         if (answered) {
-          if (i === q.answer) cls += ' !border-emerald-500 !bg-emerald-500/15 !text-emerald-200';
-          else if (i === qz.picked) cls += ' !border-rose-500 !bg-rose-500/15 !text-rose-200';
+          if (o === q.answer) cls += ' !border-emerald-500 !bg-emerald-500/20 !text-emerald-200';
+          else if (o === qz.picked) cls += ' !border-rose-500 !bg-rose-500/20 !text-rose-200';
           else cls += ' opacity-50';
         }
         return `<button type="button" data-act="quizpick" data-i="${i}" ${answered ? 'disabled' : ''} class="${cls} ${q.type !== 'meaning' ? 'ltr' : ''}">${esc(o)}</button>`;
@@ -3152,7 +3196,9 @@ function quizPick(i) {
         stage.innerHTML = `<div class="space-y-5">${renderCefrSections(packs.P, (t) => {
           const pr = state.quizProgress[t.id];
           const qCnt = (t.rounds || []).length;
-          return `<div class="rounded-2xl bg-[#0e1326] border ${pr && pr.done ? 'border-emerald-500/45' : 'border-[#1f2850] hover:border-violet-500/60'} p-4 flex items-center justify-between gap-3 transition">
+          const lvlKey = String(t.cefr || 'A1').trim().toUpperCase().slice(0, 2);
+          const lvlBorder = lvlKey === 'A1' ? 'border-emerald-500/35 hover:border-emerald-400/70' : (lvlKey === 'A2' ? 'border-sky-500/35 hover:border-sky-400/70' : (lvlKey === 'B1' ? 'border-violet-500/35 hover:border-violet-400/70' : 'border-amber-500/35 hover:border-amber-400/70'));
+          return `<div class="rounded-2xl bg-[#0e1326] border ${pr && pr.done ? 'border-emerald-500/60' : lvlBorder} p-4 flex items-center justify-between gap-3 transition">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 ltr">${esc(t.cefr)}</span>
@@ -3263,7 +3309,9 @@ function openPassageItem(kind, itemId) {
         stage.classList.remove('pk-open-stage');
         stage.innerHTML = list.length ? `<div class="space-y-5 pt-2">${renderCefrSections(list, (it) => {
           const pr = state.quizProgress[it.id];
-          return `<div class="rounded-2xl bg-[#0e1326] border ${pr && pr.done ? 'border-emerald-500/45' : 'border-[#1f2850] hover:border-violet-500/60'} p-4 flex items-center justify-between gap-3 transition">
+          const lvlKey = String(it.cefr || 'A1').trim().toUpperCase().slice(0, 2);
+          const lvlBorder = lvlKey === 'A1' ? 'border-emerald-500/35 hover:border-emerald-400/70' : (lvlKey === 'A2' ? 'border-sky-500/35 hover:border-sky-400/70' : (lvlKey === 'B1' ? 'border-violet-500/35 hover:border-violet-400/70' : 'border-amber-500/35 hover:border-amber-400/70'));
+          return `<div class="rounded-2xl bg-[#0e1326] border ${pr && pr.done ? 'border-emerald-500/60' : lvlBorder} p-4 flex items-center justify-between gap-3 transition">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 ltr">${esc(it.cefr)} • ${it.questions.length} أسئلة</span>
@@ -3947,6 +3995,7 @@ function openPassageItem(kind, itemId) {
       RITUAL.exBlind = false;
       RITUAL.t0 = performance.now();
       RITUAL.ex = exs[Math.floor(Math.random() * exs.length)] || null;
+      document.body.classList.add('ritual-open');
       $('ritual-modal').classList.remove('hidden');
       renderRitualStep();
     }
@@ -4126,6 +4175,7 @@ function openPassageItem(kind, itemId) {
       state.writing.words[w.id] = ws;
       saveState();
       $('ritual-modal').classList.add('hidden');
+      document.body.classList.remove('ritual-open');
       RITUAL.word = null;
       updateHeaderAndMetrics();
       if (!$('daily-plan-modal').classList.contains('hidden')) renderDailyPlanModal();
@@ -5791,8 +5841,10 @@ function openPassageItem(kind, itemId) {
     $('axis-picker-close').onclick = () => $('axis-picker-modal').classList.add('hidden');
     $('axis-picker-modal').onclick = (e) => { if (e.target === $('axis-picker-modal')) $('axis-picker-modal').classList.add('hidden'); };
     $('axis-picker-search').oninput = (e) => { AXIS_PICKER.query = e.target.value; renderAxisPickerList(); };
-    $('ritual-close-btn').onclick = () => { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); };
-    $('ritual-modal').onclick = (e) => { if (e.target === $('ritual-modal')) { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); } };
+    $('ritual-close-btn').onclick = () => { $('ritual-modal').classList.add('hidden');
+      document.body.classList.remove('ritual-open'); RITUAL.word = null; clearKeyboardOpen(); };
+    $('ritual-modal').onclick = (e) => { if (e.target === $('ritual-modal')) { $('ritual-modal').classList.add('hidden');
+      document.body.classList.remove('ritual-open'); RITUAL.word = null; clearKeyboardOpen(); } };
     if ($('set-prof-name')) $('set-prof-name').oninput = (e) => { state.profileName = e.target.value.trim().slice(0, 40); saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
     if ($('set-prof-bio')) $('set-prof-bio').oninput = (e) => { state.profileBio = e.target.value.trim().slice(0, 60) || 'مستمر في التعلّم'; saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
     if ($('set-avatar-upload')) $('set-avatar-upload').onchange = (e) => {
