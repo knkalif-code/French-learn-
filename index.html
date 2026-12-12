@@ -369,7 +369,52 @@
     /* v34: Active audio reader floating mini bar */
     #audio-reader-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 5.5rem; z-index: 45; width: min(92vw, 440px); }
 
-  </style>
+  
+  /* v40: Dark consistency for Review, Profile & Ranks Modal */
+  #practice-review-box {
+    background-color: #0e1326 !important;
+    border-color: #1f2850 !important;
+    color: #f1f5f9 !important;
+  }
+  #practice-review-box #rev-stage {
+    background-color: #090d1c !important;
+    border-color: #1f2850 !important;
+    color: #f1f5f9 !important;
+  }
+  #practice-review-box .rev-launch-card {
+    background-color: #121833 !important;
+    border-color: #26315e !important;
+    color: #f1f5f9 !important;
+  }
+  #practice-review-box .rev-launch-card:hover:not(:disabled) {
+    background-color: #171f42 !important;
+    border-color: rgba(129, 140, 248, 0.7) !important;
+  }
+  .dark #view-profile #profile-level-card,
+  .dark #view-profile #profile-rings-grid > *,
+  .dark #view-profile .profile-index-card-wrap {
+    background-color: #0e1326 !important;
+    border-color: #1f2850 !important;
+  }
+  #ranks-modal > div {
+    background: #0b1022 !important;
+    border-color: #242d58 !important;
+    color: #f1f5f9 !important;
+  }
+
+
+  /* v41: XP pill full display, Audio Reader sentence highlight, Blind typing neutral style, Listen card crop */
+  .hdr-stat-pill { min-width: fit-content; padding-left: 0.65rem; padding-right: 0.65rem; }
+  #header-xp { white-space: nowrap; overflow: visible; text-overflow: clip; }
+  .wc-ex-box.ar-ex-active {
+    border-color: rgba(139, 92, 246, 0.9) !important;
+    background: rgba(91, 33, 182, 0.25) !important;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45), 0 4px 16px rgba(91, 33, 182, 0.25);
+  }
+  .wr-ch.is-typed { color: #e2e8f0; }
+  .pr-card-img-listen { object-position: 50% 15% !important; }
+
+</style>
 <style>/* v34 requested polish */
 header{position:static!important;top:auto!important}
 #learn-sub-track{padding:0!important;overflow:hidden;gap:0}
@@ -622,7 +667,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
           </button>
           <div class="hdr-stat-pill px-2 rounded-2xl bg-[#201846] border border-[#5939d6]" title="نقاط الخبرة">
-            <span id="header-xp" class="text-xs sm:text-sm font-black text-white ltr truncate">0 XP</span>
+            <span id="header-xp" class="text-xs sm:text-sm font-black text-white ltr whitespace-nowrap">0 XP</span>
             <svg viewBox="0 0 24 24" class="w-4 h-4 text-violet-400 shrink-0" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
           </div>
           <div class="hdr-stat-pill px-2 rounded-2xl bg-[#241b1b] border border-[#6b3b1e]" title="أيام الحماس">
@@ -805,20 +850,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     </section>
 
     <!-- TAB 4: PROFILE & QUICK PROGRESS INDEX (SEPARATE FROM TECH SETTINGS) -->
-    <section id="view-profile" class="hidden space-y-5">
+    <section id="view-profile" class="hidden relative space-y-5">
+      <button type="button" data-act="opensettings" aria-label="الإعدادات" title="الإعدادات" class="absolute top-0 left-0 z-20 w-10 h-10 rounded-2xl bg-[#0e1326] border border-[#242d58] text-slate-200 hover:text-white hover:border-indigo-400 flex items-center justify-center shadow-md cursor-pointer transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+
       <div id="profile-hero" class="rounded-3xl overflow-hidden border border-slate-200 dark:border-indigo-500/25 bg-white dark:bg-slate-900 shadow-lg"></div>
 
-      <!-- Level Card with Gold Star Medal Badge -->
-      <div id="profile-level-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-indigo-500/20 shadow-sm"></div>
+      <!-- Level & Rank Summary Card (Clickable to open all Free Fire-style Ranks & Badges) -->
+      <div id="profile-level-card" class="bg-white dark:bg-[#0e1326] rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-[#1f2850] shadow-sm"></div>
 
-      <!-- 3 Circular Progress Rings: Streak, Mastered, Daily Goal -->
+      <!-- 3 Circular Progress Rings: 100-Day Streak Cycle, Mastered, Daily Goal -->
       <div id="profile-rings-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4"></div>
 
-      <!-- Permanent Streak Season Badges -->
-      <div id="profile-seasons-card" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-indigo-500/20 shadow-sm space-y-3"></div>
-
       <!-- Quick Progress Index -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-indigo-500/20 shadow-sm space-y-4">
+      <div class="profile-index-card-wrap bg-white dark:bg-[#0e1326] rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-[#1f2850] shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -879,6 +925,20 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     </div>
   </div>
 
+  <!-- MODAL: RANKS & BADGES (FREE FIRE STYLE) -->
+  <div id="ranks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-anim bg-[#0b1022] border border-[#242d58] w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-4 border-b border-[#1f2850] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2"><span>🏆</span><span>الرتب والشارات</span></h3>
+          <p class="text-[11px] text-slate-400">كل مستوى يمنحك رتبة وشارة جديدة من البرونزي حتى الأسطوري</p>
+        </div>
+        <button id="ranks-modal-close" type="button" data-act="closeranks" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-[#171d3f] text-slate-300 hover:text-white font-black flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="ranks-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
   <!-- MODAL: CUSTOM AXIS PICKER -->
   <div id="axis-picker-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
     <div class="sheet-anim bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/30 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[84vh]">
@@ -902,7 +962,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   </div>
 
   <!-- MODAL: WORD MASTERY RITUAL (3-STEP ACTIVE MASTERY) -->
-  <div id="ritual-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4">
+  <div id="ritual-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center pt-3 px-2 sm:pt-8 sm:p-4 overflow-y-auto">
     <div class="sheet-anim bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/35 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
         <div>
@@ -1291,7 +1351,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     // ===================================================================
     const STORAGE_KEY = 'dft2000_complete_v4';
     const defaultState = {
-      activeTab: 'learn', learnSub: 'list', avatar: 'av1', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', appBg: 'midnight', appBgCustom: '', streakSeasonsDone: [], quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', selectedTopic: 'all', statusFilter: 'all', searchQuery: '',
+      activeTab: 'learn', learnSub: 'list', avatar: 'av1', avatarCustom: '', profileName: '', profileBio: 'مستمر في التعلّم', appBg: 'midnight', appBgCustom: '', streakCyclesDone: 0, quizProgress: {}, selectedFamily: 'all', selectedGroup: 'all', selectedTopic: 'all', statusFilter: 'all', searchQuery: '',
       listPage: 1, pageSize: 24, paraFamily: 'all', paraPage: 1, paraPageSize: 6,
       masteredMap: {}, bonusDates: {}, xp: 0, repsMap: {}, customWords: [],
       calendarYear: new Date().getFullYear(), calendarMonth: new Date().getMonth(),
@@ -1437,7 +1497,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       { const BGM = { stars: 'nebula', water: 'ocean' }; const rb = BGM[raw.appBg] || raw.appBg;
         if (['nebula', 'aurora', 'alpine', 'ocean', 'sunset', 'custom'].includes(rb)) s.appBg = rb; }
       if (typeof raw.appBgCustom === 'string' && raw.appBgCustom.startsWith('data:image/')) s.appBgCustom = raw.appBgCustom;
-      s.streakSeasonsDone = Array.isArray(raw.streakSeasonsDone) ? raw.streakSeasonsDone.filter((x) => ['s1','s2','s3','s4'].includes(x)) : [];
+      s.streakCyclesDone = Math.max(0, Math.floor(Number(raw.streakCyclesDone) || 0));
       s.quizProgress = raw.quizProgress && typeof raw.quizProgress === 'object' ? raw.quizProgress : {};
       if (!['read','listen'].includes(s.quizReadMode)) s.quizReadMode = 'read';
       s.customPacks = Array.isArray(raw.customPacks) ? raw.customPacks.filter((p) => p && p.pack && Array.isArray(p.items)) : [];
@@ -1696,34 +1756,99 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     // ===================================================================
     // 3. HEADER & METRICS
     // ===================================================================
-    const LEVEL_NAMES = [
-      'مبتدئ فضولي', 'مستكشف الحروف', 'صائد المفردات', 'طالب مثابر', 'بنّاء الجمل',
-      'قارئ ناشئ', 'متمرّس النطق', 'قارئ واثق', 'صاحب السياق', 'متقن الأنماط',
-      'متحدث واثق', 'محاور متقدّم', 'كاتب متمكّن', 'قارئ متعمّق', 'فصيح التعبير',
-      'متحدث طليق', 'باحث لغوي', 'أستاذ المفردات', 'خبير لغوي', 'أيقونة الفرنسية'
+    const RANK_TIERS = [
+      { level: 1, name: 'برونزي I', tier: 'برونزي', stars: 1, c1: '#d97706', c2: '#78350f', stroke: '#fcd34d' },
+      { level: 2, name: 'برونزي II', tier: 'برونزي', stars: 2, c1: '#ea580c', c2: '#7c2d12', stroke: '#fdba74' },
+      { level: 3, name: 'فضي I', tier: 'فضي', stars: 1, c1: '#cbd5e1', c2: '#475569', stroke: '#f8fafc' },
+      { level: 4, name: 'فضي II', tier: 'فضي', stars: 2, c1: '#e2e8f0', c2: '#64748b', stroke: '#ffffff' },
+      { level: 5, name: 'ذهبي ★', tier: 'ذهبي', stars: 1, c1: '#facc15', c2: '#b45309', stroke: '#fef08a' },
+      { level: 6, name: 'ذهبي ★★', tier: 'ذهبي', stars: 2, c1: '#fbbf24', c2: '#92400e', stroke: '#fef08a' },
+      { level: 7, name: 'ذهبي ★★★', tier: 'ذهبي', stars: 3, c1: '#f59e0b', c2: '#78350f', stroke: '#fde047' },
+      { level: 8, name: 'بلاتيني ★', tier: 'بلاتيني', stars: 1, c1: '#2dd4bf', c2: '#115e59', stroke: '#99f6e4' },
+      { level: 9, name: 'بلاتيني ★★', tier: 'بلاتيني', stars: 2, c1: '#14b8a6', c2: '#134e4a', stroke: '#5eead4' },
+      { level: 10, name: 'بلاتيني ★★★', tier: 'بلاتيني', stars: 3, c1: '#06b6d4', c2: '#164e63', stroke: '#67e8f9' },
+      { level: 11, name: 'ماسي ★', tier: 'ماسي', stars: 1, c1: '#38bdf8', c2: '#0369a1', stroke: '#bae6fd' },
+      { level: 12, name: 'ماسي ★★', tier: 'ماسي', stars: 2, c1: '#0ea5e9', c2: '#075985', stroke: '#7dd3fc' },
+      { level: 13, name: 'ماسي ★★★', tier: 'ماسي', stars: 3, c1: '#60a5fa', c2: '#1d4ed8', stroke: '#bfdbfe' },
+      { level: 14, name: 'ماسي ★★★★', tier: 'ماسي', stars: 4, c1: '#818cf8', c2: '#3730a3', stroke: '#c7d2fe' },
+      { level: 15, name: 'بطولي ★', tier: 'بطولي', stars: 1, c1: '#fb7185', c2: '#9f1239', stroke: '#fecdd3' },
+      { level: 16, name: 'بطولي ★★', tier: 'بطولي', stars: 2, c1: '#f43f5e', c2: '#881337', stroke: '#fda4af' },
+      { level: 17, name: 'بطولي ★★★', tier: 'بطولي', stars: 3, c1: '#ef4444', c2: '#7f1d1d', stroke: '#fca5a5' },
+      { level: 18, name: 'سيد الأساتذة ★', tier: 'سيد الأساتذة', stars: 1, c1: '#c084fc', c2: '#6b21a8', stroke: '#e9d5ff' },
+      { level: 19, name: 'سيد الأساتذة ★★', tier: 'سيد الأساتذة', stars: 2, c1: '#a855f7', c2: '#581c87', stroke: '#d8b4fe' },
+      { level: 20, name: 'أسطوري 👑', tier: 'أسطوري', stars: 5, c1: '#facc15', c2: '#dc2626', stroke: '#fef08a', crown: true }
     ];
+    const LEVEL_NAMES = RANK_TIERS.map((r) => r.name);
     function levelXpReq(L) { return Math.round((150 * Math.pow(L, 1.35)) / 10) * 10; }
+    function getLevelCumulXp(targetLevel) {
+      let sum = 0;
+      for (let i = 1; i < targetLevel; i++) sum += levelXpReq(i);
+      return sum;
+    }
     function computeLevelInfo(xp) {
-      let lvl = 1, rem = Math.max(0, Math.floor(xp || 0));
+      const totalXp = Math.max(0, Math.floor(xp || 0));
+      let lvl = 1, rem = totalXp, cumulStart = 0;
       while (lvl < 20) {
         const req = levelXpReq(lvl);
-        if (rem < req) return { level: lvl, xpInLevel: rem, levelSpan: req, toNext: req - rem, pct: Math.round((rem / req) * 100) };
+        if (rem < req) {
+          return {
+            level: lvl, totalXp, xpInLevel: rem, levelSpan: req, toNext: req - rem,
+            cumulStart, cumulNext: cumulStart + req,
+            pct: Math.round((rem / req) * 100),
+            rank: RANK_TIERS[lvl - 1]
+          };
+        }
         rem -= req;
+        cumulStart += req;
         lvl++;
       }
       const req = levelXpReq(20);
-      return { level: 20, xpInLevel: Math.min(rem, req), levelSpan: req, toNext: 0, pct: 100 };
+      return {
+        level: 20, totalXp, xpInLevel: req, levelSpan: req, toNext: 0,
+        cumulStart, cumulNext: cumulStart,
+        pct: 100,
+        rank: RANK_TIERS[19]
+      };
     }
-    const STREAK_SEASONS = [
-      { id: 's1', name: 'مثابر الشهر', days: 30, color: '#f97316', glow: 'rgba(249,115,22,0.55)', glowSoft: 'rgba(249,115,22,0.16)', label: 'الفصل ١' },
-      { id: 's2', name: 'فارس الاستمرار', days: 60, color: '#f43f5e', glow: 'rgba(244,63,94,0.55)', glowSoft: 'rgba(244,63,94,0.16)', label: 'الفصل ٢' },
-      { id: 's3', name: 'حارس الشعلة', days: 120, color: '#a855f7', glow: 'rgba(168,85,247,0.55)', glowSoft: 'rgba(168,85,247,0.16)', label: 'الفصل ٣' },
-      { id: 's4', name: 'سيّد المواظبة', days: 240, color: '#38bdf8', glow: 'rgba(56,189,248,0.55)', glowSoft: 'rgba(56,189,248,0.16)', label: 'الفصل ٤' },
+    function buildRankBadgeSvg(rank, sizeClass, locked) {
+      const gid = `rg_${rank.level}_${locked ? 'l' : 'u'}`;
+      const c1 = locked ? '#334155' : rank.c1;
+      const c2 = locked ? '#0f172a' : rank.c2;
+      const st = locked ? '#475569' : rank.stroke;
+      const starPositions = rank.stars === 1 ? [32]
+        : rank.stars === 2 ? [25, 39]
+        : rank.stars === 3 ? [20, 32, 44]
+        : rank.stars === 4 ? [17, 27, 37, 47]
+        : [16, 24, 32, 40, 48];
+      const starsSvg = starPositions.map((cx) =>
+        `<polygon points="${cx},46 ${cx+1.5},49.5 ${cx+5},49.8 ${cx+2.2},52 ${cx+3},55.5 ${cx},53.6 ${cx-3},55.5 ${cx-2.2},52 ${cx-5},49.8 ${cx-1.5},49.5" fill="${locked ? '#64748b' : '#FEF08A'}"/>`
+      ).join('');
+      const centerEmblem = rank.crown
+        ? `<path d="M21 31L24 20L32 26L40 20L43 31Z" fill="${locked ? '#64748b' : '#FEF08A'}" stroke="${st}" stroke-width="1.2" stroke-linejoin="round"/>`
+        : `<polygon points="32,16 39,25 32,36 25,25" fill="${locked ? '#475569' : '#FFFBEB'}" fill-opacity="0.92"/>`;
+      return `<svg class="${sizeClass || 'w-14 h-14'} shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="${gid}" x1="10" y1="6" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 5L52 14V30C52 42 43 51 32 57C21 51 12 42 12 30V14L32 5Z" fill="url(#${gid})" stroke="${st}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 10L47 17V29.5C47 38.5 40.5 45.5 32 50.5C23.5 45.5 17 38.5 17 29.5V17L32 10Z" fill="black" fill-opacity="0.22" stroke="${st}" stroke-opacity="0.45" stroke-width="1"/>
+        ${centerEmblem}
+        ${starsSvg}
+      </svg>`;
+    }
+    const STREAK_CYCLE_DAYS = 100;
+    const STREAK_CYCLE_TITLES = [
+      'نجم المئة يوم 🌟',
+      'فارس المئتين 🔥',
+      'أسطورة الثلاثمئة 👑',
+      'حارس الاستمرار الخالد 💎'
     ];
     function calculateStreakInfo() {
       const activeSet = new Set(Object.values(state.masteredMap));
       Object.keys(state.bonusDates || {}).forEach((d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) activeSet.add(d); });
-      if (!activeSet.size) return { streak: 0, shields: 0, maxShields: 1, season: STREAK_SEASONS[0], seasonIdx: 0, seasonPct: 0 };
+      if (!activeSet.size) return { streak: 0, shields: 0, maxShields: 1, cycleNum: 0, cycleDay: 0, cyclePct: 0, cycleTitle: '' };
       const sorted = Array.from(activeSet).sort();
       const today = getTodayDateStr();
       const toMs = (s) => new Date(s + 'T00:00:00').getTime();
@@ -1753,23 +1878,17 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       } else if (gapToToday > 1) {
         streak = 0; shields = 0;
       }
-      // Permanently record completed seasons (never revoked!)
-      if (!Array.isArray(state.streakSeasonsDone)) state.streakSeasonsDone = [];
-      let changed = false;
-      STREAK_SEASONS.forEach((sn) => {
-        if (streak >= sn.days && !state.streakSeasonsDone.includes(sn.id)) {
-          state.streakSeasonsDone.push(sn.id);
-          changed = true;
-        }
-      });
-      if (changed) try { saveState(); } catch (e) {}
-      let seasonIdx = STREAK_SEASONS.findIndex((sn) => streak < sn.days);
-      if (seasonIdx === -1) seasonIdx = STREAK_SEASONS.length - 1;
-      const season = STREAK_SEASONS[seasonIdx];
-      const prevCap = seasonIdx > 0 ? STREAK_SEASONS[seasonIdx - 1].days : 0;
-      const span = Math.max(1, season.days - prevCap);
-      const seasonPct = streak >= season.days ? 100 : Math.min(100, Math.round(((Math.max(0, streak - prevCap)) / span) * 100));
-      return { streak, shields, maxShields: streak >= 14 ? 2 : 1, season, seasonIdx, seasonPct };
+      const cycleNum = Math.floor(streak / STREAK_CYCLE_DAYS);
+      const cycleDay = streak === 0 ? 0 : (streak % STREAK_CYCLE_DAYS === 0 ? STREAK_CYCLE_DAYS : streak % STREAK_CYCLE_DAYS);
+      const cyclePct = Math.min(100, Math.round((cycleDay / STREAK_CYCLE_DAYS) * 100));
+      const cycleTitle = cycleNum > 0 ? STREAK_CYCLE_TITLES[Math.min(STREAK_CYCLE_TITLES.length - 1, cycleNum - 1)] : '';
+      if (cycleNum > (state.streakCyclesDone || 0)) {
+        const diffCycles = cycleNum - (state.streakCyclesDone || 0);
+        state.streakCyclesDone = cycleNum;
+        state.xp = (state.xp || 0) + diffCycles * 500;
+        try { saveState(); } catch (e) {}
+      }
+      return { streak, shields, maxShields: streak >= 14 ? 2 : 1, cycleNum, cycleDay, cyclePct, cycleTitle };
     }
     function updateHeaderAndMetrics() {
       const today = getTodayDateStr();
@@ -2006,8 +2125,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
                 <span>أمثلة في السياق</span>
               </p>
               ${w.examples.map((ex, i) => `
-                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${i}" class="wc-ex-box w-full text-start rounded-xl hover:border-violet-500/50 px-3.5 py-2.5 transition cursor-pointer block">
-                  <p class="ltr text-sm sm:text-base font-bold text-white">${highlightTargetInExample(ex.fr, w.fr)}</p>
+                <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${i}" data-ar-ex="${esc(w.id)}_${i}" class="wc-ex-box w-full text-start rounded-xl hover:border-violet-500/50 px-3.5 py-2.5 transition cursor-pointer block">
+                  <p class="ltr text-sm sm:text-base font-bold text-white leading-snug">${highlightTargetInExample(ex.fr, w.fr)}</p>
+                  ${ex.en ? `<p class="ltr text-[11px] sm:text-xs text-slate-400/75 mt-0.5 leading-snug">${esc(ex.en)}</p>` : ''}
                   <p class="text-xs text-[#8e96c8] mt-1">${esc(ex.ar)}</p>
                 </button>
               `).join('')}
@@ -2050,6 +2170,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         try { _arAudioEl.onended = null; _arAudioEl.onerror = null; _arAudioEl.pause(); } catch (_) {}
       }
       stopSpeech();
+      document.querySelectorAll('.wc-ex-box.ar-ex-active').forEach((el) => el.classList.remove('ar-ex-active'));
       const bar = $('audio-reader-bar');
       if (bar) bar.classList.add('hidden');
     }
@@ -2203,6 +2324,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           for (let r = 0; r < cfg.exReps; r++) {
             if (!_arRun.active || _arRun.token !== token) return;
             setStage(`مثال ${i + 1} (${r + 1}/${cfg.exReps})...`);
+            document.querySelectorAll('.wc-ex-box.ar-ex-active').forEach((el) => el.classList.remove('ar-ex-active'));
+            const exEl = document.querySelector(`[data-ar-ex="${w.id}_${i}"]`);
+            if (exEl) { exEl.classList.add('ar-ex-active'); try { exEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {} }
             await playClipPromise(`./audio/ex/${w.id}_${i}.mp3`, ex.fr, 'fr-FR', 1, token);
             if (r + 1 < cfg.exReps) await arPause(400, token);
           }
@@ -2406,6 +2530,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         pool = shuffle(mastered).slice(0, 15);
         label = 'مراجعة شاملة عشوائية';
       }
+      openPracticeModule('review');
       ui.revSource = source;
       ui.revStyle = style;
       ui.rev = {
@@ -2417,7 +2542,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       };
       if (style === 'match') prepareMatchBatch();
       else if (style === 'choice') prepareChoiceQuestion();
-      openPracticeModule('review'); switchTab('practice');
+      switchTab('practice');
       const st = $('rev-stage');
       if (st) st.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -2484,23 +2609,32 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         { id: 'recall', label: '⚡ بطاقة خاطفة' },
         { id: 'choice', label: '🎯 ٤ خيارات سريعة' }
       ];
+      const selDateStr = state.selectedCalendarDate || getTodayDateStr();
+      const dayWordsCount = getWordsMasteredOnDate(selDateStr).length;
       $('rev-launcher').innerHTML = `
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-extrabold text-slate-500">أسلوب المراجعة:</span>
-          ${styles.map((s) => `<button type="button" data-act="revstyle" data-val="${s.id}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${ui.revStyle === s.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${s.label}</button>`).join('')}
+          <span class="text-xs font-extrabold text-slate-400">أسلوب المراجعة:</span>
+          ${styles.map((s) => `<button type="button" data-act="revstyle" data-val="${s.id}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition border ${ui.revStyle === s.id ? 'bg-indigo-600 border-indigo-500 text-white shadow-xs' : 'bg-[#121833] border-[#26315e] text-slate-300 hover:border-indigo-400'}">${s.label}</button>`).join('')}
         </div>
+        ${!mastered.length ? `<div class="rounded-2xl p-4 bg-[#121833] border border-[#26315e] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-black text-white">لا توجد كلمات متقنة للمراجعة بعد</p>
+            <p class="text-xs text-slate-400 mt-0.5">أتقن بعض الكلمات في التعلّم اليومي لتظهر هنا تلقائياً.</p>
+          </div>
+          <button type="button" data-act="jumpmod" data-tab="learn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black cursor-pointer">ابدأ التعلّم</button>
+        </div>` : ''}
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button type="button" data-act="revstart" data-src="smart" class="text-start p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100/80 transition cursor-pointer">
-            <p class="text-sm font-black text-indigo-800 dark:text-indigo-300">✨ مراجعة اليوم الذكية</p>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${due.length ? `${due.length} كلمة مستحقة حسب فترات التباعد` : `مراجعة تنشيطية من ${mastered.length} كلمة`}</p>
+          <button type="button" data-act="revstart" data-src="smart" class="rev-launch-card text-start p-4 rounded-2xl border transition cursor-pointer ${!mastered.length ? 'opacity-50' : ''}">
+            <p class="text-sm font-black text-indigo-300">✨ مراجعة اليوم الذكية</p>
+            <p class="text-xs text-slate-400 mt-1">${due.length ? `${due.length} كلمة مستحقة حسب فترات التباعد` : `مراجعة تنشيطية من ${mastered.length} كلمة`}</p>
           </button>
-          <button type="button" data-act="revstart" data-src="day" class="text-start p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 transition cursor-pointer">
-            <p class="text-sm font-black text-emerald-800 dark:text-emerald-300">📅 مراجعة اليوم المحدد</p>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 ltr">${esc(state.selectedCalendarDate || getTodayDateStr())} (${getWordsMasteredOnDate(state.selectedCalendarDate || getTodayDateStr()).length} كلمة)</p>
+          <button type="button" data-act="revstart" data-src="day" class="rev-launch-card text-start p-4 rounded-2xl border transition cursor-pointer ${!dayWordsCount ? 'opacity-60' : ''}">
+            <p class="text-sm font-black text-emerald-300">📅 مراجعة اليوم المحدد</p>
+            <p class="text-xs text-slate-400 mt-1 ltr">${esc(selDateStr)} (${dayWordsCount} كلمة)</p>
           </button>
-          <button type="button" data-act="revstart" data-src="all" class="text-start p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-            <p class="text-sm font-black text-slate-800 dark:text-slate-200">🌐 مراجعة شاملة خفيفة</p>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">١٥ كلمة مختلطة من كل المتقنة (${mastered.length})</p>
+          <button type="button" data-act="revstart" data-src="all" class="rev-launch-card text-start p-4 rounded-2xl border transition cursor-pointer ${!mastered.length ? 'opacity-50' : ''}">
+            <p class="text-sm font-black text-slate-200">🌐 مراجعة شاملة خفيفة</p>
+            <p class="text-xs text-slate-400 mt-1">١٥ كلمة مختلطة من كل المتقنة (${mastered.length})</p>
           </button>
         </div>`;
 
@@ -2534,13 +2668,13 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
               const done = b.matched[item.id];
               const sel = b.selLeft === item.id;
               const bad = b.wrongPair && b.wrongPair.l === item.id;
-              return `<button type="button" data-act="revmatch" data-side="l" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-black ltr-center border transition cursor-pointer ${done ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-60' : bad ? 'bg-rose-100 border-rose-500 text-rose-700' : sel ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${esc(item.text)}</button>`;
+              return `<button type="button" data-act="revmatch" data-side="l" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-black ltr-center border transition cursor-pointer ${done ? 'bg-emerald-950/60 border-emerald-500/60 text-emerald-300 opacity-60' : bad ? 'bg-rose-950/70 border-rose-500 text-rose-300' : sel ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-[#121833] border-[#26315e] text-white'}">${esc(item.text)}</button>`;
             }).join('')}</div>
             <div class="space-y-2">${b.right.map((item) => {
               const done = b.matched[item.id];
               const sel = b.selRight === item.id;
               const bad = b.wrongPair && b.wrongPair.r === item.id;
-              return `<button type="button" data-act="revmatch" data-side="r" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-bold text-center border transition cursor-pointer ${done ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-60' : bad ? 'bg-rose-100 border-rose-500 text-rose-700' : sel ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${esc(item.text)}</button>`;
+              return `<button type="button" data-act="revmatch" data-side="r" data-id="${esc(item.id)}" ${done ? 'disabled' : ''} class="w-full p-3 rounded-xl text-sm font-bold text-center border transition cursor-pointer ${done ? 'bg-emerald-950/60 border-emerald-500/60 text-emerald-300 opacity-60' : bad ? 'bg-rose-950/70 border-rose-500 text-rose-300' : sel ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-[#121833] border-[#26315e] text-white'}">${esc(item.text)}</button>`;
             }).join('')}</div>
           </div>`;
         return;
@@ -2557,7 +2691,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           ${rv.revealed ? `
             <div class="pt-2 space-y-1"><p class="text-2xl font-black text-slate-900 dark:text-white">${esc(w.ar)}</p><p class="text-sm font-bold text-slate-500 ltr-center">${esc(w.en)}</p></div>
             <div class="flex justify-center gap-3 pt-2">
-              <button type="button" data-act="revrecall" data-ok="0" class="px-5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-black cursor-pointer">نسيتها ↺</button>
+              <button type="button" data-act="revrecall" data-ok="0" class="px-5 py-2.5 rounded-xl bg-rose-950/70 hover:bg-rose-900/70 border border-rose-500/50 text-rose-300 text-xs sm:text-sm font-black cursor-pointer">نسيتها ↺</button>
               <button type="button" data-act="revrecall" data-ok="1" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black cursor-pointer">أتذكرها بوضوح ✓</button>
             </div>` : `
             <div><button type="button" data-act="revreveal" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer">👁️ كشف المعنى</button></div>`}
@@ -3114,16 +3248,7 @@ function openPassageItem(kind, itemId) {
     }
 
     function renderPassageControls(kind) {
-      const packs = getAllPacks();
-      const pool = kind === 'listen' ? packs.A : packs.R;
-      const tiers = [
-        { id: 'short', label: 'قصير (٣ أسئلة)', cnt: pool.filter((x) => x.tier === 'short').length },
-        { id: 'medium', label: 'متوسط (٤–٥ أسئلة)', cnt: pool.filter((x) => x.tier === 'medium').length },
-        { id: 'long', label: 'طويل (١٠ أسئلة)', cnt: pool.filter((x) => x.tier === 'long').length }
-      ];
-      $('quiz-subcontrols').innerHTML = `<div class="flex flex-wrap items-center gap-2">
-        ${tiers.map((t) => `<button type="button" data-act="qrtier" data-val="${t.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition ${state.quizPackFilter === t.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${t.label} (${t.cnt})</button>`).join('')}
-      </div>`;
+      $('quiz-subcontrols').innerHTML = '';
     }
 
     function splitStorySentences(text) {
@@ -3132,7 +3257,7 @@ function openPassageItem(kind, itemId) {
     function renderPassageStage(kind) {
       const packs = getAllPacks(), stage = $('quiz-stage'), sub = $('quiz-subcontrols');
       const pool = kind === 'listen' ? packs.A : packs.R;
-      const list = pool.filter((x) => x.tier === state.quizPackFilter);
+      const list = pool.slice();
       if (!ui.quizR) {
         if (sub) sub.classList.remove('hidden');
         stage.classList.remove('pk-open-stage');
@@ -3229,10 +3354,14 @@ function openPassageItem(kind, itemId) {
 
       if (qr.done) {
         window.__pkSyncWeights = null;
-        const pctScore = Math.round((100 * qr.score) / Math.max(1, it.questions.length));
+        const rawPct = Math.round((100 * qr.score) / Math.max(1, it.questions.length));
+        const pctScore = Math.max(0, rawPct - (qr.helperPenalty || 0));
+        const stars = pctScore >= 85 ? '★★★' : (pctScore >= 60 ? '★★☆' : (pctScore >= 35 ? '★☆☆' : '☆☆☆'));
         stage.innerHTML = focusTop + `<div class="text-center space-y-4 py-8">
+          <p class="text-3xl text-amber-400 tracking-widest">${stars}</p>
           <p class="text-4xl font-black text-emerald-400 ltr">${pctScore}%</p>
-          <p class="text-base font-black text-white">أتممت «${esc(it.title_fr)}» بنجاح</p>
+          <p class="text-base font-black text-white">أتممت «${esc(it.title_fr)}»</p>
+          ${qr.helperPenalty ? `<p class="text-xs text-amber-300/80">تم خصم ${qr.helperPenalty}% لاستخدام المساعدة (الترجمة / كشف النص)</p>` : ''}
           <div class="flex justify-center gap-2">
             <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة</button>
             <button type="button" data-act="qrexit" class="px-5 py-2.5 rounded-xl bg-[#191f45] text-slate-200 text-xs font-black cursor-pointer">كل النصوص</button>
@@ -3390,7 +3519,7 @@ function openPassageItem(kind, itemId) {
         ];
         $('practice-cards-grid').innerHTML = cards.map((c) => `
           <button type="button" data-act="propen" data-val="${c.id}" class="pr-card-row cursor-pointer ${c.locked ? 'opacity-85' : ''}">
-            <img src="${c.img}" alt="" loading="lazy" class="pr-card-img" />
+            <img src="${c.img}" alt="" loading="lazy" class="pr-card-img ${c.id === 'listen' ? 'pr-card-img-listen' : ''}" />
             <div class="pr-card-fade" aria-hidden="true"></div>
             <div class="relative z-10 w-full flex items-center justify-between gap-3">
               <h3 class="text-base sm:text-lg font-black text-white truncate text-start">${c.title}</h3>
@@ -3643,11 +3772,57 @@ function openPassageItem(kind, itemId) {
       }
     }
 
+    function openRanksModal() {
+      const lvlInfo = computeLevelInfo(state.xp);
+      const body = $('ranks-modal-body');
+      if (body) {
+        body.innerHTML = `
+          <div class="rounded-2xl p-4 bg-[#121833] border border-[#2a366b] flex items-center gap-4">
+            ${buildRankBadgeSvg(lvlInfo.rank, 'w-16 h-16', false)}
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-base font-black text-white">المستوى ${lvlInfo.level} — ${lvlInfo.rank.name}</p>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black ltr">⚡ ${lvlInfo.totalXp} XP</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">${lvlInfo.toNext > 0 ? `XP المستوى الحالي: <span class="ltr font-black text-indigo-300">${lvlInfo.xpInLevel} / ${lvlInfo.levelSpan}</span> • باقي <span class="ltr font-black text-amber-300">${lvlInfo.toNext} XP</span> للرتبة التالية` : 'وصلت إلى أعلى رتبة أسطورية!'}</p>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mt-2">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${lvlInfo.pct}%;background:linear-gradient(90deg, ${lvlInfo.rank.c1}, ${lvlInfo.rank.c2})"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
+            <span>جميع الرتب والشارات (${lvlInfo.level} / 20 مكتسبة)</span>
+            <span>الرتب القادمة تُفتح تلقائياً مع زيادة XP</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${RANK_TIERS.map((r) => {
+              const earned = r.level <= lvlInfo.level;
+              const isCurr = r.level === lvlInfo.level;
+              const reqCumul = getLevelCumulXp(r.level);
+              const remXp = Math.max(0, reqCumul - lvlInfo.totalXp);
+              return `<div class="rounded-2xl p-3 border flex items-center gap-3 transition ${isCurr ? 'bg-[#171f42] border-amber-400/70 shadow-lg' : (earned ? 'bg-[#111730] border-[#293566]' : 'bg-[#0d1226]/70 border-[#1c2342] opacity-65')}">
+                ${buildRankBadgeSvg(r, 'w-12 h-12', !earned)}
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <p class="text-xs sm:text-sm font-black ${earned ? 'text-white' : 'text-slate-400'} truncate">المستوى ${r.level}: ${r.name}</p>
+                    <span class="text-[10px] font-black shrink-0 px-2 py-0.5 rounded-full ${isCurr ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (earned ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400')}">${isCurr ? 'رتبتك الحالية' : (earned ? '✓ مكتسبة' : '🔒 مقفلة')}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1 ltr">${earned ? `مفتوحة عند ${reqCumul} XP` : `تفتح عند ${reqCumul} XP (باقي ${remXp} XP)`}</p>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      }
+      if ($('ranks-modal')) $('ranks-modal').classList.remove('hidden');
+    }
+    function closeRanksModal() {
+      if ($('ranks-modal')) $('ranks-modal').classList.add('hidden');
+    }
+
     function renderProfileView() {
       const u = ui.authUser;
       const name = state.profileName || (u ? (u.displayName || (u.email ? u.email.split('@')[0] : 'متعلّم الفرنسية')) : 'متعلّم الفرنسية');
       const bio = state.profileBio || 'مستمر في التعلّم';
-      const syncTxt = u ? (ui.lastSyncAt ? '☁️ متزامن' : '☁️ متصل بـ Google') : 'حفظ محلي';
 
       const totalWords = getAllWords().length;
       const totalMastered = Object.keys(state.masteredMap).length;
@@ -3655,8 +3830,8 @@ function openPassageItem(kind, itemId) {
       const sInfo = calculateStreakInfo();
       const lvlInfo = computeLevelInfo(state.xp);
 
-      // Pure Centered Circular Avatar with Vibrant Pulsing Ring (NO banner!)
-      $('profile-hero').className = 'p-4 sm:p-6 flex flex-col items-center text-center space-y-3 bg-transparent border-0 shadow-none';
+      // Pure Centered Circular Avatar with Vibrant Pulsing Ring (Settings gear is at top-left of #view-profile)
+      $('profile-hero').className = 'pt-4 pb-2 px-4 sm:px-6 flex flex-col items-center text-center space-y-3 bg-transparent border-0 shadow-none';
       $('profile-hero').innerHTML = `
         <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
           <div class="avatar-pulse-ring absolute inset-0 rounded-full p-1"></div>
@@ -3667,44 +3842,47 @@ function openPassageItem(kind, itemId) {
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">${esc(name)}</h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-indigo-200/80 font-medium mt-0.5">${esc(bio)}</p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" data-act="opensettings" class="px-3.5 py-1 rounded-full bg-[#171c3d] border border-[#2e3875] text-slate-200 hover:text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button><span class="px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-600 dark:text-amber-300 text-xs font-black ltr">⚡ ${state.xp} XP</span>
-          <span class="px-3 py-1 rounded-full bg-slate-200/70 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-[11px] font-bold text-slate-700 dark:text-slate-200">${esc(syncTxt)}</span>
-          ${u ? `<button type="button" data-act="profsync" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold cursor-pointer">☁️ مزامنة</button>` : `<button type="button" data-act="profsignin" class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-black cursor-pointer">دخول بـ Google</button>`}
         </div>`;
 
+      // Clickable Level & Rank Summary Card -> opens Free Fire-style Ranks & Badges Modal
       $('profile-level-card').innerHTML = `
-        <div class="flex items-center gap-4">
-          ${GOLD_MEDAL_SVG}
+        <button type="button" data-act="openranks" class="w-full text-start flex items-center gap-3.5 sm:gap-4 cursor-pointer group">
+          ${buildRankBadgeSvg(lvlInfo.rank, 'w-14 h-14 sm:w-16 sm:h-16 transition-transform group-hover:scale-105', false)}
           <div class="flex-1 min-w-0 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white">المستوى ${lvlInfo.level} <span class="text-xs font-bold text-indigo-500 dark:text-indigo-300">— ${LEVEL_NAMES[Math.min(LEVEL_NAMES.length - 1, lvlInfo.level - 1)]}</span></p>
-                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${lvlInfo.toNext > 0 ? `باقي <span class="ltr font-black text-amber-500">${lvlInfo.toNext} XP</span> للوصول إلى المستوى ${lvlInfo.level + 1}` : 'وصلت إلى أعلى مستوى!'}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white">المستوى ${lvlInfo.level} <span class="text-xs font-bold" style="color:${lvlInfo.rank.c1}">— ${lvlInfo.rank.name}</span></p>
+                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">${lvlInfo.toNext > 0 ? `باقي <span class="ltr font-black text-amber-500">${lvlInfo.toNext} XP</span> للمستوى ${lvlInfo.level + 1}` : 'وصلت إلى أعلى رتبة!'}</p>
               </div>
-              <span class="text-xs sm:text-sm font-black text-violet-600 dark:text-violet-300 ltr shrink-0">${lvlInfo.xpInLevel} / ${lvlInfo.levelSpan}</span>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-xs sm:text-sm font-black text-violet-600 dark:text-violet-300 ltr">${lvlInfo.xpInLevel} / ${lvlInfo.levelSpan} XP</span>
+                <span class="text-[10px] font-bold text-amber-600 dark:text-amber-300 ltr">المجموع: ${lvlInfo.totalXp} XP</span>
+              </div>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-500" style="width:${lvlInfo.pct}%"></div>
+              <div class="h-full rounded-full transition-all duration-500" style="width:${lvlInfo.pct}%;background:linear-gradient(90deg, ${lvlInfo.rank.c1}, ${lvlInfo.rank.c2})"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-bold text-indigo-500 dark:text-indigo-300/90">
+              <span>🏅 الشارات المكتسبة: ${lvlInfo.level} / 20</span>
+              <span class="group-hover:translate-x-[-2px] transition-transform">عرض كل الشارات والرتب ›</span>
             </div>
           </div>
-        </div>`;
+        </button>`;
 
       const mastPct = totalWords > 0 ? Math.round((totalMastered / totalWords) * 100) : 0;
       const todayPct = Math.min(100, Math.round((todayCount / 20) * 100));
 
       $('profile-rings-grid').innerHTML = `
-        <div class="streak-fire-card bg-white dark:bg-slate-900 rounded-3xl p-3 sm:p-4 border text-center space-y-1.5" style="--fire-glow:${sInfo.season.glow};--fire-glow-soft:${sInfo.season.glowSoft};border-color:${sInfo.season.color}66">
-          ${buildAnimRingSvg(sInfo.seasonPct, sInfo.season.color, `<span class="text-lg sm:text-xl">🔥</span><span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white ltr">${sInfo.streak}</span>`)}
-          <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-white">${sInfo.season.label}</p>
-          <p class="text-[10px] font-bold ltr" style="color:${sInfo.season.color}">${sInfo.streak}/${sInfo.season.days} • 🛡️×${sInfo.shields}</p>
+        <div class="streak-fire-card bg-white dark:bg-[#0e1326] rounded-3xl p-3 sm:p-4 border text-center space-y-1.5" style="--fire-glow:rgba(249,115,22,0.55);--fire-glow-soft:rgba(249,115,22,0.16);border-color:rgba(249,115,22,0.45)">
+          ${buildAnimRingSvg(sInfo.cyclePct, '#f97316', `<span class="text-lg sm:text-xl">🔥</span><span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white ltr">${sInfo.streak}</span>`)}
+          <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-white truncate">${sInfo.cycleTitle ? sInfo.cycleTitle : 'دورة ١٠٠ يوم'}</p>
+          <p class="text-[10px] font-bold ltr text-orange-400">${sInfo.cycleDay}/100 • 🛡️×${sInfo.shields}</p>
         </div>
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-indigo-500/20 text-center space-y-1.5 shadow-sm">
+        <div class="bg-white dark:bg-[#0e1326] rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-[#1f2850] text-center space-y-1.5 shadow-sm">
           ${buildAnimRingSvg(mastPct, '#10b981', `<span class="text-xs sm:text-sm font-black text-emerald-500 ltr">${mastPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${totalMastered}/${totalWords}</span>`)}
           <p class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200">الكلمات المتقنة</p>
         </div>
-        <button id="prog-today-card" type="button" class="bg-white dark:bg-slate-900 hover:border-violet-400 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-indigo-500/20 text-center space-y-1.5 shadow-sm cursor-pointer transition">
+        <button id="prog-today-card" type="button" class="bg-white dark:bg-[#0e1326] hover:border-violet-400 rounded-3xl p-3 sm:p-4 border border-slate-200 dark:border-[#1f2850] text-center space-y-1.5 shadow-sm cursor-pointer transition">
           ${buildAnimRingSvg(todayPct, '#8b5cf6', `<span class="text-xs sm:text-sm font-black text-violet-500 ltr">${todayPct}%</span><span class="text-[10px] font-bold text-slate-400 ltr">${todayCount}/20</span>`)}
           <p class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200">إنجاز اليوم</p>
         </button>`;
@@ -3714,27 +3892,6 @@ function openPassageItem(kind, itemId) {
       const todayBtn = $('prog-today-card');
       if (todayBtn) todayBtn.onclick = openDailyPlanModal;
 
-      const earnedSet = new Set(state.streakSeasonsDone || []);
-      $('profile-seasons-card').innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">🔥 فصول الحماس الدائمة</h3>
-          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">🛡️ درع السماح: ${sInfo.shields}/${sInfo.maxShields}</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          ${STREAK_SEASONS.map((sn) => {
-            const done = earnedSet.has(sn.id);
-            const active = sInfo.season.id === sn.id && !done;
-            return `<div class="rounded-2xl p-3 border transition ${done ? 'bg-slate-800/70' : (active ? 'bg-slate-800/40' : 'bg-slate-50 dark:bg-slate-800/30 opacity-60')}" style="border-color:${done || active ? sn.color + '88' : 'rgba(148,163,184,0.2)'}">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black" style="color:${sn.color}">${sn.label}</span>
-                <span class="text-xs">${done ? '🏅' : (active ? '🔥' : '🔒')}</span>
-              </div>
-              <p class="text-xs font-black text-slate-900 dark:text-white mt-1">${sn.name}</p>
-              <p class="text-[10px] text-slate-500 dark:text-slate-400 ltr mt-0.5">${sn.days} يوم متواصل</p>
-            </div>`;
-          }).join('')}
-        </div>`;
-
       const packs = getAllPacks();
       const pDone = packs.P.filter((t) => state.quizProgress[t.id] && state.quizProgress[t.id].done).length;
       const rDone = packs.R.filter((t) => state.quizProgress[t.id] && state.quizProgress[t.id].done).length;
@@ -3742,30 +3899,35 @@ function openPassageItem(kind, itemId) {
       const wr2Done = state.writing.l2Rounds.filter((r) => r.done).length;
       const dueRev = getSmartDueReviewWords().length;
       const items = [
-        { tab: 'learn', mod: '', bg: 'from-rose-500 to-pink-600', icon: '📚', title: 'التعلّم اليومي', val: `${todayCount} / 20`, sub: 'كلمات اليوم والبطاقات' },
-        { tab: 'practice', mod: 'sec2', bg: 'from-emerald-500 to-teal-600', icon: '🧩', title: 'تكوين الجمل', val: `${pDone} / ${packs.P.length}`, sub: 'اختبار الأنماط والتراكيب' },
-        { tab: 'practice', mod: 'read', bg: 'from-sky-500 to-blue-600', icon: '📖', title: 'القراءة', val: `${rDone} / ${packs.R.length}`, sub: 'نصوص قصيرة ومتوسطة وطويلة' },
-        { tab: 'practice', mod: 'listen', bg: 'from-violet-500 to-purple-600', icon: '🎧', title: 'الاستماع', val: `${aDone} / ${packs.A.length}`, sub: 'استماع مركّز بدون نص' },
-        { tab: 'practice', mod: 'writing', bg: 'from-amber-500 to-orange-600', icon: '✍️', title: 'الكتابة المتدرجة', val: `${wr2Done} جولة`, sub: `المستوى ${state.writing.level} من ٣` },
-        { tab: 'practice', mod: 'review', bg: 'from-indigo-500 to-blue-700', icon: '🔄', title: 'المراجعة الخفيفة', val: `${dueRev} مستحقة`, sub: 'مراجعة ذكية متباعدة' },
+        { tab: 'learn', mod: '', bg: 'from-rose-500 to-pink-600', icon: '📚', title: 'التعلّم اليومي', val: `${todayCount} / 20`, sub: 'كلمات اليوم والبطاقات', pct: todayPct },
+        { tab: 'practice', mod: 'sec2', bg: 'from-emerald-500 to-teal-600', icon: '🧩', title: 'تكوين الجمل', val: `${pDone} / ${packs.P.length}`, sub: 'اختبار الأنماط والتراكيب', pct: packs.P.length ? Math.round((pDone / packs.P.length) * 100) : 0 },
+        { tab: 'practice', mod: 'read', bg: 'from-sky-500 to-blue-600', icon: '📖', title: 'القراءة', val: `${rDone} / ${packs.R.length}`, sub: 'نصوص قصيرة ومتوسطة وطويلة', pct: packs.R.length ? Math.round((rDone / packs.R.length) * 100) : 0 },
+        { tab: 'practice', mod: 'listen', bg: 'from-violet-500 to-purple-600', icon: '🎧', title: 'الاستماع', val: `${aDone} / ${packs.A.length}`, sub: 'استماع مركّز بدون نص', pct: packs.A.length ? Math.round((aDone / packs.A.length) * 100) : 0 },
+        { tab: 'practice', mod: 'writing', bg: 'from-amber-500 to-orange-600', icon: '✍️', title: 'الكتابة المتدرجة', val: `${wr2Done} جولة`, sub: `المستوى ${state.writing.level} من ٣`, pct: Math.min(100, Math.round((state.writing.level / 3) * 100)) },
+        { tab: 'practice', mod: 'review', bg: 'from-indigo-500 to-blue-700', icon: '🔄', title: 'المراجعة الخفيفة', val: `${dueRev} مستحقة`, sub: 'مراجعة ذكية متباعدة', pct: totalMastered ? Math.max(10, Math.min(100, Math.round(((totalMastered - dueRev) / totalMastered) * 100))) : 0 },
       ];
       $('profile-index-grid').innerHTML = items.map((it) => `
-        <button type="button" data-act="jumpmod" data-tab="${it.tab}" data-mod="${it.mod}" class="text-start rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700/70 hover:border-indigo-400 transition cursor-pointer flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${it.bg} text-white flex items-center justify-center text-lg shadow-sm shrink-0">${it.icon}</div>
-            <div class="min-w-0">
-              <p class="text-sm font-black text-slate-900 dark:text-white truncate">${it.title}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${it.sub}</p>
+        <button type="button" data-act="jumpmod" data-tab="${it.tab}" data-mod="${it.mod}" class="text-start rounded-2xl p-3.5 bg-slate-50 dark:bg-[#131a35] hover:bg-indigo-50 dark:hover:bg-[#192247] border border-slate-200 dark:border-[#242e5c] hover:border-indigo-400 transition cursor-pointer flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-3 w-full">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${it.bg} text-white flex items-center justify-center text-lg shadow-sm shrink-0">${it.icon}</div>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-slate-900 dark:text-white truncate">${it.title}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${it.sub}</p>
+              </div>
             </div>
+            <span class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-xs font-black ltr shrink-0">${it.val}</span>
           </div>
-          <span class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-xs font-black ltr shrink-0">${it.val}</span>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800/90 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-l ${it.bg} transition-all duration-500" style="width:${it.pct}%"></div>
+          </div>
         </button>`).join('');
     }
 
     // ---- 3-STEP WORD MASTERY RITUAL ENGINE ----
-    const RITUAL = { word: null, step: 1, traceDone: 0, blindDone: 0, peeked: false, t0: 0, ex: null };
+    const RITUAL = { word: null, step: 1, traceDone: 0, blindDone: 0, peeked: false, exBlind: false, t0: 0, ex: null };
     function normRitual(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
-    
+
     function clearKeyboardOpen() {
       document.body.classList.remove('keyboard-open', 'kbd-open');
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
@@ -3782,6 +3944,7 @@ function openPassageItem(kind, itemId) {
       RITUAL.traceDone = 0;
       RITUAL.blindDone = 0;
       RITUAL.peeked = false;
+      RITUAL.exBlind = false;
       RITUAL.t0 = performance.now();
       RITUAL.ex = exs[Math.floor(Math.random() * exs.length)] || null;
       $('ritual-modal').classList.remove('hidden');
@@ -3803,28 +3966,32 @@ function openPassageItem(kind, itemId) {
             <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 text-xs font-black cursor-pointer">استماع للنطق</button>
           </div>
           <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
-            <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, true)}</div>
+            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, false, false)}</div>
           </div>
           <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-            <span>اكتب الكلمة فوق النص الشفاف مرتين</span>
+            <span>تتبع الكلمة الشفافة مرتين (تحقّق تلقائي)</span>
             <span class="ltr text-violet-400 font-black">${RITUAL.traceDone} / 2</span>
           </div>`;
+        try { playNeuralWordAudio(w.id, w.fr); } catch (_) {}
         const inp = $('ritual-input');
         if (inp) {
           inp.focus();
           inp.oninput = () => {
             if (inp.value.length > w.fr.length) inp.value = inp.value.slice(0, w.fr.length);
             const g = $('ritual-guide');
-            if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, true);
+            if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, false, false);
             if (wrNorm(inp.value) === wrNorm(w.fr)) {
               RITUAL.traceDone++;
-              if (RITUAL.traceDone >= 2) { RITUAL.step = 2; RITUAL.blindDone = 0; }
-              setTimeout(renderRitualStep, 140);
+              if (RITUAL.traceDone >= 2) { RITUAL.step = 2; RITUAL.blindDone = 0; setTimeout(renderRitualStep, 160); }
+              else setTimeout(renderRitualStep, 160);
             }
           };
         }
-      } else if (RITUAL.step === 2) {
+        return;
+      }
+
+      if (RITUAL.step === 2) {
         $('ritual-step-label').textContent = `الخطوة ٢ من ٣ — الاستدعاء الأعمى المتتالي (${RITUAL.blindDone} / 3)`;
         body.innerHTML = `
           <div class="rounded-2xl bg-[#141a38] border border-violet-500/30 p-4 text-center space-y-2">
@@ -3841,9 +4008,10 @@ function openPassageItem(kind, itemId) {
           </div>
           <form id="ritual-blind-form" class="space-y-3">
             <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
-              <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, false)}</div>
+              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+              <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, true, true)}</div>
             </div>
+            <div id="ritual-blind-msg" class="hidden text-center text-xs font-black"></div>
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-black cursor-pointer">تحقّق (${RITUAL.blindDone + 1} / 3)</button>
           </form>`;
         const inp = $('ritual-input');
@@ -3852,16 +4020,9 @@ function openPassageItem(kind, itemId) {
           inp.oninput = () => {
             if (inp.value.length > w.fr.length) inp.value = inp.value.slice(0, w.fr.length);
             const g = $('ritual-guide');
-            if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, false);
-            if (wrNorm(inp.value) === wrNorm(w.fr)) {
-              RITUAL.blindDone++;
-              if (RITUAL.blindDone >= 3) {
-                if (RITUAL.ex) { RITUAL.step = 3; setTimeout(renderRitualStep, 140); }
-                else setTimeout(completeWordRitual, 140);
-              } else {
-                setTimeout(renderRitualStep, 140);
-              }
-            }
+            if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, true, true);
+            const msg = $('ritual-blind-msg');
+            if (msg) msg.classList.add('hidden');
           };
         }
         $('ritual-peek-btn').onclick = () => {
@@ -3872,52 +4033,79 @@ function openPassageItem(kind, itemId) {
         $('ritual-blind-form').onsubmit = (e) => {
           e.preventDefault();
           if (!inp) return;
+          const msg = $('ritual-blind-msg');
           if (wrNorm(inp.value) === wrNorm(w.fr)) {
+            if (msg) { msg.textContent = '✓ إجابة صحيحة!'; msg.className = 'text-center text-xs font-black text-emerald-400'; }
             RITUAL.blindDone++;
             if (RITUAL.blindDone >= 3) {
-              if (RITUAL.ex) { RITUAL.step = 3; renderRitualStep(); }
-              else completeWordRitual();
+              if (RITUAL.ex) { RITUAL.step = 3; setTimeout(renderRitualStep, 220); }
+              else setTimeout(completeWordRitual, 220);
             } else {
-              renderRitualStep();
+              setTimeout(renderRitualStep, 220);
             }
           } else {
-            RITUAL.blindDone = 0;
-            showToast('حاول مجدداً — الكلمة غير مطابقة', 'error');
-            inp.value = '';
-            const g = $('ritual-guide'); if (g) g.innerHTML = wrTraceOverlayHtml('', w.fr, false);
+            const g = $('ritual-guide');
+            if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, true, false);
+            if (msg) { msg.textContent = 'ليست مطابقة بعد — صحّح الخطأ وأعد التحقق'; msg.className = 'text-center text-xs font-black text-rose-400'; }
             inp.focus();
           }
         };
-      } else if (RITUAL.step === 3) {
-        const ex = RITUAL.ex;
-        const exIdx = Math.max(0, (w.examples || []).indexOf(ex));
-        $('ritual-step-label').textContent = 'الخطوة ٣ من ٣ — تثبيت جملة السياق';
-        body.innerHTML = `
-          <div class="rounded-2xl bg-[#141a38] border border-emerald-500/30 p-4 space-y-2 text-center">
-            <p class="text-xs font-bold text-emerald-400">اكتب الجملة التالية لتثبيت الكلمة في سياقها:</p>
-            <p class="text-sm font-bold text-slate-200">${esc(ex.ar)}</p>
-            <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${exIdx}" class="px-4 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black cursor-pointer">استماع للجملة</button>
+        return;
+      }
+
+      const ex = RITUAL.ex;
+      if (!ex) { completeWordRitual(); return; }
+      const exIdx = (w.examples || []).findIndex((e) => e.fr === ex.fr);
+      const isExBlind = Boolean(RITUAL.exBlind);
+      $('ritual-step-label').textContent = 'الخطوة ٣ من ٣ — جملة السياق';
+      body.innerHTML = `
+        <div class="rounded-2xl bg-[#141a38] border border-emerald-500/30 p-4 text-center space-y-2">
+          <p class="text-sm font-black text-white">${esc(ex.ar)}</p>
+          ${ex.en ? `<p class="text-xs text-slate-400 ltr">${esc(ex.en)}</p>` : ''}
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button id="ritual-ex-speak" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-black cursor-pointer">استماع للجملة</button>
+            <button id="ritual-ex-mode-btn" type="button" class="px-3.5 py-1.5 rounded-xl ${isExBlind ? 'bg-violet-600 text-white' : 'bg-[#1d254d] text-slate-300'} text-xs font-black cursor-pointer">${isExBlind ? '👁️ إظهار الجملة الشفافة' : '🔒 إخفاء الجملة (استدعاء من الذاكرة)'}</button>
           </div>
-          <div class="wr-canvas" onclick="var i=document.getElementById('ritual-sent-input');if(i)i.focus();">
-            <input id="ritual-sent-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length + 12}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
-            <div id="ritual-sent-guide" class="ltr text-lg sm:text-xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2 gap-y-1.5 select-none pointer-events-none">${wrTraceOverlayHtml('', ex.fr, true)}</div>
+        </div>
+        <form id="ritual-ex-form" class="space-y-3">
+          <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
+            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <div id="ritual-guide" class="ltr text-xl sm:text-2xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', ex.fr, isExBlind, isExBlind)}</div>
           </div>
-          <button id="ritual-sent-skip" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">أكملت كتابتها — تحقّق</button>`;
-        const ta = $('ritual-sent-input');
-        if (ta) {
-          ta.focus();
-          ta.oninput = () => {
-            if (ta.value.length > ex.fr.length) ta.value = ta.value.slice(0, ex.fr.length);
-            const g = $('ritual-sent-guide');
-            if (g) g.innerHTML = wrTraceOverlayHtml(ta.value, ex.fr, true);
-            if (wrNorm(ta.value) === wrNorm(ex.fr)) setTimeout(completeWordRitual, 150);
-          };
-        }
-        $('ritual-sent-skip').onclick = () => {
-          if (ta && wrNorm(ta.value) === wrNorm(ex.fr)) completeWordRitual();
-          else showToast('أكمل كتابة الجملة بدقة أولاً', 'error');
+          <div id="ritual-ex-msg" class="hidden text-center text-xs font-black"></div>
+          ${isExBlind ? `<button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 text-white text-sm font-black cursor-pointer">تحقّق وإتمام الإتقان ✓</button>` : `<p class="text-center text-[11px] font-bold text-slate-400">اكتب الجملة فوق النص الشفاف للإتمام تلقائياً</p>`}
+        </form>`;
+      const speakExFn = () => { if (exIdx >= 0) playNeuralExampleAudio(w.id, exIdx, ex.fr); else playNeuralByText(ex.fr, 'fr-FR'); };
+      $('ritual-ex-speak').onclick = speakExFn;
+      $('ritual-ex-mode-btn').onclick = () => { RITUAL.exBlind = !RITUAL.exBlind; renderRitualStep(); };
+      speakExFn();
+      const inp = $('ritual-input');
+      if (inp) {
+        inp.focus();
+        inp.oninput = () => {
+          if (inp.value.length > ex.fr.length) inp.value = inp.value.slice(0, ex.fr.length);
+          const g = $('ritual-guide');
+          if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, ex.fr, isExBlind, isExBlind);
+          const msg = $('ritual-ex-msg');
+          if (msg) msg.classList.add('hidden');
+          if (!isExBlind && wrNorm(inp.value) === wrNorm(ex.fr)) {
+            setTimeout(completeWordRitual, 180);
+          }
         };
       }
+      $('ritual-ex-form').onsubmit = (e) => {
+        e.preventDefault();
+        if (!inp) return;
+        const msg = $('ritual-ex-msg');
+        if (wrNorm(inp.value) === wrNorm(ex.fr)) {
+          completeWordRitual();
+        } else {
+          const g = $('ritual-guide');
+          if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, ex.fr, isExBlind, false);
+          if (msg) { msg.textContent = 'الجملة غير مطابقة بعد — راجع الحروف وحاول مجدداً'; msg.className = 'text-center text-xs font-black text-rose-400'; }
+          inp.focus();
+        }
+      };
     }
     function completeWordRitual() { clearKeyboardOpen();
       const w = RITUAL.word;
@@ -4328,7 +4516,7 @@ function openPassageItem(kind, itemId) {
       const diff = bw.length - aw.length;
       return out + (diff > 0 ? ` <span class="text-xs text-amber-600 font-bold">(ينقص ${diff} كلمة)</span>` : '');
     }
-    function wrTraceOverlayHtml(typed, target, blind) {
+    function wrTraceOverlayHtml(typed, target, blind, noHint) {
       const tRaw = String(typed || '');
       const bRaw = String(target || '');
       const curPos = Math.min(tRaw.length, bRaw.length);
@@ -4339,7 +4527,7 @@ function openPassageItem(kind, itemId) {
           const isCaret = (i === curPos);
           const hasTyped = i < tRaw.length;
           const ok = hasTyped && tRaw[i] === ' ';
-          const cls = hasTyped ? (ok ? 'is-ok' : 'is-bad') : 'is-ghost';
+          const cls = hasTyped ? (noHint ? 'is-typed' : (ok ? 'is-ok' : 'is-bad')) : 'is-ghost';
           out += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}" style="width:0.45em">&nbsp;</span>`;
           i++;
           continue;
@@ -4355,8 +4543,8 @@ function openPassageItem(kind, itemId) {
           let disp = blind ? '_' : ch;
           if (k < tRaw.length) {
             const ok = wrNorm(tRaw[k]) === wrNorm(ch);
-            cls = ok ? 'is-ok' : 'is-bad';
-            disp = ok ? ch : tRaw[k];
+            cls = noHint ? 'is-typed' : (ok ? 'is-ok' : 'is-bad');
+            disp = tRaw[k] === ' ' ? (blind ? '_' : ch) : tRaw[k];
           }
           out += `<span class="wr-ch ${cls}${isCaret ? ' is-caret' : ''}">${esc(disp)}</span>`;
         }
@@ -5313,7 +5501,7 @@ function openPassageItem(kind, itemId) {
         }
         case 'qrtier': state.quizPackFilter = el.dataset.val; ui.quizR = null; saveState(); renderPracticeView(); break;
         case 'qropen': openPassageItem(el.dataset.kind, id); syncModHero(el.dataset.kind, Boolean(ui.quizR)); break;
-        case 'qrrevealq': if (ui.quizR && !ui.quizR.revealedQ) { ui.quizR.revealedQ = true; state.xp = Math.max(0, state.xp - 2); saveState(); updateHeaderAndMetrics(); renderPracticeView(); } break;
+        case 'qrrevealq': if (ui.quizR && !ui.quizR.revealedQ) { ui.quizR.revealedQ = true; ui.quizR.helperPenalty = (ui.quizR.helperPenalty || 0) + 10; state.xp = Math.max(0, state.xp - 2); saveState(); updateHeaderAndMetrics(); renderPracticeView(); } break;
         case 'setavatar': state.avatar = el.dataset.val; saveState(); renderProfileView(); break;
         case 'profsignin': if (typeof window.dftSignIn === 'function') window.dftSignIn(); break;
         case 'profsignout': if (typeof window.dftSignOut === 'function') window.dftSignOut(); break;
@@ -5340,6 +5528,8 @@ function openPassageItem(kind, itemId) {
           break;
         }
         case 'opensettings': renderSettingsProfileControls(); $('settings-modal').classList.remove('hidden'); break;
+        case 'openranks': openRanksModal(); break;
+        case 'closeranks': closeRanksModal(); break;
         case 'setav': state.avatar = el.dataset.val; saveState(); applyLiveBackground(); renderSettingsProfileControls(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); break;
         case 'setappbg': state.appBg = el.dataset.val; saveState(); applyLiveBackground(); renderSettingsProfileControls(); break;
         case 'startritual': startWordRitual(el.dataset.id); break;
@@ -5517,7 +5707,11 @@ function openPassageItem(kind, itemId) {
           recordWordReview(wid, ok);
           if (ok) ui.rev.okIds.push(wid); else ui.rev.badIds.push(wid);
           renderPracticeView();
-          setTimeout(() => { if (ui.rev) { ui.rev.idx++; prepareChoiceQuestion(); renderPracticeView(); } }, 650);
+        } break;
+        case 'revnext': if (ui.rev) {
+          ui.rev.idx++;
+          prepareChoiceQuestion();
+          renderPracticeView();
         } break;
         case 'revmatch': if (ui.rev && ui.rev.matchBatch) {
           const b = ui.rev.matchBatch, side = el.dataset.side, mid = el.dataset.id;
