@@ -418,7 +418,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 34%, rgba(0,0,0,0.22) 68%, rgba(0,0,0,0) 94%);
   }
   #practice-cards-grid .pr-card-fade {
-    background: linear-gradient(90deg, rgba(12,16,32,0.04) 0%, rgba(12,16,32,0.42) 38%, rgba(12,16,32,0.92) 70%, #05070e 88%) !important;
+    background: linear-gradient(90deg, rgba(12,16,32,0.04) 0%, rgba(12,16,32,0.42) 38%, rgba(12,16,32,0.92) 70%, #0c1020 88%) !important;
   }
 
   /* Zero top gap above hero images (matches <main> py-4=1rem / sm:py-6=1.5rem) */
@@ -601,37 +601,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   #view-writing .text-slate-500, #view-writing .text-slate-600,
   #practice-review-box .text-slate-500, #practice-review-box .text-slate-600 {
     color: #94a3b8 !important;
-  }
-</style>
-
-<style id="v40-ritual-finish">
-  /* Focused mastery sheet: dark isolation, safe-area spacing and reliable touch target. */
-  #ritual-modal { background: rgba(2,5,14,.82) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  #ritual-modal > div { background: rgba(9,14,31,.98) !important; border: 1px solid rgba(91,105,165,.34) !important; box-shadow: 0 24px 80px rgba(0,0,0,.58) !important; max-height: min(92dvh, 900px) !important; padding-bottom: env(safe-area-inset-bottom); }
-  #ritual-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  #ritual-body .wr-canvas { min-height: 76px; padding: 1.45rem 1rem; touch-action: manipulation; }
-  #ritual-body .wr-hidden-input { min-height: 76px; font-size: 16px !important; }
-  #ritual-body button, #ritual-close-btn { min-height: 42px; touch-action: manipulation; }
-  #ritual-body .ltr { overflow-wrap: anywhere; }
-  @media (max-width: 640px) { #ritual-modal { align-items: flex-end !important; } #ritual-modal > div { width: 100% !important; max-height: 90dvh !important; border-radius: 1.4rem 1.4rem 0 0 !important; } }
-</style>
-
-<style id="v40-test-round-finish">
-  /* Test sessions: stable full-screen focus, safe-area support and readable controls. */
-  body.pr-focus-active { min-height: 100dvh; overscroll-behavior-y: contain; }
-  body.pr-focus-active #practice-module-wrap { min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
-  body.pr-focus-active #quiz-stage { overscroll-behavior: contain; }
-  body.pr-focus-active .pr-round-progress { gap: 5px; padding-inline: 1px; }
-  body.pr-focus-active .pr-round-progress > span { min-height: 4px; }
-  body.pr-focus-active #quiz-stage button { -webkit-tap-highlight-color: transparent; }
-  body.pr-focus-active #quiz-stage button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
-  body.pr-focus-active .pr-quiz-top > button[data-act="prback"] { min-height: 42px; }
-  @media (max-width: 639px) {
-    body.pr-focus-active .pr-quiz-split { min-height: calc(100dvh - env(safe-area-inset-top, 0px)); }
-    body.pr-focus-active .pr-quiz-bottom-sheet { padding-bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px)); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pr-round-progress > span { transition: none !important; }
   }
 </style>
 </head>
@@ -1444,7 +1413,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
             id: w.id, n: 0, number: '+', family: 'custom', group: GROUP_BY_ID.has(w.group) ? w.group : 'custom',
             fr: w.fr, en: w.en, ar: w.ar, ipa: w.ipa || '', pr: w.pr || '', liaison: null, pos: w.pos || 'مخصصة', note: w.note || '',
             lemma: DFT_CORE.lemmaOf(w.fr), verb: /^to\s/i.test(w.en),
-            examples: Array.isArray(w.examples) ? w.examples.filter((x) => x && x.fr).map((x) => ({ fr: String(x.fr), en: String(x.en || ''), ar: String(x.ar || '') })) : []
+            examples: Array.isArray(w.examples) ? w.examples.filter((x) => x && x.fr).slice(0, 3).map((x) => ({ fr: String(x.fr), en: String(x.en || ''), ar: String(x.ar || '') })) : []
           }))
         : [];
       s.writing = sanitizeWriting(raw.writing);
@@ -1909,43 +1878,29 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       if (!sentence) return '';
       const raw = String(targetFr || '').replace(/\([^)]*\)/g, '').trim();
       if (!raw) return esc(sentence);
-      const normA = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
-      const forms = new Set();
-      const add = (v) => { const n = normA(v); if (n.length >= 2) forms.add(n); };
-      raw.split(/[\s/]+/).forEach((part) => {
-        const clean = part.replace(/[^A-Za-zÀ-ÿ'’]/g, '');
-        if (!clean) return;
-        add(clean);
+      const normA = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const stems = new Set();
+      raw.split(/[\s/]+/).forEach((p) => {
+        const clean = p.replace(/[^A-Za-zÀ-ÿ]/g, '');
+        if (clean.length < 2) return;
         const n = normA(clean);
-        // Infinitive and regular conjugation families. Match whole tokens only;
-        // this avoids highlighting unrelated words that merely share a prefix.
-        let root = '', endings = [];
-        if (n.endsWith('er') && n.length >= 5) {
-          root = n.slice(0, -2);
-          endings = ['e','es','ons','ez','ent','ais','ait','ions','iez','aient','ai','as','a','âmes','âtes','èrent','é','ée','és','ées','ant'];
-        } else if (n.endsWith('ir') && n.length >= 5) {
-          root = n.slice(0, -2);
-          endings = ['is','it','issons','issez','issent','issais','issait','issions','issiez','issaient','i','ie','ies','is','issant'];
-        } else if (n.endsWith('re') && n.length >= 5) {
-          root = n.slice(0, -2);
-          endings = ['s','', 'ons','ez','ent','ais','ait','ions','iez','aient','u','ue','us','ues','ant'];
-        } else if (n.endsWith('oir') && n.length >= 6) {
-          root = n.slice(0, -3);
-          endings = ['ois','oit','oyons','oyez','oivent','oyais','oyait','oyions','oyiez','oyaient','u','ue','us','ues','oyant'];
+        stems.add(n);
+        if (n.length >= 5 && /(er|ir|re|oir)$/.test(n)) {
+          const base = n.replace(/(er|ir|re|oir)$/, '');
+          if (base.length >= 3) stems.add(base);
         }
-        if (root.length >= 3) endings.forEach((ending) => add(root + ending));
-        // Common noun/adjective gender and plural variants.
-        if (n.length >= 4) {
-          if (n.endsWith('e')) { add(n + 's'); add(n + 'es'); }
-          else { add(n + 's'); add(n + 'x'); add(n + 'e'); add(n + 'es'); }
-        }
+        if (n.length >= 4 && /[sx]$/.test(n)) stems.add(n.slice(0, -1));
       });
-      const tokens = String(sentence).split(/([A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?)/);
-      return tokens.map((tok) => {
-        if (!/^[A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?$/.test(tok)) return esc(tok);
-        return forms.has(normA(tok))
-          ? '<span class="text-violet-400 font-black">' + esc(tok) + '</span>'
-          : esc(tok);
+      if (!stems.size) return esc(sentence);
+      return sentence.split(/([A-Za-zÀ-ÿ]+)/).map((tok) => {
+        if (!/^[A-Za-zÀ-ÿ]+$/.test(tok)) return esc(tok);
+        const nt = normA(tok);
+        for (const st of stems) {
+          if (nt === st || (st.length >= 4 && nt.startsWith(st) && nt.length <= st.length + 6)) {
+            return '<span class="text-violet-400 font-black">' + esc(tok) + '</span>';
+          }
+        }
+        return esc(tok);
       }).join('');
     }
 
@@ -2109,7 +2064,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           clearTimeout(safetyTimer);
           resolve();
         };
-        const safetyTimer = setTimeout(done, 45000);
+        const safetyTimer = setTimeout(done, 16000);
         const tryPlay = async () => {
           if (path && !_missingAudioPaths.has(path)) {
             try {
@@ -2148,6 +2103,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
               u.onend = () => done();
               u.onerror = () => done();
               window.speechSynthesis.speak(u);
+              setTimeout(done, Math.min(9000, Math.max(1800, String(fallbackTxt || '').length * 85)));
               return;
             } catch (_) {}
           }
@@ -2178,16 +2134,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     }
 
     function getArWordList(scope) {
-      let list;
-      if (scope === 'all') list = getAllWords();
-      else if (scope === 'mastered') list = getAllWords().filter((w) => Boolean(state.masteredMap[w.id]));
-      else if (scope === 'unmastered') list = getAllWords().filter((w) => !state.masteredMap[w.id]);
-      else if (scope && scope.startsWith('topic:')) {
+      if (scope === 'all') return getAllWords();
+      if (scope === 'mastered') return getAllWords().filter((w) => Boolean(state.masteredMap[w.id]));
+      if (scope === 'unmastered') return getAllWords().filter((w) => !state.masteredMap[w.id]);
+      if (scope && scope.startsWith('topic:')) {
         const tid = scope.slice(6);
-        list = getAllWords().filter((w) => getWordTopic(w) === tid);
-      } else list = getFilteredWords();
-      // Ignore incomplete records that cannot produce a meaningful French audio item.
-      return list.filter((w) => w && w.id != null && typeof w.fr === 'string' && w.fr.trim().length > 0);
+        return getAllWords().filter((w) => getWordTopic(w) === tid);
+      }
+      return getFilteredWords();
     }
 
     async function readSingleCardSequence(w, cfg, token) {
@@ -2266,21 +2220,13 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     async function startAudioReader(startWordId) {
       const cfg = getArCfg();
       let list = getArWordList(cfg.scope);
-      // Never silently widen a deliberately selected scope: an empty filter
-      // should not unexpectedly start reading the entire vocabulary.
-      if (startWordId) {
-        const selected = getWordById(startWordId);
-        if (selected && selected.id != null && typeof selected.fr === 'string' && selected.fr.trim()) {
-          const at = list.findIndex((x) => x.id === startWordId);
-          if (at >= 0) list = list.slice(at);
-          else list = [selected, ...list];
-        }
-      }
-      if (!list.length) {
-        showToast('لا توجد كلمات ضمن النطاق المحدد.', 'info');
-        return;
-      }
+      if (!list.length) list = getAllWords();
+      if (!list.length) return;
       let idx = startWordId ? list.findIndex((x) => x.id === startWordId) : 0;
+      if (idx < 0 && startWordId) {
+        const w0 = getWordById(startWordId);
+        if (w0) { list = getAllWords(); idx = list.findIndex((x) => x.id === startWordId); }
+      }
       if (idx < 0) idx = 0;
 
       stopAudioReader();
@@ -3393,13 +3339,11 @@ function openPassageItem(kind, itemId) {
       }).join('');
     }
     function renderSegBar(total, current) {
-      // One segment per actual round, including tests longer than the old 24-segment cap.
-      const n = Math.max(1, Math.min(100, Number(total) || 1));
-      const cur = Math.max(0, Math.min(n, Number(current) || 0));
-      let out = `<div class="pr-round-progress flex items-center gap-1.5 w-full" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${cur}">`;
+      const n = Math.max(1, Math.min(24, Number(total) || 1));
+      const cur = Math.max(0, Number(current) || 0);
+      let out = '<div class="flex items-center gap-1.5 w-full">';
       for (let i = 0; i < n; i++) {
-        const doneOrCurrent = i <= cur;
-        out += `<span aria-hidden="true" class="h-1.5 min-w-0 flex-1 rounded-full transition-colors duration-200 ${doneOrCurrent ? 'bg-violet-400' : 'bg-[#1b2240]'}"></span>`;
+        out += `<span class="h-1 flex-1 rounded-full transition-colors ${i <= cur ? 'bg-violet-400' : 'bg-[#1b2240]'}"></span>`;
       }
       return out + '</div>';
     }
@@ -3859,7 +3803,7 @@ function openPassageItem(kind, itemId) {
             <button type="button" data-act="speakfr" data-id="${esc(w.id)}" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 text-xs font-black cursor-pointer">استماع للنطق</button>
           </div>
           <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
             <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, true)}</div>
           </div>
           <div class="flex items-center justify-between text-xs font-bold text-slate-400">
@@ -3897,7 +3841,7 @@ function openPassageItem(kind, itemId) {
           </div>
           <form id="ritual-blind-form" class="space-y-3">
             <div class="wr-canvas" onclick="var i=document.getElementById('ritual-input');if(i)i.focus();">
-              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+              <input id="ritual-input" type="text" lang="fr" dir="ltr" maxlength="${w.fr.length + 8}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
               <div id="ritual-guide" class="ltr text-2xl sm:text-3xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2.5 gap-y-2 select-none pointer-events-none">${wrTraceOverlayHtml('', w.fr, false)}</div>
             </div>
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-black cursor-pointer">تحقّق (${RITUAL.blindDone + 1} / 3)</button>
@@ -3909,8 +3853,15 @@ function openPassageItem(kind, itemId) {
             if (inp.value.length > w.fr.length) inp.value = inp.value.slice(0, w.fr.length);
             const g = $('ritual-guide');
             if (g) g.innerHTML = wrTraceOverlayHtml(inp.value, w.fr, false);
-            // Step 2 is submitted explicitly. Do not count here as well as in
-            // the form handler, otherwise one correct entry can be counted twice.
+            if (wrNorm(inp.value) === wrNorm(w.fr)) {
+              RITUAL.blindDone++;
+              if (RITUAL.blindDone >= 3) {
+                if (RITUAL.ex) { RITUAL.step = 3; setTimeout(renderRitualStep, 140); }
+                else setTimeout(completeWordRitual, 140);
+              } else {
+                setTimeout(renderRitualStep, 140);
+              }
+            }
           };
         }
         $('ritual-peek-btn').onclick = () => {
@@ -3920,7 +3871,6 @@ function openPassageItem(kind, itemId) {
         };
         $('ritual-blind-form').onsubmit = (e) => {
           e.preventDefault();
-          if (inp && inp.isComposing) return;
           if (!inp) return;
           if (wrNorm(inp.value) === wrNorm(w.fr)) {
             RITUAL.blindDone++;
@@ -3949,7 +3899,7 @@ function openPassageItem(kind, itemId) {
             <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${exIdx}" class="px-4 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black cursor-pointer">استماع للجملة</button>
           </div>
           <div class="wr-canvas" onclick="var i=document.getElementById('ritual-sent-input');if(i)i.focus();">
-            <input id="ritual-sent-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
+            <input id="ritual-sent-input" type="text" lang="fr" dir="ltr" maxlength="${ex.fr.length + 12}" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="wr-hidden-input" />
             <div id="ritual-sent-guide" class="ltr text-lg sm:text-xl font-extrabold leading-relaxed flex flex-wrap justify-center gap-x-2 gap-y-1.5 select-none pointer-events-none">${wrTraceOverlayHtml('', ex.fr, true)}</div>
           </div>
           <button id="ritual-sent-skip" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">أكملت كتابتها — تحقّق</button>`;
@@ -5647,8 +5597,8 @@ function openPassageItem(kind, itemId) {
     $('axis-picker-close').onclick = () => $('axis-picker-modal').classList.add('hidden');
     $('axis-picker-modal').onclick = (e) => { if (e.target === $('axis-picker-modal')) $('axis-picker-modal').classList.add('hidden'); };
     $('axis-picker-search').oninput = (e) => { AXIS_PICKER.query = e.target.value; renderAxisPickerList(); };
-    $('ritual-close-btn').onclick = () => { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); if (typeof _arRun !== 'undefined' && _arRun.active) stopAudioReader(); };
-    $('ritual-modal').onclick = (e) => { if (e.target === $('ritual-modal')) { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); if (typeof _arRun !== 'undefined' && _arRun.active) stopAudioReader(); } };
+    $('ritual-close-btn').onclick = () => { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); };
+    $('ritual-modal').onclick = (e) => { if (e.target === $('ritual-modal')) { $('ritual-modal').classList.add('hidden'); RITUAL.word = null; clearKeyboardOpen(); } };
     if ($('set-prof-name')) $('set-prof-name').oninput = (e) => { state.profileName = e.target.value.trim().slice(0, 40); saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
     if ($('set-prof-bio')) $('set-prof-bio').oninput = (e) => { state.profileBio = e.target.value.trim().slice(0, 60) || 'مستمر في التعلّم'; saveState(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); };
     if ($('set-avatar-upload')) $('set-avatar-upload').onchange = (e) => {
@@ -5854,129 +5804,6 @@ function openPassageItem(kind, itemId) {
       <button type="button" data-act="stopaudioreader" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black cursor-pointer">إيقاف</button>
     </div>
   </div>
-
-
-<!-- V40 visual consistency and navigation patch -->
-<style id="v40-unified-ui">
-:root{color-scheme:dark}
-html,body{background:#05070e!important;background-color:#05070e!important;min-height:100%}
-body{color:#f8fafc!important}
-body:not(.profile-mode),body:not(.profile-mode) #app-bg{background-color:#05070e!important}
-body:not(.profile-mode) main{background:transparent!important}
-/* Header visibility is controlled by syncHeaderVisibility(): word list only. */
-#app-header{transition:opacity .18s ease}
-#app-header.hidden{display:none!important}
-/* Profile keeps its own layout, but all its surfaces remain consistently dark. */
-#view-profile{background:transparent!important;color:#f8fafc!important}
-#view-profile .bg-white,#view-profile [class*="bg-slate-50"],#view-profile [class*="dark:bg-slate-900"],#view-profile [class*="dark:bg-slate-800"]{background:#101522!important;color:#f8fafc!important;border-color:#273248!important}
-#view-profile #profile-hero{background:transparent!important;border:0!important;box-shadow:none!important}
-#view-profile #profile-hero [data-act="opensettings"]{min-height:40px;padding:.55rem 1rem!important;border:1px solid #39466c!important;background:#171f38!important;color:#e7eaff!important}
-#view-profile #profile-hero [data-act="opensettings"]:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
-#view-profile [class*="text-slate-900"],#view-profile [class*="dark:text-white"]{color:#f8fafc!important}
-#view-profile [class*="text-slate-500"],#view-profile [class*="text-slate-600"]{color:#aab4c5!important}
-/* Dialogs, cards and practice stages keep the dark visual system in either theme. */
-#settings-modal,#audio-reader-modal,#audio-reader-modal .sheet-anim,#ritual-modal>div{background:#0b1022!important;color:#f8fafc!important;border-color:#27345c!important}
-#practice-hub,#practice-module-wrap,#quiz-stage,#quiz-subcontrols,#practice-review-box{color:#f8fafc}
-#mobile-bottom-nav{background:rgba(8,11,20,.97)!important;border-color:#202a3d!important}
-#mobile-bottom-nav .bottom-tab{color:#dbe4f5!important}
-/* Active test is a distraction-free full-height stage. */
-body.pr-focus-active #mobile-bottom-nav{display:none!important}
-body.pr-focus-active main{padding-bottom:1rem!important}
-/* Keep the floating reader controls above the safe-area and keyboard. */
-#audio-reader-bar{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))!important}
-body.keyboard-open #audio-reader-bar{bottom:1rem!important}
-@media(max-width:639px){#view-profile .rounded-3xl{border-radius:1.25rem}}
-</style>
-
-<style id="v40-practice-polish">
-/* Training hub: let its artwork carry the card, with concise section labels. */
-.pr-hero-wrap{min-height:220px;padding-bottom:1.1rem}
-.pr-hero-img{object-position:center center;filter:brightness(.82) saturate(.98)}
-.pr-hero-scrim{background:linear-gradient(90deg,rgba(5,7,14,.08) 0%,rgba(5,7,14,.18) 45%,rgba(5,7,14,.62) 100%),linear-gradient(180deg,rgba(5,7,14,.04) 0%,rgba(5,7,14,.08) 48%,#05070e 100%)}
-.pr-hero-wrap .relative.z-10 > div:first-child,.pr-hero-wrap .relative.z-10 > .w-8{display:none!important}
-.pr-hero-wrap .relative.z-10 p{display:none!important}
-.pr-hero-wrap .relative.z-10 h2{font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.025em}
-#practice-cards-grid .pr-card-row{height:104px;min-height:104px;border-radius:1.45rem;background:#0b1020;border-color:rgba(115,132,190,.22);touch-action:manipulation}
-#practice-cards-grid .pr-card-row:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
-#practice-cards-grid .pr-card-img{transition:opacity .45s ease,transform .6s ease}
-#practice-cards-grid .pr-card-row:active .pr-card-img{transform:scale(1.025)}
-#practice-cards-grid .pr-card-img{width:100%;left:0;right:0;object-position:center;filter:brightness(.78) saturate(.94);transition:transform .45s ease,filter .45s ease}
-#practice-cards-grid .pr-card-row:active .pr-card-img{transform:scale(1.025)}
-#practice-cards-grid .pr-card-fade{background:linear-gradient(90deg,rgba(5,7,14,.02) 0%,rgba(5,7,14,.12) 35%,rgba(5,7,14,.78) 76%,#05070e 100%),linear-gradient(0deg,rgba(5,7,14,.18),transparent 55%)}
-#pr-mod-hero{position:relative;overflow:hidden;min-height:190px;background:#05070e}
-#pr-mod-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.62) saturate(.9)}
-#pr-mod-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,14,.08) 0%,rgba(5,7,14,.24) 38%,#05070e 100%)}
-#practice-module-wrap #practice-quiz-box{gap:1rem}
-#practice-quiz-box #quiz-subcontrols{background:#0b1020!important;border-color:#202b48!important}
-#practice-quiz-box #quiz-stage{background:#0b1020!important;border-color:#202b48!important;min-height:44vh}
-body.pr-focus-active #practice-module-wrap{min-height:calc(100dvh - 2rem)}
-body.pr-focus-active #practice-quiz-box #quiz-stage{min-height:calc(100dvh - 9rem);border:0!important;border-radius:0!important;box-shadow:none!important;padding:1.1rem!important}
-@media(min-width:640px){#practice-cards-grid .pr-card-row{height:116px}}
-@media(prefers-reduced-motion:reduce){#practice-cards-grid .pr-card-img{transition:none}}
-</style>
-
-
-<style id="v40-example-and-input-precision">
-  /* Examples stay complete instead of being clipped by inherited layout rules. */
-  .word-card-v21 .wc-ex-box p.ltr {
-    display: block !important; max-height: none !important; height: auto !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    overflow-wrap: anywhere;
-    word-break: normal;
-    line-height: 1.65;
-  }
-  /* Exact target lengths: no hidden extra characters in mastery inputs. */
-  #ritual-body input[maxlength], #view-writing input[maxlength] {
-    max-width: 100%;
-    min-width: 0;
-  }
-  #ritual-body .wr-canvas, #view-writing .wr-canvas {
-    overflow: hidden;
-    border-radius: 1.1rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .view-anim, .pr-card-row, .pr-card-img, #mobile-bottom-nav, .sub-tab-pill {
-      animation: none !important; transition: none !important;
-    }
-  }
-</style>
-
-
-<style id="v40-layout-finish">
-/* Final responsive pass: clearer hierarchy, larger training artwork and safer test focus. */
-#practice-cards-grid .pr-card-row{
-  position:relative; isolation:isolate; min-height:126px; height:126px;
-  display:flex; align-items:center; overflow:hidden; padding:0 1.15rem;
-  border:1px solid rgba(115,132,190,.24); box-shadow:0 10px 28px rgba(0,0,0,.18);
-}
-#practice-cards-grid .pr-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;}
-#practice-cards-grid .pr-card-fade{position:absolute;inset:0;pointer-events:none;}
-#practice-cards-grid .pr-card-row h3{max-width:76%;white-space:normal;line-height:1.35;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8);}
-#pr-mod-hero{border-radius:1.4rem 1.4rem 0 0;}
-#pr-mod-hero img{transition:opacity .65s ease,filter .65s ease;}
-#practice-module-title{font-size:clamp(1.5rem,4vw,2rem);line-height:1.25;text-shadow:0 2px 14px rgba(0,0,0,.65);}
-#practice-quiz-box #quiz-subcontrols,#practice-quiz-box #quiz-stage{color:#f8fafc!important;}
-#practice-quiz-box #quiz-stage button{min-height:48px;touch-action:manipulation;}
-#practice-quiz-box #quiz-stage input,#practice-quiz-box #quiz-stage textarea{font-size:16px;max-width:100%;}
-body.pr-focus-active #app-header{display:none!important;}
-body.pr-focus-active #practice-module-wrap{padding-top:env(safe-area-inset-top,0px);}
-body.pr-focus-active #practice-quiz-box #quiz-stage{width:100%;max-width:none;margin:0;}
-#view-learn #view-flashcards #fc-container{width:100%;max-width:46rem;margin-inline:auto;}
-.word-card-v21 .wc-ex-box{min-width:0;}
-.word-card-v21 .wc-ex-box p{max-width:100%;max-height:none!important;height:auto!important;display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;}
-@media(max-width:639px){
- #practice-cards-grid{gap:.85rem;}
- #practice-cards-grid .pr-card-row{height:132px;min-height:132px;padding-inline:1rem;border-radius:1.25rem;}
- #practice-cards-grid .pr-card-img{object-position:center;}
- #practice-cards-grid .pr-card-fade{background:linear-gradient(90deg,rgba(5,7,14,.02) 0%,rgba(5,7,14,.12) 27%,rgba(5,7,14,.78) 70%,#05070e 100%),linear-gradient(0deg,rgba(5,7,14,.24),transparent 62%);}
- #practice-module-wrap #practice-quiz-box{gap:.65rem;}
- body.pr-focus-active #practice-quiz-box #quiz-stage{min-height:calc(100dvh - env(safe-area-inset-top,0px) - 1.5rem);padding:1rem .8rem!important;}
-}
-@media(min-width:640px){#practice-cards-grid .pr-card-row{height:142px;min-height:142px;}}
-@media(prefers-reduced-motion:reduce){#pr-mod-hero img{transition:none!important;}}
-</style>
 
 </body>
 </html>

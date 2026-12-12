@@ -1,5 +1,5 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v40-batch1';
+const VERSION = 'dft2000-v39';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v3';
