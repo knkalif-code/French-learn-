@@ -849,6 +849,41 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     .vp-actions { display: flex; gap: 8px; }
   </style>
 
+
+  <style id="v46-fixes-style">
+    #v46-auth-box input {
+      width: 100%;
+      background: #05070e;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    #v46-auth-box input:focus { border-color: #ffffff; }
+    .v46-btn-black {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #404040;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v46-btn-white {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -1081,7 +1116,103 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         </div>
         <div id="profile-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
-    </section>
+    
+<div id="settings-modal" class="mt-5">
+    <div class="bg-white dark:bg-[#0e1326] rounded-2xl w-full p-4 sm:p-5 border border-slate-200 dark:border-[#1f2850] space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v15</span></h3>
+        <button id="close-settings-btn" style="display:none" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Account Card -->
+      <div id="account-card" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3"></div>
+
+      <!-- Profile & Identity (Single Place) -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3.5">
+        <h4 class="text-sm font-black text-slate-900 dark:text-white">👤 الهوية الشخصية</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="set-prof-name" class="block text-[11px] font-bold text-slate-500 mb-1">الاسم المعروض</label>
+            <input id="set-prof-name" type="text" maxlength="40" placeholder="اسمك..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
+          </div>
+          <div>
+            <label for="set-prof-bio" class="block text-[11px] font-bold text-slate-500 mb-1">العبارة التعريفية</label>
+            <input id="set-prof-bio" type="text" maxlength="60" placeholder="مستمر في التعلّم" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-500">الأفاتار (دقة عالية ٤٠٠×٤٠٠)</span>
+            <label class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black cursor-pointer">
+              📤 رفع صورة
+              <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="set-avatar-choices" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Live App Background -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-black text-slate-900 dark:text-white">🌌 خلفية التطبيق الحيّة</h4>
+          <label class="px-3 py-1 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black cursor-pointer">
+            🖼️ رفع خلفية
+            <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div id="set-appbg-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Appearance & PWA -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="theme-toggle-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+          <span>المظهر (فاتح / داكن)</span>
+          <span id="theme-icon" class="text-base">🌙</span>
+        </button>
+        <button id="install-app-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-extrabold cursor-pointer">
+          <span>تثبيت التطبيق على الجهاز</span>
+          <span>📲</span>
+        </button>
+      </div>
+
+      <!-- Daily Reminder -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-black text-slate-900 dark:text-white">🔔 التذكير اليومي</h4>
+          <span id="notif-status-text" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="reminder-time-input" type="time" value="20:00" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold ltr" />
+          <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تفعيل الإشعارات</button>
+          <button id="test-notif-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">تجربة</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="gcal-btn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">📆 تذكير عبر تقويم جوجل</button>
+          <button id="ics-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">⬇️ ملف تقويم (.ics)</button>
+        </div>
+      </div>
+
+      <!-- Advanced Backup (Secondary) -->
+      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-3.5">
+        <summary class="text-xs font-extrabold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+          <span>💾 نسخ احتياطي واستيراد حزم الاختبارات (.json)</span>
+          <span>▾</span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button id="export-progress-btn" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">📋 نسخ رمز التقدم</button>
+            <label for="quiz-import-file" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">📦 استيراد حزمة (.json)</label><input id="quiz-import-file" type="file" accept=".json,application/json" class="hidden" /><button id="import-progress-toggle-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">📥 استيراد رمز</button>
+          </div>
+          <div id="import-box" class="hidden space-y-2">
+            <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 text-xs ltr"></textarea>
+            <button id="confirm-import-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تأكيد الاستيراد</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- MOBILE BOTTOM APP BAR (4 CLEAN TABS) -->
@@ -1188,101 +1319,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   </div>
 
   <!-- MODAL: ACCOUNT & SETTINGS -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-8">
-      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-black text-slate-900 dark:text-white">⚙️ الحساب والإعدادات <span class="text-[10px] font-bold text-slate-400 align-middle">v15</span></h3>
-        <button id="close-settings-btn" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">✕</button>
-      </div>
-
-      <!-- Account Card -->
-      <div id="account-card" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-3"></div>
-
-      <!-- Profile & Identity (Single Place) -->
-      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3.5">
-        <h4 class="text-sm font-black text-slate-900 dark:text-white">👤 الهوية الشخصية</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="set-prof-name" class="block text-[11px] font-bold text-slate-500 mb-1">الاسم المعروض</label>
-            <input id="set-prof-name" type="text" maxlength="40" placeholder="اسمك..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
-          </div>
-          <div>
-            <label for="set-prof-bio" class="block text-[11px] font-bold text-slate-500 mb-1">العبارة التعريفية</label>
-            <input id="set-prof-bio" type="text" maxlength="60" placeholder="مستمر في التعلّم" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-bold" />
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">الأفاتار (دقة عالية ٤٠٠×٤٠٠)</span>
-            <label class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black cursor-pointer">
-              📤 رفع صورة
-              <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div id="set-avatar-choices" class="flex flex-wrap items-center gap-2"></div>
-        </div>
-      </div>
-
-      <!-- Live App Background -->
-      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-black text-slate-900 dark:text-white">🌌 خلفية التطبيق الحيّة</h4>
-          <label class="px-3 py-1 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black cursor-pointer">
-            🖼️ رفع خلفية
-            <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-        <div id="set-appbg-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-      </div>
-
-      <!-- Appearance & PWA -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button id="theme-toggle-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
-          <span>المظهر (فاتح / داكن)</span>
-          <span id="theme-icon" class="text-base">🌙</span>
-        </button>
-        <button id="install-app-btn" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-extrabold cursor-pointer">
-          <span>تثبيت التطبيق على الجهاز</span>
-          <span>📲</span>
-        </button>
-      </div>
-
-      <!-- Daily Reminder -->
-      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-black text-slate-900 dark:text-white">🔔 التذكير اليومي</h4>
-          <span id="notif-status-text" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="reminder-time-input" type="time" value="20:00" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold ltr" />
-          <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تفعيل الإشعارات</button>
-          <button id="test-notif-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">تجربة</button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="gcal-btn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">📆 تذكير عبر تقويم جوجل</button>
-          <button id="ics-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">⬇️ ملف تقويم (.ics)</button>
-        </div>
-      </div>
-
-      <!-- Advanced Backup (Secondary) -->
-      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-3.5">
-        <summary class="text-xs font-extrabold text-slate-600 dark:text-slate-300 flex items-center justify-between">
-          <span>💾 نسخ احتياطي واستيراد حزم الاختبارات (.json)</span>
-          <span>▾</span>
-        </summary>
-        <div class="mt-3 space-y-2.5">
-          <div class="flex flex-wrap gap-2">
-            <button id="export-progress-btn" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">📋 نسخ رمز التقدم</button>
-            <label for="quiz-import-file" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">📦 استيراد حزمة (.json)</label><input id="quiz-import-file" type="file" accept=".json,application/json" class="hidden" /><button id="import-progress-toggle-btn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">📥 استيراد رمز</button>
-          </div>
-          <div id="import-box" class="hidden space-y-2">
-            <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 text-xs ltr"></textarea>
-            <button id="confirm-import-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تأكيد الاستيراد</button>
-          </div>
-        </div>
-      </details>
-    </div>
-  </div>
+  <!-- settings moved inline to #view-profile -->
 
   <!-- MODAL: ADD WORD / GEMINI -->
   <div id="add-word-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
@@ -6106,7 +6143,7 @@ function openPassageItem(kind, itemId) {
   </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -6170,16 +6207,45 @@ function openPassageItem(kind, itemId) {
       await pushNow(st);
       window.dftToast && window.dftToast('☁️ تمت المزامنة مع حسابك', 'success');
     };
+    function translateAuthErr(e) {
+      const c = e && e.code ? e.code : '';
+      if (c === 'auth/invalid-email') return 'البريد الإلكتروني غير صحيح.';
+      if (c === 'auth/user-not-found' || c === 'auth/invalid-credential') return 'البريد أو كلمة المرور غير صحيحة.';
+      if (c === 'auth/wrong-password') return 'كلمة المرور غير صحيحة.';
+      if (c === 'auth/email-already-in-use') return 'هذا البريد مسجّل مسبقاً، اضغط دخول.';
+      if (c === 'auth/weak-password') return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+      if (c === 'auth/operation-not-allowed') return 'فعّل خيار Email/Password في Firebase Console لهذا المشروع.';
+      return 'تعذر تسجيل الدخول: ' + (c || (e && e.message) || 'خطأ غير معروف');
+    }
+    window.dftEmailSignIn = async function (email, pass) {
+      if (!email || !pass) { window.dftToast && window.dftToast('أدخل البريد الإلكتروني وكلمة المرور.', 'error'); return; }
+      try { await signInWithEmailAndPassword(auth, email.trim(), pass); }
+      catch (e) { window.dftToast && window.dftToast(translateAuthErr(e), 'error'); }
+    };
+    window.dftEmailSignUp = async function (email, pass) {
+      if (!email || !pass) { window.dftToast && window.dftToast('أدخل البريد الإلكتروني وكلمة المرور لإنشاء الحساب.', 'error'); return; }
+      try { await createUserWithEmailAndPassword(auth, email.trim(), pass); window.dftToast && window.dftToast('تم إنشاء الحساب وتسجيل الدخول.', 'success'); }
+      catch (e) { window.dftToast && window.dftToast(translateAuthErr(e), 'error'); }
+    };
+    window.dftEmailReset = async function (email) {
+      if (!email) { window.dftToast && window.dftToast('أدخل بريدك الإلكتروني أولاً.', 'info'); return; }
+      try { await sendPasswordResetEmail(auth, email.trim()); window.dftToast && window.dftToast('أُرسل رابط إعادة ضبط كلمة المرور إلى بريدك.', 'success'); }
+      catch (e) { window.dftToast && window.dftToast(translateAuthErr(e), 'error'); }
+    };
     window.dftSignIn = async function () {
+      if (window.AndroidBridge) {
+        window.dftToast && window.dftToast('داخل تطبيق الأندرويد، استخدم الدخول بالبريد وكلمة المرور أعلاه لتجنب تعقيدات Google.', 'info');
+        return;
+      }
       const provider = new GoogleAuthProvider();
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
-        if (e && e.code === 'auth/popup-blocked') {
+        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
           try { await signInWithRedirect(auth, provider); }
-          catch (err) { window.dftToast && window.dftToast('فشل تسجيل الدخول: ' + (err.code || err.message), 'error'); }
+          catch (err) { window.dftToast && window.dftToast(translateAuthErr(err), 'error'); }
         } else if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
-          window.dftToast && window.dftToast('فشل تسجيل الدخول: ' + (e.code || e.message), 'error');
+          window.dftToast && window.dftToast(translateAuthErr(e), 'error');
         }
       }
     };
@@ -6313,6 +6379,54 @@ function openPassageItem(kind, itemId) {
       } else {
         setTimeout(initPopupIfRequested, 120);
       }
+    })();
+  </script>
+
+
+  <script id="v46-ui-script">
+    (function(){
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-act="opensettings"], #open-settings-btn');
+        if (trigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof setTab === 'function') setTab('profile');
+          setTimeout(() => {
+            const sm = document.getElementById('settings-modal');
+            if (sm) { sm.classList.remove('hidden'); sm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }, 80);
+        }
+      }, true);
+
+      function injectEmailAuthUI() {
+        const card = document.getElementById('account-card');
+        if (!card) return;
+        const hasSignInBtn = card.querySelector('[onclick*="dftSignIn"]');
+        if (!hasSignInBtn || card.querySelector('#v46-auth-box')) return;
+        const box = document.createElement('div');
+        box.id = 'v46-auth-box';
+        box.className = 'space-y-2.5 pt-2 border-t border-slate-700/60';
+        box.innerHTML = `
+          <div style="font-size:12px;font-weight:800;color:#fff;">تسجيل الدخول أو حساب جديد بالبريد</div>
+          <input id="v46-email" type="email" placeholder="البريد الإلكتروني" dir="ltr" />
+          <input id="v46-pass" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" dir="ltr" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="v46-btn-white" style="flex:1;" onclick="window.dftEmailSignIn(document.getElementById('v46-email').value, document.getElementById('v46-pass').value)">دخول</button>
+            <button type="button" class="v46-btn-black" style="flex:1;" onclick="window.dftEmailSignUp(document.getElementById('v46-email').value, document.getElementById('v46-pass').value)">حساب جديد</button>
+            <button type="button" class="v46-btn-black" onclick="window.dftEmailReset(document.getElementById('v46-email').value)">نسيت الكلمة</button>
+          </div>
+          ${window.AndroidBridge && typeof window.AndroidBridge.requestOverlayPermission === 'function'
+            ? '<button type="button" class="v46-btn-black" style="width:100%;margin-top:4px;" onclick="window.AndroidBridge.requestOverlayPermission()">تفعيل إذن النافذة العائمة فوق التطبيقات</button>'
+            : ''}
+        `;
+        card.appendChild(box);
+      }
+      const origSetAuth = window.dftSetAuthUi;
+      window.dftSetAuthUi = function(u) {
+        if (typeof origSetAuth === 'function') origSetAuth(u);
+        setTimeout(injectEmailAuthUI, 20);
+      };
+      setTimeout(injectEmailAuthUI, 400);
     })();
   </script>
 
