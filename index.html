@@ -810,6 +810,45 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     gap: 0.55rem !important;
   }
 </style>
+
+  <style id="v45-popup-style">
+    html.popup-mode, html.popup-mode body {
+      background: #000000 !important;
+      color: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    html.popup-mode #app-header,
+    html.popup-mode main,
+    html.popup-mode #mobile-bottom-nav,
+    html.popup-mode #toast-container,
+    html.popup-mode #ritual-modal {
+      display: none !important;
+    }
+    #v45-popup-card {
+      display: none;
+      min-height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      padding: 16px;
+      box-sizing: border-box;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    html.popup-mode #v45-popup-card { display: flex; }
+    .vp-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #262626; padding-bottom: 10px; }
+    .vp-btn { background: #000000; color: #ffffff; border: 1px solid #404040; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .vp-btn-primary { background: #ffffff; color: #000000; border: 1px solid #ffffff; border-radius: 6px; padding: 10px 16px; font-size: 14px; font-weight: 800; cursor: pointer; flex: 1; }
+    .vp-center { text-align: center; display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+    .vp-fr { font-size: 28px; font-weight: 800; color: #ffffff; direction: ltr; }
+    .vp-ipa { font-size: 13px; color: #a3a3a3; direction: ltr; }
+    .vp-ar { font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 4px; }
+    .vp-actions { display: flex; gap: 8px; }
+  </style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -6183,6 +6222,99 @@ function openPassageItem(kind, itemId) {
       <button type="button" data-act="stopaudioreader" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black cursor-pointer">إيقاف</button>
     </div>
   </div>
+
+
+  <div id="v45-popup-card" dir="rtl">
+    <div class="vp-top">
+      <span id="vp-progress" style="font-size:12px;color:#a3a3a3;">كلمة اليوم</span>
+      <button type="button" class="vp-btn" onclick="window.v45ClosePopup()">إغلاق</button>
+    </div>
+    <div class="vp-center">
+      <div id="vp-fr" class="vp-fr">...</div>
+      <div id="vp-ipa" class="vp-ipa"></div>
+      <div id="vp-ar" class="vp-ar"></div>
+    </div>
+    <div class="vp-actions">
+      <button type="button" class="vp-btn" onclick="window.v45SpeakPopup()">استماع</button>
+      <button type="button" class="vp-btn-primary" onclick="window.v45MasterPopup()">أتقنتها</button>
+    </div>
+  </div>
+  <script id="v45-popup-script">
+    (function(){
+      let _popWord = null;
+      function getUnmasteredTodayBatch() {
+        try {
+          if (typeof WORD_INDEX === 'undefined') return [];
+          const out = [];
+          for (const w of WORD_INDEX.values()) {
+            if (!state.masteredMap || !state.masteredMap[w.id]) {
+              out.push({ id: w.id, fr: w.fr, ipa: w.ipa || '', ar: w.ar || '' });
+              if (out.length >= 20) break;
+            }
+          }
+          return out;
+        } catch (e) { return []; }
+      }
+      window.syncDailyWordsToAndroid = function() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function') {
+            window.AndroidBridge.saveDailyWords(JSON.stringify(getUnmasteredTodayBatch()));
+          }
+        } catch (e) {}
+      };
+      window.v45ClosePopup = function() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.closePopup === 'function') {
+            window.AndroidBridge.closePopup();
+          } else {
+            document.documentElement.classList.remove('popup-mode');
+          }
+        } catch (e) {}
+      };
+      window.v45SpeakPopup = function() {
+        if (_popWord && typeof speakText === 'function') {
+          speakText(_popWord.fr, 'fr-FR', 0.9);
+        }
+      };
+      window.v45MasterPopup = function() {
+        if (_popWord && typeof toggleMasterWord === 'function') {
+          if (!state.masteredMap || !state.masteredMap[_popWord.id]) {
+            toggleMasterWord(_popWord.id);
+          }
+          window.syncDailyWordsToAndroid();
+        }
+        window.v45ClosePopup();
+      };
+      function initPopupIfRequested() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('popup') !== 'word') {
+          setTimeout(window.syncDailyWordsToAndroid, 1200);
+          return;
+        }
+        document.documentElement.classList.add('popup-mode');
+        const wid = params.get('id');
+        let w = (wid && typeof getWordById === 'function') ? getWordById(wid) : null;
+        if (!w) {
+          const list = getUnmasteredTodayBatch();
+          if (list.length) w = list[0];
+        }
+        if (w) {
+          _popWord = w;
+          document.getElementById('vp-fr').textContent = w.fr || '';
+          document.getElementById('vp-ipa').textContent = w.ipa || '';
+          document.getElementById('vp-ar').textContent = w.ar || '';
+          const done = (typeof getWordsMasteredOnDate === 'function' && typeof getTodayDateStr === 'function')
+            ? getWordsMasteredOnDate(getTodayDateStr()).length : 0;
+          document.getElementById('vp-progress').textContent = 'اليوم: ' + done + ' / 20';
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(initPopupIfRequested, 120));
+      } else {
+        setTimeout(initPopupIfRequested, 120);
+      }
+    })();
+  </script>
 
 </body>
 </html>
