@@ -1,7 +1,7 @@
 {
-  "name": "مِرقاة — إتقان الفرنسية الثلاثية",
-  "short_name": "مِرقاة",
-  "description": "Dictionnaire Français Trilingue 2000 — FR / EN / AR",
+  "name": "طَلْق — إتقان الفرنسية الثلاثية",
+  "short_name": "Talq",
+  "description": "طَلْق — تعلم الفرنسية الثلاثية (فرنسية، إنجليزية، عربية)",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
