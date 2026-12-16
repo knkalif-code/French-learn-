@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول — طَلْق</title>
+  <style>
+    body { margin: 0; min-height: 100vh; background: #000; color: #fff; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .box { max-width: 360px; width: 100%; background: #090a0f; border: 1px solid #27272a; border-radius: 18px; padding: 24px; }
+    .btn { width: 100%; padding: 13px 16px; border-radius: 12px; border: 0; background: #fff; color: #000; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 14px; }
+    .muted { color: #a1a1aa; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin:0;font-size:18px;">المتابعة عبر Google</h2>
+    <p id="status" class="muted">جاري فتح قائمة حسابات Google...</p>
+    <button id="retry-btn" class="btn" type="button" style="display:none;">اختيار حساب Google</button>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBQTnpVp_Tk2FbtF_cT-XKdK2ih22CVQGE",
+      authDomain: "coffee-spark-ai-barista-d30db.firebaseapp.com",
+      projectId: "coffee-spark-ai-barista-d30db",
+      storageBucket: "coffee-spark-ai-barista-d30db.firebasestorage.app",
+      messagingSenderId: "1003694170016",
+      appId: "1:1003694170016:web:9b1528f17dfd608d4c8ec5"
+    });
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    const statusEl = document.getElementById('status');
+    const retryBtn = document.getElementById('retry-btn');
+
+    function finishWithResult(result) {
+      if (!result) return false;
+      const cred = GoogleAuthProvider.credentialFromResult(result);
+      if (cred && (cred.idToken || cred.accessToken)) {
+        statusEl.textContent = 'تم التحقق، جاري العودة إلى التطبيق...';
+        const target = 'talq://auth?id_token=' + encodeURIComponent(cred.idToken || '') + '&access_token=' + encodeURIComponent(cred.accessToken || '');
+        window.location.replace(target);
+        return true;
+      }
+      return false;
+    }
+
+    async function startGoogleFlow() {
+      try {
+        const redir = await getRedirectResult(auth);
+        if (finishWithResult(redir)) return;
+      } catch (e) {}
+      try {
+        const res = await signInWithPopup(auth, provider);
+        if (finishWithResult(res)) return;
+      } catch (e) {
+        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        statusEl.textContent = 'اضغط الزر لاختيار حساب Google.';
+        retryBtn.style.display = 'block';
+      }
+    }
+
+    retryBtn.onclick = () => signInWithRedirect(auth, provider);
+    startGoogleFlow();
+  </script>
+</body>
+</html>

@@ -1238,7 +1238,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           <div class="flex flex-wrap items-center gap-2">
             <input id="reminder-time-input" type="time" value="20:00" class="pro-set-input w-auto font-bold ltr" />
             <button id="enable-notif-btn" type="button" class="pro-btn-primary">تفعيل الإشعارات</button>
-            <button id="test-notif-btn" type="button" class="pro-btn-secondary">تجربة</button>
+            <button id="test-notif-btn" type="button" class="pro-btn-secondary">تجربة إشعار</button>
+            <button id="test-bubble-btn" type="button" class="pro-btn-secondary">تجربة النافذة العائمة</button>
           </div>
           <div class="pt-2 border-t border-zinc-800/80 space-y-2">
             <p class="text-[11px] font-bold text-zinc-400">أوقات إرسال كلمات اليوم (تجنب منتصف الليل والفجر)</p>
@@ -6295,7 +6296,7 @@ function openPassageItem(kind, itemId) {
   </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -6332,27 +6333,52 @@ function openPassageItem(kind, itemId) {
       pushTimer = setTimeout(() => pushNow(state), 1000);
     };
 
-    // Newer copy wins: cloud newer -> load it; local newer -> upload it.
-    async function syncOnLogin(user) {
-      currentUser = user;
-      let local = {};
-      try { local = JSON.parse(localStorage.getItem('dft2000_complete_v4') || 'null') || {}; } catch (e) {}
-      const localTime = Number(local.updatedAt) || 0;
-      try {
-        const snap = await getDoc(progressRef(user.uid));
-        const remote = snap.exists() ? snap.data() : null;
-        if (remote && remote.state && Number(remote.updatedAt) > localTime) {
-          window.dftApplyCloudState(remote.state);
-          window.dftToast && window.dftToast('☁️ تم تحميل تقدمك من الحساب', 'success');
-        } else if (localTime > 0) {
-          await pushNow(local);
-          window.dftToast && window.dftToast('☁️ تم حفظ تقدمك في الحساب', 'success');
+    // SOLID CloudSyncService: Non-destructive union merge (never wipes existing cloud mastered words)
+    const CloudSyncService = {
+      mergeStates(local, remote) {
+        const l = local || {};
+        const r = remote || {};
+        const mergedMastered = Object.assign({}, r.masteredMap || {}, l.masteredMap || {});
+        const merged = Object.assign({}, r, l);
+        merged.masteredMap = mergedMastered;
+        merged.xp = Math.max(Number(r.xp) || 0, Number(l.xp) || 0);
+        merged.streak = Math.max(Number(r.streak) || 0, Number(l.streak) || 0);
+        merged.quizTotal = Math.max(Number(r.quizTotal) || 0, Number(l.quizTotal) || 0);
+        merged.quizCorrect = Math.max(Number(r.quizCorrect) || 0, Number(l.quizCorrect) || 0);
+        if (!l.profileName && r.profileName) merged.profileName = r.profileName;
+        if ((!l.profileBio || l.profileBio === 'مستمر في التعلّم') && r.profileBio) merged.profileBio = r.profileBio;
+        if (r.avatar && (!l.avatar || l.avatar === 'bot')) merged.avatar = r.avatar;
+        if (r.appBg && (!l.appBg || l.appBg === 'none')) merged.appBg = r.appBg;
+        merged.updatedAt = Math.max(Number(r.updatedAt) || 0, Number(l.updatedAt) || 0, Date.now());
+        return merged;
+      },
+      async syncOnLogin(user) {
+        currentUser = user;
+        let local = {};
+        try { local = JSON.parse(localStorage.getItem('dft2000_complete_v4') || 'null') || {}; } catch (e) {}
+        try {
+          const snap = await getDoc(progressRef(user.uid));
+          const remote = snap.exists() ? snap.data() : null;
+          if (remote && remote.state) {
+            const merged = this.mergeStates(local, remote.state);
+            window.dftApplyCloudState(merged);
+            const remoteCount = Object.keys(remote.state.masteredMap || {}).length;
+            const mergedCount = Object.keys(merged.masteredMap || {}).length;
+            if (mergedCount > remoteCount) {
+              await pushNow(merged);
+            }
+            window.dftToast && window.dftToast('تم استرجاع تقدمك من الحساب', 'success');
+          } else if (Object.keys(local.masteredMap || {}).length > 0 || (Number(local.xp) || 0) > 0) {
+            await pushNow(local);
+            window.dftToast && window.dftToast('تم حفظ تقدمك في الحساب', 'success');
+          }
+        } catch (e) {
+          console.warn('sync failed', e);
+          window.dftToast && window.dftToast('تعذر المزامنة الآن. التقدم محفوظ على هذا الجهاز.', 'error');
         }
-      } catch (e) {
-        console.warn('sync failed', e);
-        window.dftToast && window.dftToast('تعذر المزامنة الآن. التقدم محفوظ على هذا الجهاز.', 'error');
       }
-    }
+    };
+    async function syncOnLogin(user) { return CloudSyncService.syncOnLogin(user); }
 
     window.dftSyncNow = async function (st) {
       if (!currentUser) return;
@@ -6385,8 +6411,23 @@ function openPassageItem(kind, itemId) {
       try { await sendPasswordResetEmail(auth, email.trim()); window.dftToast && window.dftToast('أُرسل رابط إعادة ضبط كلمة المرور إلى بريدك.', 'success'); }
       catch (e) { window.dftToast && window.dftToast(translateAuthErr(e), 'error'); }
     };
+    window.dftCompleteGoogleBridge = async function (idToken, accessToken) {
+      try {
+        if (!idToken && !accessToken) return;
+        const cred = GoogleAuthProvider.credential(idToken || null, accessToken || null);
+        await signInWithCredential(auth, cred);
+        window.dftToast && window.dftToast('تم تسجيل الدخول عبر Google', 'success');
+      } catch (e) {
+        window.dftToast && window.dftToast(translateAuthErr(e), 'error');
+      }
+    };
     window.dftSignIn = async function () {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openGoogleAuth === 'function') {
+        window.AndroidBridge.openGoogleAuth();
+        return;
+      }
       const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
@@ -6680,6 +6721,59 @@ function openPassageItem(kind, itemId) {
       window.addEventListener('focus', updateVisibilityAndWindow);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) updateVisibilityAndWindow();
+      });
+    })();
+  </script>
+
+
+  <script id="v52-solid-controllers">
+    (function () {
+      // Delegated click listener so Daily Plan always opens even after dynamic re-renders
+      document.addEventListener('click', (e) => {
+        const dpTrigger = e.target.closest('#header-daily-box, #prog-today-card');
+        if (dpTrigger && typeof openDailyPlanModal === 'function') {
+          e.preventDefault();
+          openDailyPlanModal();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const bubbleBtn = document.getElementById('test-bubble-btn');
+        if (bubbleBtn) {
+          bubbleBtn.onclick = () => {
+            if (!window.AndroidBridge) {
+              if (typeof window.dftToast === 'function') {
+                window.dftToast('النافذة العائمة تعمل داخل تطبيق الأندرويد (APK).', 'info');
+              }
+              return;
+            }
+            if (typeof window.AndroidBridge.hasOverlayPermission === 'function' && !window.AndroidBridge.hasOverlayPermission()) {
+              if (typeof window.dftToast === 'function') window.dftToast('يرجى تفعيل إذن الظهور فوق التطبيقات أولاً.', 'info');
+              if (typeof window.AndroidBridge.requestOverlayPermission === 'function') window.AndroidBridge.requestOverlayPermission();
+              return;
+            }
+            let sample = [];
+            try {
+              if (typeof buildBalancedDailyWords === 'function') {
+                const plan = buildBalancedDailyWords();
+                if (plan && Array.isArray(plan.words) && plan.words.length) {
+                  sample = plan.words.slice(0, 2).map((w) => ({ id: w.id, fr: w.fr || '', ipa: w.ipa || '', ar: w.ar || '' }));
+                }
+              }
+            } catch (_) {}
+            if (!sample.length) {
+              sample = [
+                { id: 'test_1', fr: 'Bonjour', ipa: '/bɔ̃.ʒuʁ/', ar: 'صباح الخير' },
+                { id: 'test_2', fr: 'Merci', ipa: '/mɛʁ.si/', ar: 'شكراً' }
+              ];
+            }
+            if (typeof window.AndroidBridge.testBubble === 'function') {
+              window.AndroidBridge.testBubble(JSON.stringify(sample));
+            } else if (typeof window.AndroidBridge.openTestPopup === 'function') {
+              window.AndroidBridge.openTestPopup(sample[0].id);
+            }
+          };
+        }
       });
     })();
   </script>
