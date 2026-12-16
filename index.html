@@ -1266,34 +1266,17 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
               </div>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button id="gcal-btn" type="button" class="pro-btn-secondary text-[11px]">تقويم جوجل</button>
-            <button id="ics-btn" type="button" class="pro-btn-secondary text-[11px]">ملف تقويم (.ics)</button>
-          </div>
+          <details class="pt-2 border-t border-zinc-800/80">
+            <summary class="text-[11px] font-bold text-zinc-400 cursor-pointer flex items-center justify-between">
+              <span>إضافات اختيارية (تذكير بالتقويم)</span>
+              <span>▾</span>
+            </summary>
+            <div class="flex flex-wrap gap-2 pt-2.5">
+              <button id="gcal-btn" type="button" class="pro-btn-secondary text-[11px]">تقويم جوجل</button>
+              <button id="ics-btn" type="button" class="pro-btn-secondary text-[11px]">ملف تقويم (.ics)</button>
+            </div>
+          </details>
         </div>
-      </div>
-
-      <!-- 4. Data & Backup -->
-      <div class="space-y-2">
-        <p class="text-[11px] font-extrabold text-zinc-400 px-1">البيانات والنسخ الاحتياطي</p>
-        <details class="pro-set-card">
-          <summary class="text-xs font-bold text-zinc-200 flex items-center justify-between cursor-pointer">
-            <span>النسخ الاحتياطي واستيراد الحزم (.json)</span>
-            <span class="text-zinc-400">▾</span>
-          </summary>
-          <div class="mt-3.5 pt-3 border-t border-zinc-800 space-y-2.5">
-            <div class="flex flex-wrap gap-2">
-              <button id="export-progress-btn" type="button" class="pro-btn-primary">نسخ رمز التقدم</button>
-              <label for="quiz-import-file" class="pro-btn-secondary cursor-pointer">استيراد حزمة (.json)</label>
-              <input id="quiz-import-file" type="file" accept=".json,application/json" class="hidden" />
-              <button id="import-progress-toggle-btn" type="button" class="pro-btn-secondary">استيراد رمز نصي</button>
-            </div>
-            <div id="import-box" class="hidden space-y-2 pt-1">
-              <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="pro-set-input ltr"></textarea>
-              <button id="confirm-import-btn" type="button" class="pro-btn-primary">تأكيد الاستيراد</button>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -1993,8 +1976,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang.slice(0, 2))}&client=tw-ob&q=${encodeURIComponent(list.join('. ').slice(0, 180))}`;
         currentAudio = new Audio(url);
         const p = currentAudio.play();
-        if (p && p.catch) p.catch(() => showToast('تعذر تشغيل الصوت على هذا المتصفح.', 'error'));
-      } catch (e) { showToast('تعذر تشغيل الصوت على هذا المتصفح.', 'error'); }
+        if (p && p.catch) p.catch(() => showToast('تعذر تشغيل الصوت على هذا الجهاز.', 'error'));
+      } catch (e) { showToast('تعذر تشغيل الصوت على هذا الجهاز.', 'error'); }
     }
     const speakText = (t, l, r) => speakQueue([t], l, r);
 
@@ -2741,11 +2724,13 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
     async function startAudioReader(startWordId) {
       const cfg = getArCfg();
-      let list = getArWordList(cfg.scope);
+      const dpModal = $('daily-plan-modal');
+      const inDailyPlan = dpModal && !dpModal.classList.contains('hidden');
+      let list = inDailyPlan ? buildBalancedDailyWords().words : getArWordList(cfg.scope);
       if (!list.length) list = getAllWords();
       if (!list.length) return;
       let idx = startWordId ? list.findIndex((x) => x.id === startWordId) : 0;
-      if (idx < 0 && startWordId) {
+      if (idx < 0 && startWordId && !inDailyPlan) {
         const w0 = getWordById(startWordId);
         if (w0) { list = getAllWords(); idx = list.findIndex((x) => x.id === startWordId); }
       }
@@ -2761,8 +2746,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
       while (_arRun.active && _arRun.token === token && _arRun.idx < _arRun.list.length) {
         const w = _arRun.list[_arRun.idx];
-        // Focus & Auto-Expand/Collapse in Words view or step Flashcards
-        if (state.activeTab === 'learn' && state.learnSub === 'list') {
+        // Focus & Auto-Expand/Collapse in Daily Plan, Words view, or Flashcards
+        if (inDailyPlan) {
+          const dpCard = document.querySelector(`#daily-plan-list [data-id="${w.id}"]`)?.closest('details');
+          if (dpCard) {
+            dpCard.open = true;
+            if (dpCard.scrollIntoView) dpCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else if (state.activeTab === 'learn' && state.learnSub === 'list') {
           _arRun.prevId = w.id;
           const filtered = getFilteredWords();
           const fIdx = filtered.findIndex((x) => x.id === w.id);
@@ -4724,7 +4715,7 @@ function openPassageItem(kind, itemId) {
           settled = true; _fcRec = null;
           const err = ev && ev.error;
           const msg = (err === 'not-allowed' || err === 'service-not-allowed')
-            ? 'يرجى السماح بصلاحية الميكروفون من المتصفح للتحقق من النطق'
+            ? 'يرجى السماح بصلاحية الميكروفون للتطبيق للتحقق من النطق'
             : (err === 'no-speech' ? 'لم أسمع صوتاً، اضغط وتحدث بوضوح' : 'تعذر التعرف على الصوت، حاول مجدداً');
           ui.fcMic = { listening: false, wordId: w.id, ok: false, heard: '', score: 0, status: msg };
           renderFlashcardsView();
@@ -4794,7 +4785,7 @@ function openPassageItem(kind, itemId) {
           renderFlashcardsView();
         }
       } else {
-        ui.fcMic = { listening: false, wordId: w.id, ok: false, heard: '', score: 0, status: 'المتصفح لا يدعم الميكروفون على هذا الجهاز' };
+        ui.fcMic = { listening: false, wordId: w.id, ok: false, heard: '', score: 0, status: 'التطبيق لا يدعم الميكروفون على هذا الجهاز' };
         renderFlashcardsView();
       }
     }
@@ -6184,9 +6175,9 @@ function openPassageItem(kind, itemId) {
 
     $('cal-prev-month').onclick = () => { const fam = getFirstActiveMonth(); if (state.calendarYear === fam.y && state.calendarMonth === fam.m) return; state.calendarMonth--; if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; } saveState(); renderProgressCalendarView(); };
     $('cal-next-month').onclick = () => { state.calendarMonth++; if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; } saveState(); renderProgressCalendarView(); };
-    $('export-progress-btn').onclick = exportProgress;
-    $('import-progress-toggle-btn').onclick = () => $('import-box').classList.toggle('hidden');
-    $('confirm-import-btn').onclick = importProgress;
+    
+    
+    
     $('reminder-time-input').onchange = (e) => { if (e.target.value) { state.reminderTime = e.target.value; state.lastNotifDate = ''; saveState(); syncSettingsToSW(); updateNotificationStatusText(); } };
     $('enable-notif-btn').onclick = enableNotifications;
     $('test-notif-btn').onclick = async () => {
@@ -6206,17 +6197,7 @@ function openPassageItem(kind, itemId) {
     if ($('header-daily-box')) $('header-daily-box').onclick = openDailyPlanModal;
     if ($('prog-today-card')) $('prog-today-card').onclick = openDailyPlanModal;
     $('close-daily-plan-btn').onclick = () => { $('daily-plan-modal').classList.add('hidden'); const v = $('view-' + (state.activeTab || 'learn')); if (v) v.classList.remove('hidden'); };
-    $('quiz-import-file').onchange = async (e) => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      try {
-        const obj = JSON.parse(await f.text());
-        if (!obj || !obj.pack || !Array.isArray(obj.items)) throw new Error('bad');
-        state.customPacks.push(obj); saveState(); renderPracticeView();
-        showToast(`✓ تمت إضافة الحزمة ${obj.pack} (${obj.items.length} عنصر)`, 'success');
-      } catch (err) { showToast('ملف حزمة JSON غير صالح.', 'error'); }
-      e.target.value = '';
-    };
-    $('fc-group-select').onchange = (e) => { state.fcGroupId = e.target.value; state.fcIndex = 0; ui.fcRevealed = false; saveState(); renderFlashcardsView(); };
+        $('fc-group-select').onchange = (e) => { state.fcGroupId = e.target.value; state.fcIndex = 0; ui.fcRevealed = false; saveState(); renderFlashcardsView(); };
     if ($('open-learn-filter-btn')) $('open-learn-filter-btn').onclick = () => { renderFilterModalControls(); $('learn-filter-modal').classList.remove('hidden'); };
     if ($('learn-filter-close')) $('learn-filter-close').onclick = () => $('learn-filter-modal').classList.add('hidden');
     if ($('learn-filter-modal')) $('learn-filter-modal').onclick = (e) => { if (e.target === $('learn-filter-modal')) $('learn-filter-modal').classList.add('hidden'); };
@@ -6538,16 +6519,23 @@ function openPassageItem(kind, itemId) {
 
       function getUnmasteredTodayBatch() {
         try {
-          if (typeof WORD_INDEX === 'undefined') return [];
-          const out = [];
-          for (const id in WORD_INDEX) {
-            const w = WORD_INDEX[id];
-            if (w && (!state || !state.masteredMap || !state.masteredMap[id])) {
-              out.push({ id: w.id, fr: w.fr || '', ipa: w.ipa || '', ar: w.ar || '' });
-              if (out.length >= 20) break;
+          let src = (typeof buildBalancedDailyWords === 'function') ? (buildBalancedDailyWords().words || []) : [];
+          if (!src.length && typeof WORD_INDEX !== 'undefined') {
+            for (const w of WORD_INDEX.values()) {
+              if (w && (!state || !state.masteredMap || !state.masteredMap[w.id])) {
+                src.push(w);
+                if (src.length >= 20) break;
+              }
             }
           }
-          return out;
+          return src.slice(0, 20).map((w) => ({
+            id: w.id,
+            fr: w.fr || '',
+            ipa: w.ipa || '',
+            ar: w.ar || '',
+            en: w.en || '',
+            examples: Array.isArray(w.examples) ? w.examples.slice(0, 1) : []
+          }));
         } catch (e) { return []; }
       }
       window.syncDailyWordsToAndroid = function() {
@@ -6595,7 +6583,7 @@ function openPassageItem(kind, itemId) {
             stEl.style.display = 'block';
             stEl.style.background = '#27272a';
             stEl.style.color = '#fca5a5';
-            stEl.textContent = 'التعرف الصوتي غير مدعوم في هذا المتصفح.';
+            stEl.textContent = 'التعرف الصوتي غير مدعوم على هذا الجهاز.';
           }
           return;
         }

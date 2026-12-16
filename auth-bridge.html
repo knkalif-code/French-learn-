@@ -6,20 +6,24 @@
   <title>تسجيل الدخول — طَلْق</title>
   <style>
     body { margin: 0; min-height: 100vh; background: #000; color: #fff; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
-    .box { max-width: 360px; width: 100%; background: #090a0f; border: 1px solid #27272a; border-radius: 18px; padding: 24px; }
-    .btn { width: 100%; padding: 13px 16px; border-radius: 12px; border: 0; background: #fff; color: #000; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 14px; }
-    .muted { color: #a1a1aa; font-size: 13px; margin-top: 8px; }
+    .box { max-width: 360px; width: 100%; background: #090a0f; border: 1px solid #27272a; border-radius: 20px; padding: 24px; }
+    .btn { width: 100%; padding: 13px 16px; border-radius: 12px; border: 0; background: #fff; color: #000; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .muted { color: #a1a1aa; font-size: 13px; margin-top: 8px; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="box">
     <h2 style="margin:0;font-size:18px;">المتابعة عبر Google</h2>
-    <p id="status" class="muted">جاري فتح قائمة حسابات Google...</p>
-    <button id="retry-btn" class="btn" type="button" style="display:none;">اختيار حساب Google</button>
+    <p id="status" class="muted">اضغط أدناه لاختيار حساب Google والمتابعة إلى التطبيق.</p>
+    <button id="google-btn" class="btn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6.01-2.19-7-5.14H1.01v3.14C3.05 21.21 7.21 24 12 24z"/><path fill="#FBBC05" d="M5 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.89 0 10.37c0 1.48.37 2.92 1.01 4.2l3.99-3.54z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.79 1.01 6.83l3.99 3.14c.99-2.95 3.75-5.22 7-5.22z"/></svg>
+      <span>اختيار حساب Google</span>
+    </button>
   </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyBQTnpVp_Tk2FbtF_cT-XKdK2ih22CVQGE",
@@ -34,13 +38,14 @@
     provider.setCustomParameters({ prompt: 'select_account' });
 
     const statusEl = document.getElementById('status');
-    const retryBtn = document.getElementById('retry-btn');
+    const btn = document.getElementById('google-btn');
 
     function finishWithResult(result) {
       if (!result) return false;
       const cred = GoogleAuthProvider.credentialFromResult(result);
       if (cred && (cred.idToken || cred.accessToken)) {
         statusEl.textContent = 'تم التحقق، جاري العودة إلى التطبيق...';
+        btn.style.display = 'none';
         const target = 'talq://auth?id_token=' + encodeURIComponent(cred.idToken || '') + '&access_token=' + encodeURIComponent(cred.accessToken || '');
         window.location.replace(target);
         return true;
@@ -48,19 +53,33 @@
       return false;
     }
 
-    async function startGoogleFlow() {
+    (async () => {
       try {
         const redir = await getRedirectResult(auth);
         if (finishWithResult(redir)) return;
-        await signInWithRedirect(auth, provider);
-      } catch (e) {
-        statusEl.textContent = 'اضغط الزر للمتابعة بحساب Google.';
-        retryBtn.style.display = 'block';
-      }
-    }
+      } catch (_) {}
+    })();
 
-    retryBtn.onclick = () => signInWithRedirect(auth, provider);
-    startGoogleFlow();
+    btn.onclick = async () => {
+      btn.disabled = true;
+      statusEl.textContent = 'جاري فتح نافذة اختيار الحساب...';
+      try {
+        const res = await signInWithPopup(auth, provider);
+        if (!finishWithResult(res)) {
+          statusEl.textContent = 'لم يتم استلام بيانات الحساب، حاول مجدداً.';
+          btn.disabled = false;
+        }
+      } catch (e) {
+        const code = e && e.code ? e.code : '';
+        if (code === 'auth/popup-blocked' && !sessionStorage.getItem('talq_redir_tried')) {
+          sessionStorage.setItem('talq_redir_tried', '1');
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        statusEl.textContent = 'تعذر إتمام التسجيل (' + (code || 'حاول مجدداً') + ').';
+        btn.disabled = false;
+      }
+    };
   </script>
 </body>
 </html>
