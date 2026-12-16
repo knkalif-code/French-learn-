@@ -493,10 +493,9 @@ header{position:static!important;top:auto!important}
 #learn-sub-track .sub-tab-btn span{font-size:1rem}
 #open-learn-filter-btn{background:transparent!important;border:0!important;box-shadow:none!important;padding:.35rem!important}
 #open-learn-filter-btn svg{stroke-width:1.65!important}
-#daily-plan-modal{align-items:stretch!important;padding:0!important}
-#daily-plan-modal>div{width:100%!important;max-width:none!important;max-height:none!important;height:100dvh!important;height:100svh!important;margin:0!important;border-radius:0!important;padding:1rem!important;overflow:hidden;display:flex!important;flex-direction:column!important}
+
 #daily-plan-list{padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
-#daily-plan-modal .word-card-v21{background:#131735!important;border:1px solid #293366!important}
+#daily-plan-modal .word-card-v21{background:#0a0d18!important;border:1px solid #27272a!important}
 #mobile-bottom-nav{transition:transform .22s ease,opacity .22s ease}
 body.keyboard-open #mobile-bottom-nav{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
 body.keyboard-open main{padding-bottom:1rem!important}
@@ -923,6 +922,19 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     border: 1px solid #1f2430 !important;
   }
 </style>
+
+  <style id="v54-gpu-perf">
+    /* Eliminate expensive backdrop-filter GPU stalls on mobile WebViews */
+    .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    #mobile-bottom-nav {
+      background: rgba(5, 7, 14, 0.96) !important;
+      will-change: transform;
+    }
+  </style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -1901,7 +1913,15 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 
     const ui = { quiz: null, quizP: null, quizR: null, prOpen: false, inspectorId: null, fcRevealed: false, pendingExamples: [], wr: null, wr2: null, wr3: null, wrSearch: '', wrDictShowCue: false, rev: null, revSource: 'smart', revStyle: 'match', authUser: null, lastSyncAt: 0 };
 
-    function getAllWords() { return CURRICULUM.words.concat(state.customWords); }
+    let _allWordsCache = null, _allWordsCustomLen = -1;
+    function getAllWords() {
+      const cl = (state && state.customWords) ? state.customWords.length : 0;
+      if (!_allWordsCache || _allWordsCustomLen !== cl) {
+        _allWordsCache = cl ? CURRICULUM.words.concat(state.customWords) : CURRICULUM.words;
+        _allWordsCustomLen = cl;
+      }
+      return _allWordsCache;
+    }
     function getWordById(id) { return WORD_INDEX.get(id) || state.customWords.find((w) => w.id === id) || null; }
     function groupLabel(w) { const g = GROUP_BY_ID.get(w.group); return g ? `محور ${g.number}` : 'مخصصة'; }
 
@@ -5613,16 +5633,16 @@ function openPassageItem(kind, itemId) {
         btn.className = 'nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ' +
           (active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
       });
-      refreshAllUI();
-      if (window.__dftIconify) window.__dftIconify($('view-' + next) || document.body);
       TABS.forEach((t2) => {
         const view = $('view-' + t2);
         if (!view) return;
-        const isTarget = t2 === next;
-        view.classList.toggle('hidden', !isTarget);
-        view.classList.remove('view-anim');
-        if (isTarget && changed) { void view.offsetWidth; view.classList.add('view-anim'); }
+        view.classList.toggle('hidden', t2 !== next);
       });
+      refreshAllUI();
+      if (window.__dftIconify) {
+        const targetView = $('view-' + next);
+        requestAnimationFrame(() => { if (targetView) window.__dftIconify(targetView); });
+      }
       applyLiveBackground();
       if (next === 'learn') requestAnimationFrame(moveLearnSubPill);
       clearTimeout(tabSaveTimer);
@@ -6480,31 +6500,50 @@ function openPassageItem(kind, itemId) {
   </div>
 
 
-  <div id="v45-popup-card" dir="rtl">
-    <div class="vp-top">
-      <span id="vp-progress" style="font-size:12px;color:#a3a3a3;">كلمة اليوم</span>
-      <button type="button" class="vp-btn" onclick="window.v45ClosePopup()">إغلاق</button>
+  <div id="v45-popup-card" dir="rtl" style="background:#000000;color:#ffffff;padding:16px;border-radius:18px;border:1px solid #27272a;max-width:440px;margin:0 auto;">
+    <div class="vp-top" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <span id="vp-progress" style="font-size:12px;font-weight:800;color:#a5b4fc;">كلمة اليوم</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="vp-btn" onclick="window.v45MinimizePopup()" style="background:#18181b;color:#e4e4e7;border:1px solid #3f3f46;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">— تصغير</button>
+      </div>
     </div>
-    <div class="vp-center">
-      <div id="vp-fr" class="vp-fr">...</div>
-      <div id="vp-ipa" class="vp-ipa"></div>
-      <div id="vp-ar" class="vp-ar"></div>
+    <div class="vp-center" style="text-align:center;padding:8px 4px 12px;">
+      <div id="vp-fr" class="vp-fr" style="font-size:26px;font-weight:900;color:#ffffff;direction:ltr;">...</div>
+      <div id="vp-ipa" class="vp-ipa" style="font-size:13px;color:#94a3b8;direction:ltr;margin-top:4px;"></div>
+
+      <!-- Hidden meaning toggle -->
+      <div style="margin-top:12px;">
+        <button id="vp-reveal-btn" type="button" onclick="window.v45ToggleMeaning()" style="background:#111827;color:#e5e7eb;border:1px dashed #374151;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;">👁️ إظهار المعنى</button>
+        <div id="vp-ar-wrap" style="display:none;margin-top:8px;padding:10px;border-radius:12px;background:#090b12;border:1px solid #1f2937;">
+          <div id="vp-ar" class="vp-ar" style="font-size:17px;font-weight:800;color:#ffffff;"></div>
+          <div id="vp-en" style="font-size:12px;color:#9ca3af;direction:ltr;margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- Pronunciation verification feedback -->
+      <div id="vp-speech-status" style="display:none;margin-top:10px;font-size:12px;font-weight:700;padding:7px 10px;border-radius:10px;"></div>
     </div>
-    <div class="vp-actions">
-      <button type="button" class="vp-btn" onclick="window.v45SpeakPopup()">استماع</button>
-      <button type="button" class="vp-btn-primary" onclick="window.v45MasterPopup()">أتقنتها</button>
+
+    <div class="vp-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+      <button type="button" class="vp-btn" onclick="window.v45SpeakPopup()" style="background:#18181b;color:#fff;border:1px solid #3f3f46;border-radius:10px;padding:10px;font-size:12px;font-weight:800;cursor:pointer;">🔊 استماع</button>
+      <button type="button" class="vp-btn" onclick="window.v45CheckSpeechPopup()" style="background:#18181b;color:#fff;border:1px solid #3f3f46;border-radius:10px;padding:10px;font-size:12px;font-weight:800;cursor:pointer;">🎤 تحقّق من نطقي</button>
+      <button type="button" class="vp-btn" onclick="window.v45StartRitualPopup()" style="background:#1e1b4b;color:#c7d2fe;border:1px solid #4338ca;border-radius:10px;padding:10px;font-size:12px;font-weight:800;cursor:pointer;">✨ طقس الإتقان</button>
+      <button type="button" class="vp-btn-primary" onclick="window.v45MasterPopup()" style="background:#ffffff;color:#000000;border:0;border-radius:10px;padding:10px;font-size:12px;font-weight:900;cursor:pointer;">✓ تم الإنجاز</button>
     </div>
   </div>
   <script id="v45-popup-script">
     (function(){
       let _popWord = null;
+      let _meaningVisible = false;
+
       function getUnmasteredTodayBatch() {
         try {
           if (typeof WORD_INDEX === 'undefined') return [];
           const out = [];
-          for (const w of WORD_INDEX.values()) {
-            if (!state.masteredMap || !state.masteredMap[w.id]) {
-              out.push({ id: w.id, fr: w.fr, ipa: w.ipa || '', ar: w.ar || '' });
+          for (const id in WORD_INDEX) {
+            const w = WORD_INDEX[id];
+            if (w && (!state || !state.masteredMap || !state.masteredMap[id])) {
+              out.push({ id: w.id, fr: w.fr || '', ipa: w.ipa || '', ar: w.ar || '' });
               if (out.length >= 20) break;
             }
           }
@@ -6518,6 +6557,15 @@ function openPassageItem(kind, itemId) {
           }
         } catch (e) {}
       };
+      window.v45MinimizePopup = function() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.minimizeBubble === 'function') {
+            window.AndroidBridge.minimizeBubble();
+          } else {
+            window.v45ClosePopup();
+          }
+        } catch (e) {}
+      };
       window.v45ClosePopup = function() {
         try {
           if (window.AndroidBridge && typeof window.AndroidBridge.closePopup === 'function') {
@@ -6527,10 +6575,100 @@ function openPassageItem(kind, itemId) {
           }
         } catch (e) {}
       };
+      window.v45ToggleMeaning = function() {
+        _meaningVisible = !_meaningVisible;
+        const wrap = document.getElementById('vp-ar-wrap');
+        const btn = document.getElementById('vp-reveal-btn');
+        if (wrap) wrap.style.display = _meaningVisible ? 'block' : 'none';
+        if (btn) btn.textContent = _meaningVisible ? '🙈 إخفاء المعنى' : '👁️ إظهار المعنى';
+      };
       window.v45SpeakPopup = function() {
         if (_popWord && typeof speakText === 'function') {
           speakText(_popWord.fr, 'fr-FR', 0.9);
         }
+      };
+      window.v45CheckSpeechPopup = function() {
+        const stEl = document.getElementById('vp-speech-status');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          if (stEl) {
+            stEl.style.display = 'block';
+            stEl.style.background = '#27272a';
+            stEl.style.color = '#fca5a5';
+            stEl.textContent = 'التعرف الصوتي غير مدعوم في هذا المتصفح.';
+          }
+          return;
+        }
+        if (stEl) {
+          stEl.style.display = 'block';
+          stEl.style.background = '#1e1b4b';
+          stEl.style.color = '#c7d2fe';
+          stEl.textContent = '🎙️ استمع الآن... انطق الكلمة بالفرنسية';
+        }
+        try {
+          const rec = new SR();
+          rec.lang = 'fr-FR';
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+          rec.onresult = (ev) => {
+            const target = (_popWord?.fr || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+            let matched = false;
+            let heard = '';
+            for (let i = 0; i < ev.results[0].length; i++) {
+              const t = ev.results[0][i].transcript.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+              if (!heard) heard = ev.results[0][i].transcript;
+              if (t && target && (t === target || t.includes(target) || target.includes(t))) {
+                matched = true;
+                break;
+              }
+            }
+            if (stEl) {
+              stEl.style.display = 'block';
+              if (matched) {
+                stEl.style.background = '#064e3b';
+                stEl.style.color = '#6ee7b7';
+                stEl.textContent = '✅ نطق ممتاز: ' + heard;
+              } else {
+                stEl.style.background = '#450a0a';
+                stEl.style.color = '#fca5a5';
+                stEl.textContent = '❌ سمعت "' + (heard || '...') + '" — حاول مجدداً';
+              }
+            }
+          };
+          rec.onerror = () => {
+            if (stEl) {
+              stEl.style.display = 'block';
+              stEl.style.background = '#450a0a';
+              stEl.style.color = '#fca5a5';
+              stEl.textContent = 'تعذر التقاط الصوت، تأكد من إذن الميكروفون.';
+            }
+          };
+          rec.start();
+        } catch (e) {}
+      };
+      window.v45StartRitualPopup = function() {
+        if (_popWord && typeof startWordRitual === 'function') {
+          document.documentElement.classList.remove('popup-mode');
+          startWordRitual(_popWord.id);
+        }
+      };
+      window.v45LoadPopupWord = function(w, count) {
+        if (!w) return;
+        _popWord = w;
+        _meaningVisible = false;
+        const wrap = document.getElementById('vp-ar-wrap');
+        const btn = document.getElementById('vp-reveal-btn');
+        const stEl = document.getElementById('vp-speech-status');
+        if (wrap) wrap.style.display = 'none';
+        if (btn) btn.textContent = '👁️ إظهار المعنى';
+        if (stEl) stEl.style.display = 'none';
+        document.getElementById('vp-fr').textContent = w.fr || '';
+        document.getElementById('vp-ipa').textContent = w.ipa || '';
+        document.getElementById('vp-ar').textContent = w.ar || '';
+        const enEl = document.getElementById('vp-en');
+        if (enEl) enEl.textContent = w.en || '';
+        const cTxt = (typeof count === 'number' && count > 0) ? ('المتراكم: ' + count) : 'كلمة اليوم';
+        document.getElementById('vp-progress').textContent = cTxt;
       };
       window.v45MasterPopup = function() {
         if (_popWord && typeof toggleMasterWord === 'function') {
@@ -6539,7 +6677,11 @@ function openPassageItem(kind, itemId) {
           }
           window.syncDailyWordsToAndroid();
         }
-        window.v45ClosePopup();
+        if (window.AndroidBridge && typeof window.AndroidBridge.completeCurrentQueuedWord === 'function') {
+          window.AndroidBridge.completeCurrentQueuedWord();
+        } else {
+          window.v45ClosePopup();
+        }
       };
       function initPopupIfRequested() {
         const params = new URLSearchParams(window.location.search);
@@ -6549,20 +6691,13 @@ function openPassageItem(kind, itemId) {
         }
         document.documentElement.classList.add('popup-mode');
         const wid = params.get('id');
+        const cnt = parseInt(params.get('count') || '0', 10);
         let w = (wid && typeof getWordById === 'function') ? getWordById(wid) : null;
         if (!w) {
           const list = getUnmasteredTodayBatch();
           if (list.length) w = list[0];
         }
-        if (w) {
-          _popWord = w;
-          document.getElementById('vp-fr').textContent = w.fr || '';
-          document.getElementById('vp-ipa').textContent = w.ipa || '';
-          document.getElementById('vp-ar').textContent = w.ar || '';
-          const done = (typeof getWordsMasteredOnDate === 'function' && typeof getTodayDateStr === 'function')
-            ? getWordsMasteredOnDate(getTodayDateStr()).length : 0;
-          document.getElementById('vp-progress').textContent = 'اليوم: ' + done + ' / 20';
-        }
+        if (w) window.v45LoadPopupWord(w, cnt);
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => setTimeout(initPopupIfRequested, 120));

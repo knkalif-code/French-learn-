@@ -19,7 +19,7 @@
   </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyBQTnpVp_Tk2FbtF_cT-XKdK2ih22CVQGE",
@@ -52,16 +52,9 @@
       try {
         const redir = await getRedirectResult(auth);
         if (finishWithResult(redir)) return;
-      } catch (e) {}
-      try {
-        const res = await signInWithPopup(auth, provider);
-        if (finishWithResult(res)) return;
+        await signInWithRedirect(auth, provider);
       } catch (e) {
-        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
-          await signInWithRedirect(auth, provider);
-          return;
-        }
-        statusEl.textContent = 'اضغط الزر لاختيار حساب Google.';
+        statusEl.textContent = 'اضغط الزر للمتابعة بحساب Google.';
         retryBtn.style.display = 'block';
       }
     }

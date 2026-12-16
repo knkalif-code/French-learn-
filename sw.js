@@ -1,5 +1,5 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v52';
+const VERSION = 'dft2000-v54';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v3';
@@ -30,21 +30,19 @@ const APP_FILE = /(?:\/|\.html|\.js|\.webmanifest|\.json)$/i;
 
 async function networkFirst(req) {
   const cache = await caches.open(VERSION);
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 7000);
-  try {
-    // always revalidate with the server so updates appear on the very next load
-    const res = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', signal: ctrl.signal });
-    clearTimeout(timer);
-    if (res && res.ok) cache.put(req.url, res.clone()).catch(() => {});
-    return res;
-  } catch (err) {
-    clearTimeout(timer);
-    const cached = await cache.match(req.url, { ignoreSearch: true });
-    if (cached) return cached;
-    if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
-    return Response.error();
-  }
+  const cached = await cache.match(req.url, { ignoreSearch: true });
+  const bgFetch = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+    .then((res) => {
+      if (res && res.ok) cache.put(req.url, res.clone()).catch(() => {});
+      return res;
+    })
+    .catch(() => null);
+  // Instant load from cache when available; revalidate silently in background
+  if (cached) return cached;
+  const fresh = await bgFetch;
+  if (fresh) return fresh;
+  if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
+  return Response.error();
 }
 
 async function cacheFirst(req) {
