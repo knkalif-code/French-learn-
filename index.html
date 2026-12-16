@@ -1177,121 +1177,120 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         <div id="profile-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     
-<div id="settings-modal" class="rounded-3xl p-4 sm:p-6 space-y-5 text-white">
-  <!-- Clean Settings Header -->
-  <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </div>
-      <div>
-        <h3 class="text-base font-black text-white leading-tight">الإعدادات</h3>
-        <p class="text-[11px] text-zinc-400">الحساب، الهوية، التذكير، والنسخ الاحتياطي</p>
-      </div>
-    </div>
-    <button id="close-settings-btn" type="button" aria-label="العودة للأعلى" class="pro-btn-secondary px-3 py-1.5 text-[11px]">↑ للأعلى</button>
-  </div>
-
-  <!-- Section 1: Account & Cloud Sync -->
-  <div class="space-y-2">
-    <p class="text-[11px] font-extrabold text-zinc-400 tracking-wide px-1">١. الحساب والمزامنة السحابية</p>
-    <div id="account-card" class="pro-set-card space-y-3"></div>
-  </div>
-
-  <!-- Section 2: Identity & Appearance -->
-  <div class="space-y-2">
-    <p class="text-[11px] font-extrabold text-zinc-400 tracking-wide px-1">٢. الهوية الشخصية والمظهر</p>
-    <div class="pro-set-card space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="set-prof-name" class="block text-[11px] font-bold text-zinc-400 mb-1.5">الاسم المعروض</label>
-          <input id="set-prof-name" type="text" maxlength="40" placeholder="اسمك..." class="pro-set-input font-bold" />
-        </div>
-        <div>
-          <label for="set-prof-bio" class="block text-[11px] font-bold text-zinc-400 mb-1.5">العبارة التعريفية</label>
-          <input id="set-prof-bio" type="text" maxlength="60" placeholder="مستمر في التعلم" class="pro-set-input" />
-        </div>
-      </div>
-
-      <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-zinc-300">الصورة الشخصية (أفاتار)</span>
-          <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
-            رفع صورة <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-        <div id="set-avatar-choices" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-zinc-300">خلفية التطبيق</span>
-          <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
-            رفع خلفية <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-        <div id="set-appbg-choices" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="theme-toggle-btn" type="button" class="pro-btn-secondary flex items-center justify-between w-full">
-          <span>المظهر (داكن / فاتح)</span>
-          <span id="theme-icon">🌙</span>
-        </button>
-        <button id="install-app-btn" type="button" class="pro-btn-secondary flex items-center justify-between w-full">
-          <span>تثبيت التطبيق على الجهاز</span>
-          <span>📲</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section 3: Daily Reminders -->
-  <div class="space-y-2">
-    <p class="text-[11px] font-extrabold text-zinc-400 tracking-wide px-1">٣. التذكير اليومي والتقويم</p>
-    <div class="pro-set-card space-y-3">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <span class="text-xs font-bold text-zinc-200">موعد المراجعة اليومية</span>
-        <span id="notif-status-text" class="text-[11px] text-zinc-400"></span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <input id="reminder-time-input" type="time" value="20:00" class="pro-set-input w-auto font-bold ltr" />
-        <button id="enable-notif-btn" type="button" class="pro-btn-primary">تفعيل الإشعارات</button>
-        <button id="test-notif-btn" type="button" class="pro-btn-secondary">تجربة</button>
-      </div>
-      <div class="flex flex-wrap gap-2 pt-1">
-        <button id="gcal-btn" type="button" class="pro-btn-secondary text-[11px]">تقويم جوجل</button>
-        <button id="ics-btn" type="button" class="pro-btn-secondary text-[11px]">ملف تقويم (.ics)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section 4: Data & Backup -->
-  <div class="space-y-2">
-    <p class="text-[11px] font-extrabold text-zinc-400 tracking-wide px-1">٤. البيانات والنسخ الاحتياطي</p>
-    <details class="pro-set-card">
-      <summary class="text-xs font-bold text-zinc-200 flex items-center justify-between cursor-pointer">
-        <span>إدارة بيانات التقدم وحزم الاختبارات (.json)</span>
-        <span class="text-zinc-400">▾</span>
-      </summary>
-      <div class="mt-3.5 pt-3 border-t border-zinc-800 space-y-2.5">
-        <div class="flex flex-wrap gap-2">
-          <button id="export-progress-btn" type="button" class="pro-btn-primary">نسخ رمز التقدم</button>
-          <label for="quiz-import-file" class="pro-btn-secondary cursor-pointer">استيراد حزمة (.json)</label>
-          <input id="quiz-import-file" type="file" accept=".json,application/json" class="hidden" />
-          <button id="import-progress-toggle-btn" type="button" class="pro-btn-secondary">استيراد رمز نصي</button>
-        </div>
-        <div id="import-box" class="hidden space-y-2 pt-1">
-          <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="pro-set-input ltr"></textarea>
-          <button id="confirm-import-btn" type="button" class="pro-btn-primary">تأكيد الاستيراد</button>
-        </div>
-      </div>
-    </details>
-  </div>
-</div>
 </section>
   
-    <!-- INLINE VIEW: DAILY BALANCED PLAN (20 WORDS) -->
+    
+    <!-- INLINE VIEW: SETTINGS (DEDICATED VIEW VIA GEAR ICON) -->
+    <section id="settings-modal" class="hidden rounded-3xl p-4 sm:p-6 space-y-5 bg-[#000000] text-white">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3 class="text-base font-black text-white">الإعدادات</h3>
+        </div>
+        <button id="close-settings-btn" type="button" aria-label="رجوع" class="pro-btn-secondary px-3 py-1.5 text-xs">← رجوع</button>
+      </div>
+
+      <!-- 1. Account -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-extrabold text-zinc-400 px-1">الحساب</p>
+        <div id="account-card" class="pro-set-card"></div>
+      </div>
+
+      <!-- 2. Identity & Appearance -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-extrabold text-zinc-400 px-1">الهوية والمظهر</p>
+        <div class="pro-set-card space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="set-prof-name" class="block text-[11px] font-bold text-zinc-400 mb-1.5">الاسم</label>
+              <input id="set-prof-name" type="text" maxlength="40" placeholder="اسمك..." class="pro-set-input font-bold" />
+            </div>
+            <div>
+              <label for="set-prof-bio" class="block text-[11px] font-bold text-zinc-400 mb-1.5">العبارة التعريفية</label>
+              <input id="set-prof-bio" type="text" maxlength="60" placeholder="مستمر في التعلم" class="pro-set-input" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-300">الصورة الشخصية</span>
+              <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
+                رفع صورة <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="set-avatar-choices" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-300">خلفية التطبيق</span>
+              <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
+                رفع خلفية <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="set-appbg-choices" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="theme-toggle-btn" type="button" class="pro-btn-secondary flex items-center justify-between w-full">
+              <span>المظهر (داكن / فاتح)</span>
+              <span id="theme-icon">🌙</span>
+            </button>
+            <button id="install-app-btn" type="button" class="pro-btn-secondary flex items-center justify-between w-full">
+              <span>تثبيت التطبيق</span>
+              <span>📲</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Daily Reminders -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-extrabold text-zinc-400 px-1">التذكير اليومي</p>
+        <div class="pro-set-card space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-zinc-200">موعد التذكير</span>
+            <span id="notif-status-text" class="text-[11px] text-zinc-400"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="reminder-time-input" type="time" value="20:00" class="pro-set-input w-auto font-bold ltr" />
+            <button id="enable-notif-btn" type="button" class="pro-btn-primary">تفعيل الإشعارات</button>
+            <button id="test-notif-btn" type="button" class="pro-btn-secondary">تجربة</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="gcal-btn" type="button" class="pro-btn-secondary text-[11px]">تقويم جوجل</button>
+            <button id="ics-btn" type="button" class="pro-btn-secondary text-[11px]">ملف تقويم (.ics)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Data & Backup -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-extrabold text-zinc-400 px-1">البيانات والنسخ الاحتياطي</p>
+        <details class="pro-set-card">
+          <summary class="text-xs font-bold text-zinc-200 flex items-center justify-between cursor-pointer">
+            <span>النسخ الاحتياطي واستيراد الحزم (.json)</span>
+            <span class="text-zinc-400">▾</span>
+          </summary>
+          <div class="mt-3.5 pt-3 border-t border-zinc-800 space-y-2.5">
+            <div class="flex flex-wrap gap-2">
+              <button id="export-progress-btn" type="button" class="pro-btn-primary">نسخ رمز التقدم</button>
+              <label for="quiz-import-file" class="pro-btn-secondary cursor-pointer">استيراد حزمة (.json)</label>
+              <input id="quiz-import-file" type="file" accept=".json,application/json" class="hidden" />
+              <button id="import-progress-toggle-btn" type="button" class="pro-btn-secondary">استيراد رمز نصي</button>
+            </div>
+            <div id="import-box" class="hidden space-y-2 pt-1">
+              <textarea id="import-textarea" rows="3" placeholder="ألصق رمز التقدم JSON هنا..." class="pro-set-input ltr"></textarea>
+              <button id="confirm-import-btn" type="button" class="pro-btn-primary">تأكيد الاستيراد</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+<!-- INLINE VIEW: DAILY BALANCED PLAN (20 WORDS) -->
     <section id="daily-plan-modal" class="hidden rounded-3xl p-4 sm:p-6 space-y-4 bg-[#000000] text-white">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5">
         <div>
@@ -1304,6 +1303,77 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     </section>
 
   </main>
+
+  <!-- MODAL: CLEAN AUTHENTICATION POPUP (ONLY ON SIGN IN) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-[#000000] flex flex-col items-center justify-center p-4 overflow-y-auto">
+    <button id="close-auth-modal-btn" type="button" aria-label="إغلاق" class="fixed top-4 left-4 w-10 h-10 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+    <div class="w-full max-w-md space-y-5">
+      <!-- Brand Header -->
+      <div class="flex items-center gap-2.5 px-1">
+        <div class="w-8 h-8 rounded-lg overflow-hidden shrink-0">
+          <svg viewBox="0 0 44 44" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="42" height="42" rx="12" fill="#0a0d18" stroke="#27272a" stroke-width="1.5"/>
+            <path d="M11 31h6v-5h5v-5h5v-6" fill="none" stroke="#818cf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="14" r="2.2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span class="text-lg font-black text-white tracking-tight">مِرقاة</span>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="rounded-2xl bg-[#090a0f] border border-zinc-800/90 p-5 sm:p-6 space-y-5">
+        <h2 id="auth-modal-title" class="text-xl font-black text-white">تسجيل الدخول</h2>
+
+        <!-- Google Button -->
+        <button id="auth-google-btn" type="button" class="w-full h-12 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 8.9 0 11.1 0 13.5s.6 4.6 1.6 6.5l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
+          </svg>
+          <span>المتابعة عبر Google</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-zinc-800"></div>
+          <span class="text-xs font-bold text-zinc-500">أو</span>
+          <div class="h-px flex-1 bg-zinc-800"></div>
+        </div>
+
+        <!-- Email & Password -->
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="auth-email-input" class="block text-xs font-bold text-zinc-300">البريد الإلكتروني</label>
+            <input id="auth-email-input" type="email" autocomplete="email" class="w-full h-11 rounded-xl bg-[#05060a] border border-zinc-800 focus:border-indigo-400 px-3.5 text-sm text-white outline-none ltr" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="auth-pass-input" class="text-xs font-bold text-zinc-300">كلمة المرور</label>
+              <button id="auth-forgot-btn" type="button" class="text-xs font-bold text-indigo-400 hover:text-indigo-300 cursor-pointer">نسيت كلمة المرور؟</button>
+            </div>
+            <div class="relative">
+              <input id="auth-pass-input" type="password" autocomplete="current-password" class="w-full h-11 rounded-xl bg-[#05060a] border border-zinc-800 focus:border-indigo-400 px-3.5 pl-10 text-sm text-white outline-none ltr" />
+              <button id="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور" class="absolute inset-y-0 left-3 flex items-center text-zinc-400 hover:text-white cursor-pointer">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="auth-submit-btn" type="button" class="w-full h-12 rounded-xl bg-[#7b84ff] hover:bg-[#6a74ff] text-[#05070e] font-black text-sm transition cursor-pointer">تسجيل الدخول</button>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="text-center text-xs text-zinc-400 pt-1">
+          <span id="auth-mode-prompt">ليس لديك حساب؟</span>
+          <button id="auth-mode-toggle" type="button" class="font-bold text-indigo-400 hover:text-indigo-300 cursor-pointer mr-1">أنشئ حساباً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- MOBILE BOTTOM APP BAR (4 CLEAN TABS) -->
   <nav id="mobile-bottom-nav" aria-label="تنقل التطبيق" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 pb-safe shadow-lg">
@@ -3262,6 +3332,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     function openDailyPlanModal() {
       renderDailyPlanModal();
       TABS.forEach((t2) => { const v = $('view-' + t2); if (v) v.classList.add('hidden'); });
+      if ($('settings-modal')) $('settings-modal').classList.add('hidden');
       $('daily-plan-modal').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -5532,7 +5603,7 @@ function openPassageItem(kind, itemId) {
       if (instant) { void pill.offsetWidth; pill.classList.remove('no-anim'); }
     }
     let tabSaveTimer = null, tabRenderRaf = 0;
-    function switchTab(tab) { clearKeyboardOpen(); if ($('daily-plan-modal')) $('daily-plan-modal').classList.add('hidden');
+    function switchTab(tab) { clearKeyboardOpen(); if ($('daily-plan-modal')) $('daily-plan-modal').classList.add('hidden'); if ($('settings-modal')) $('settings-modal').classList.add('hidden');
       const next = TABS.includes(tab) ? tab : 'learn';
       const changed = next !== state.activeTab;
       if (!changed && $('view-' + next) && !$('view-' + next).classList.contains('hidden')) {
@@ -5576,74 +5647,41 @@ function openPassageItem(kind, itemId) {
     function renderAccountCard() {
       const card = $('account-card'); if (!card) return;
       const u = ui.authUser;
-      const syncTxt = ui.lastSyncAt ? new Date(ui.lastSyncAt).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }) : 'متصل';
       const androidOverlayBtn = (window.AndroidBridge && typeof window.AndroidBridge.requestOverlayPermission === 'function')
-        ? `<button type="button" id="acct-overlay-btn" class="pro-btn-secondary w-full mt-2">تفعيل إذن النافذة العائمة فوق التطبيقات</button>`
+        ? `<button type="button" id="acct-overlay-btn" class="pro-btn-secondary w-full mt-3">إذن النافذة العائمة فوق التطبيقات</button>`
         : '';
       if (u) {
         const name = u.displayName || (u.email ? u.email.split('@')[0] : 'مستخدم');
         card.innerHTML = `
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              ${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" class="w-11 h-11 rounded-full border border-zinc-700 shrink-0" />` : `<div class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center font-black shrink-0">${esc(name[0] || 'U')}</div>`}
+              ${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" class="w-10 h-10 rounded-full border border-zinc-700 shrink-0" />` : `<div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-black shrink-0">${esc(name[0] || 'U')}</div>`}
               <div class="min-w-0">
                 <p class="text-sm font-black text-white truncate">${esc(name)}</p>
                 <p class="text-xs text-zinc-400 ltr truncate">${esc(u.email || '')}</p>
-                <p class="text-[11px] font-bold text-emerald-400 mt-0.5">☁️ المزامنة السحابية مفعلة (${esc(syncTxt)})</p>
               </div>
             </div>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <button type="button" id="acct-sync-btn" class="pro-btn-primary">☁️ مزامنة الآن</button>
-            <button type="button" id="acct-signout-btn" class="pro-btn-secondary text-rose-400 border-rose-900/60">تسجيل الخروج</button>
+            <button type="button" id="acct-signout-btn" class="pro-btn-secondary text-rose-400 border-rose-900/60 shrink-0">تسجيل الخروج</button>
           </div>
           ${androidOverlayBtn}`;
-        $('acct-sync-btn').onclick = () => { if (typeof window.dftSyncNow === 'function') window.dftSyncNow(state); };
         $('acct-signout-btn').onclick = () => { if (typeof window.dftSignOut === 'function') window.dftSignOut(); };
         if ($('acct-overlay-btn')) $('acct-overlay-btn').onclick = () => window.AndroidBridge.requestOverlayPermission();
       } else {
         card.innerHTML = `
-          <div class="space-y-3">
-            <div>
-              <p class="text-sm font-black text-white">تسجيل الدخول والمزامنة السحابية</p>
-              <p class="text-[11px] text-zinc-400 mt-0.5">سجّل بالبريد الإلكتروني وكلمة المرور لحفظ تقدمك بين الأجهزة.</p>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white">الحساب</p>
+                <p class="text-xs text-zinc-500">غير مسجل</p>
+              </div>
             </div>
-            <div class="space-y-2">
-              <input id="auth-email-input" type="email" placeholder="البريد الإلكتروني" class="pro-set-input ltr" autocomplete="email" />
-              <input id="auth-pass-input" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" class="pro-set-input ltr" autocomplete="current-password" />
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="acct-email-signin-btn" class="pro-btn-primary flex-1">دخول</button>
-              <button type="button" id="acct-email-signup-btn" class="pro-btn-secondary flex-1">حساب جديد</button>
-              <button type="button" id="acct-email-reset-btn" class="pro-btn-secondary text-zinc-300">نسيت الكلمة؟</button>
-            </div>
-            ${!window.AndroidBridge ? `
-            <div class="flex items-center gap-2 pt-1">
-              <div class="h-px flex-1 bg-zinc-800"></div>
-              <span class="text-[10px] text-zinc-500">أو</span>
-              <div class="h-px flex-1 bg-zinc-800"></div>
-            </div>
-            <button type="button" id="acct-signin-btn" class="pro-btn-secondary w-full">المتابعة عبر حساب Google</button>
-            ` : ''}
-            ${androidOverlayBtn}
-          </div>`;
-        const getCreds = () => ({
-          email: ($('auth-email-input') ? $('auth-email-input').value : '').trim(),
-          pass: $('auth-pass-input') ? $('auth-pass-input').value : ''
-        });
-        $('acct-email-signin-btn').onclick = () => {
-          const { email, pass } = getCreds();
-          if (typeof window.dftEmailSignIn === 'function') window.dftEmailSignIn(email, pass);
-        };
-        $('acct-email-signup-btn').onclick = () => {
-          const { email, pass } = getCreds();
-          if (typeof window.dftEmailSignUp === 'function') window.dftEmailSignUp(email, pass);
-        };
-        $('acct-email-reset-btn').onclick = () => {
-          const { email } = getCreds();
-          if (typeof window.dftEmailReset === 'function') window.dftEmailReset(email);
-        };
-        if ($('acct-signin-btn')) $('acct-signin-btn').onclick = () => { if (typeof window.dftSignIn === 'function') window.dftSignIn(); };
+            <button type="button" id="acct-open-auth-btn" class="pro-btn-primary shrink-0">تسجيل الدخول</button>
+          </div>
+          ${androidOverlayBtn}`;
+        $('acct-open-auth-btn').onclick = () => { if (typeof window.openAuthModal === 'function') window.openAuthModal('signin'); };
         if ($('acct-overlay-btn')) $('acct-overlay-btn').onclick = () => window.AndroidBridge.requestOverlayPermission();
       }
     }
@@ -5902,7 +5940,7 @@ function openPassageItem(kind, itemId) {
           renderAxisPickerList();
           break;
         }
-        case 'opensettings': switchTab('profile'); renderSettingsProfileControls(); renderAccountCard(); updateNotificationStatusText(); setTimeout(() => { const sm = $('settings-modal'); if (sm) sm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); break;
+        case 'opensettings': if (typeof window.openSettingsView === 'function') window.openSettingsView(); break;
         case 'openranks': openRanksModal(); break;
         case 'closeranks': closeRanksModal(); break;
         case 'setav': state.avatar = el.dataset.val; saveState(); applyLiveBackground(); renderSettingsProfileControls(); if (!$('view-profile').classList.contains('hidden')) renderProfileView(); break;
@@ -6113,8 +6151,20 @@ function openPassageItem(kind, itemId) {
     });
 
     document.querySelectorAll('.nav-tab, .bottom-tab').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
-    if ($('open-settings-btn')) $('open-settings-btn').onclick = () => { switchTab('profile'); renderSettingsProfileControls(); renderAccountCard(); updateNotificationStatusText(); setTimeout(() => { const sm = $('settings-modal'); if (sm) sm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
-    if ($('close-settings-btn')) $('close-settings-btn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.openSettingsView = function () {
+      TABS.forEach((t2) => { const v = $('view-' + t2); if (v) v.classList.add('hidden'); });
+      if ($('daily-plan-modal')) $('daily-plan-modal').classList.add('hidden');
+      renderSettingsProfileControls(); renderAccountCard(); updateNotificationStatusText();
+      if ($('settings-modal')) $('settings-modal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.closeSettingsView = function () {
+      if ($('settings-modal')) $('settings-modal').classList.add('hidden');
+      const v = $('view-' + (state.activeTab || 'profile'));
+      if (v) v.classList.remove('hidden');
+    };
+    if ($('open-settings-btn')) $('open-settings-btn').onclick = window.openSettingsView;
+    if ($('close-settings-btn')) $('close-settings-btn').onclick = window.closeSettingsView;
     $('theme-toggle-btn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
 
     let searchTimer = null;
@@ -6499,6 +6549,84 @@ function openPassageItem(kind, itemId) {
 
 
   
+
+
+  <script id="v48-auth-modal-script">
+    (function () {
+      let authMode = 'signin';
+      function syncAuthModalMode() {
+        const title = document.getElementById('auth-modal-title');
+        const btn = document.getElementById('auth-submit-btn');
+        const prompt = document.getElementById('auth-mode-prompt');
+        const toggle = document.getElementById('auth-mode-toggle');
+        const forgot = document.getElementById('auth-forgot-btn');
+        if (authMode === 'signup') {
+          if (title) title.textContent = 'إنشاء حساب';
+          if (btn) btn.textContent = 'إنشاء حساب';
+          if (prompt) prompt.textContent = 'لديك حساب بالفعل؟';
+          if (toggle) toggle.textContent = 'تسجيل الدخول';
+          if (forgot) forgot.classList.add('hidden');
+        } else {
+          if (title) title.textContent = 'تسجيل الدخول';
+          if (btn) btn.textContent = 'تسجيل الدخول';
+          if (prompt) prompt.textContent = 'ليس لديك حساب؟';
+          if (toggle) toggle.textContent = 'أنشئ حساباً';
+          if (forgot) forgot.classList.remove('hidden');
+        }
+      }
+      window.openAuthModal = function (mode) {
+        authMode = mode === 'signup' ? 'signup' : 'signin';
+        syncAuthModalMode();
+        const m = document.getElementById('auth-modal');
+        if (m) m.classList.remove('hidden');
+      };
+      window.closeAuthModal = function () {
+        const m = document.getElementById('auth-modal');
+        if (m) m.classList.add('hidden');
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        const closeBtn = document.getElementById('close-auth-modal-btn');
+        if (closeBtn) closeBtn.onclick = window.closeAuthModal;
+        const modal = document.getElementById('auth-modal');
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) window.closeAuthModal(); });
+        const toggleBtn = document.getElementById('auth-mode-toggle');
+        if (toggleBtn) toggleBtn.onclick = () => { authMode = authMode === 'signin' ? 'signup' : 'signin'; syncAuthModalMode(); };
+        const eyeBtn = document.getElementById('auth-eye-btn');
+        const passIn = document.getElementById('auth-pass-input');
+        if (eyeBtn && passIn) {
+          eyeBtn.onclick = () => {
+            passIn.type = passIn.type === 'password' ? 'text' : 'password';
+          };
+        }
+        const googleBtn = document.getElementById('auth-google-btn');
+        if (googleBtn) googleBtn.onclick = () => { if (typeof window.dftSignIn === 'function') window.dftSignIn(); };
+        const forgotBtn = document.getElementById('auth-forgot-btn');
+        if (forgotBtn) {
+          forgotBtn.onclick = () => {
+            const email = (document.getElementById('auth-email-input')?.value || '').trim();
+            if (typeof window.dftEmailReset === 'function') window.dftEmailReset(email);
+          };
+        }
+        const submitBtn = document.getElementById('auth-submit-btn');
+        if (submitBtn) {
+          submitBtn.onclick = () => {
+            const email = (document.getElementById('auth-email-input')?.value || '').trim();
+            const pass = document.getElementById('auth-pass-input')?.value || '';
+            if (authMode === 'signup') {
+              if (typeof window.dftEmailSignUp === 'function') window.dftEmailSignUp(email, pass);
+            } else {
+              if (typeof window.dftEmailSignIn === 'function') window.dftEmailSignIn(email, pass);
+            }
+          };
+        }
+      });
+      const prevSetAuth = window.dftSetAuthUi;
+      window.dftSetAuthUi = function (u) {
+        if (typeof prevSetAuth === 'function') prevSetAuth(u);
+        if (u && typeof window.closeAuthModal === 'function') window.closeAuthModal();
+      };
+    })();
+  </script>
 
 </body>
 </html>
