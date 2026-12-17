@@ -1239,43 +1239,64 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         </div>
       </div>
 
-      <!-- 3. Daily Reminders -->
+      <!-- 3. Floating Bubble Scheduler -->
       <div class="space-y-2">
-        <p class="text-[11px] font-extrabold text-zinc-400 px-1">التذكير اليومي</p>
+        <p class="text-[11px] font-extrabold text-zinc-400 px-1">جدولة الفقاعات العائمة</p>
         <div class="pro-set-card space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-bold text-zinc-200">موعد التذكير</span>
-            <span id="notif-status-text" class="text-[11px] text-zinc-400"></span>
+            <span class="text-xs font-bold text-zinc-200">حالة الجدولة</span>
+            <span id="bubble-sched-status" class="text-[11px] text-zinc-400"></span>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="reminder-time-input" type="time" value="20:00" class="pro-set-input w-auto font-bold ltr" />
-            <button id="enable-notif-btn" type="button" class="pro-btn-primary">تفعيل الإشعارات</button>
-            <button id="test-notif-btn" type="button" class="pro-btn-secondary">تجربة إشعار</button>
-            <button id="test-bubble-btn" type="button" class="pro-btn-secondary">تجربة النافذة العائمة</button>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="notif-start-hour" class="block text-[10px] text-zinc-500 mb-1">بداية اليوم</label>
+              <input id="notif-start-hour" type="time" value="09:00" class="pro-set-input font-bold ltr" />
+            </div>
+            <div>
+              <label for="notif-end-hour" class="block text-[10px] text-zinc-500 mb-1">نهاية اليوم</label>
+              <input id="notif-end-hour" type="time" value="22:00" class="pro-set-input font-bold ltr" />
+            </div>
+            <div>
+              <label for="notif-daily-goal" class="block text-[10px] text-zinc-500 mb-1">الهدف اليومي</label>
+              <input id="notif-daily-goal" type="number" min="1" max="50" value="20" class="pro-set-input font-bold ltr" />
+            </div>
           </div>
           <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-            <p class="text-[11px] font-bold text-zinc-400">أوقات إرسال كلمات اليوم (تجنب منتصف الليل والفجر)</p>
-            <div class="grid grid-cols-2 gap-2">
+            <p class="text-[11px] font-bold text-zinc-400">كثافة الكلمات حسب الفترات</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label for="notif-start-hour" class="block text-[10px] text-zinc-500 mb-1">من الساعة</label>
-                <input id="notif-start-hour" type="time" value="09:00" class="pro-set-input font-bold ltr" />
+                <label for="sched-morning" class="block text-[10px] text-zinc-500 mb-1">الصباح (06–12)</label>
+                <select id="sched-morning" class="pro-set-input font-bold">
+                  <option value="off">إيقاف</option>
+                  <option value="light">خفيف (كل ساعتين)</option>
+                  <option value="balanced" selected>متوازن (كل ساعة)</option>
+                  <option value="intense">مكثّف (كلمتان/ساعة)</option>
+                </select>
               </div>
               <div>
-                <label for="notif-end-hour" class="block text-[10px] text-zinc-500 mb-1">إلى الساعة</label>
-                <input id="notif-end-hour" type="time" value="22:00" class="pro-set-input font-bold ltr" />
+                <label for="sched-afternoon" class="block text-[10px] text-zinc-500 mb-1">الظهيرة (12–18)</label>
+                <select id="sched-afternoon" class="pro-set-input font-bold">
+                  <option value="off">إيقاف</option>
+                  <option value="light">خفيف (كل ساعتين)</option>
+                  <option value="balanced" selected>متوازن (كل ساعة)</option>
+                  <option value="intense">مكثّف (كلمتان/ساعة)</option>
+                </select>
+              </div>
+              <div>
+                <label for="sched-evening" class="block text-[10px] text-zinc-500 mb-1">المساء (18–23)</label>
+                <select id="sched-evening" class="pro-set-input font-bold">
+                  <option value="off">إيقاف</option>
+                  <option value="light" selected>خفيف (كل ساعتين)</option>
+                  <option value="balanced">متوازن (كل ساعة)</option>
+                  <option value="intense">مكثّف (كلمتان/ساعة)</option>
+                </select>
               </div>
             </div>
           </div>
-          <details class="pt-2 border-t border-zinc-800/80">
-            <summary class="text-[11px] font-bold text-zinc-400 cursor-pointer flex items-center justify-between">
-              <span>إضافات اختيارية (تذكير بالتقويم)</span>
-              <span>▾</span>
-            </summary>
-            <div class="flex flex-wrap gap-2 pt-2.5">
-              <button id="gcal-btn" type="button" class="pro-btn-secondary text-[11px]">تقويم جوجل</button>
-              <button id="ics-btn" type="button" class="pro-btn-secondary text-[11px]">ملف تقويم (.ics)</button>
-            </div>
-          </details>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="test-bubble-btn" type="button" class="pro-btn-primary">تجربة النافذة العائمة</button>
+            <button id="battery-unrestricted-btn" type="button" class="pro-btn-secondary hidden">تفعيل العمل الدائم (البطارية)</button>
+          </div>
         </div>
       </div>
     </section>
@@ -6178,17 +6199,7 @@ function openPassageItem(kind, itemId) {
     
     
     
-    $('reminder-time-input').onchange = (e) => { if (e.target.value) { state.reminderTime = e.target.value; state.lastNotifDate = ''; saveState(); syncSettingsToSW(); updateNotificationStatusText(); } };
-    $('enable-notif-btn').onclick = enableNotifications;
-    $('test-notif-btn').onclick = async () => {
-      if (!('Notification' in window)) { showToast('متصفحك لا يدعم الإشعارات.', 'error'); return; }
-      if (Notification.permission !== 'granted') { await enableNotifications(); if (Notification.permission !== 'granted') return; }
-      const ok = await showNotif('تجربة الإشعار 🔔', 'الإشعارات تعمل بنجاح!');
-      if (!ok) showToast('تعذر عرض الإشعار.', 'error');
-    };
-    $('gcal-btn').onclick = openGoogleCalendar;
-    $('ics-btn').onclick = downloadIcs;
-
+                    
     if ($('para-family-filter')) $('para-family-filter').onchange = (e) => { state.paraFamily = e.target.value; state.paraPage = 1; saveState(); renderParagraphsView(); };
     if ($('insp-speak-btn')) $('insp-speak-btn').onclick = () => { const w = getWordById(ui.inspectorId); if (w) speakText(w.fr, 'fr-FR'); };
     if ($('insp-master-btn')) $('insp-master-btn').onclick = () => { if (ui.inspectorId) { if (state.masteredMap[ui.inspectorId]) toggleMasterWord(ui.inspectorId); else startWordRitual(ui.inspectorId); } };
@@ -6797,30 +6808,79 @@ function openPassageItem(kind, itemId) {
         }
         // Refresh account card on resume so overlay permission button disappears immediately once granted
         if (typeof renderAccountCard === 'function') renderAccountCard();
+        if (typeof refreshSchedStatus === 'function') refreshSchedStatus();
+      }
+
+      function refreshSchedStatus() {
+        const stEl = document.getElementById('bubble-sched-status');
+        const batBtn = document.getElementById('battery-unrestricted-btn');
+        if (!window.AndroidBridge) {
+          if (stEl) stEl.textContent = 'تعمل الجدولة التلقائية داخل تطبيق الأندرويد';
+          if (batBtn) batBtn.classList.add('hidden');
+          return;
+        }
+        if (stEl && typeof window.AndroidBridge.getNextBubbleInfo === 'function') {
+          try { stEl.textContent = window.AndroidBridge.getNextBubbleInfo(); } catch (_) {}
+        }
+        if (batBtn && typeof window.AndroidBridge.isBatteryUnrestricted === 'function') {
+          try {
+            const ok = window.AndroidBridge.isBatteryUnrestricted();
+            batBtn.classList.toggle('hidden', !!ok);
+            batBtn.onclick = () => {
+              if (typeof window.AndroidBridge.requestBatteryUnrestricted === 'function') {
+                window.AndroidBridge.requestBatteryUnrestricted();
+              }
+            };
+          } catch (_) {}
+        }
       }
 
       function initNotifWindowInputs() {
         const sIn = document.getElementById('notif-start-hour');
         const eIn = document.getElementById('notif-end-hour');
+        const gIn = document.getElementById('notif-daily-goal');
+        const mIn = document.getElementById('sched-morning');
+        const aIn = document.getElementById('sched-afternoon');
+        const vIn = document.getElementById('sched-evening');
         if (!sIn || !eIn) return;
-        const savedStart = localStorage.getItem('talq_notif_start') || '09:00';
-        const savedEnd = localStorage.getItem('talq_notif_end') || '22:00';
-        sIn.value = savedStart;
-        eIn.value = savedEnd;
+
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('talq_schedule_cfg') || '{}') || {}; } catch (_) {}
+        sIn.value = saved.startTime || localStorage.getItem('talq_notif_start') || '09:00';
+        eIn.value = saved.endTime || localStorage.getItem('talq_notif_end') || '22:00';
+        if (gIn) gIn.value = saved.dailyGoal || 20;
+        if (mIn) mIn.value = saved.morning || 'balanced';
+        if (aIn) aIn.value = saved.afternoon || 'balanced';
+        if (vIn) vIn.value = saved.evening || 'light';
 
         function pushWindow() {
           const sv = sIn.value || '09:00';
           const ev = eIn.value || '22:00';
-          localStorage.setItem('talq_notif_start', sv);
-          localStorage.setItem('talq_notif_end', ev);
           const sh = parseInt(sv.split(':')[0], 10);
           const eh = parseInt(ev.split(':')[0], 10);
-          if (window.AndroidBridge && typeof window.AndroidBridge.setNotifWindow === 'function') {
-            window.AndroidBridge.setNotifWindow(isNaN(sh) ? 9 : sh, isNaN(eh) ? 22 : eh);
+          const cfg = {
+            startTime: sv,
+            endTime: ev,
+            startHour: isNaN(sh) ? 9 : sh,
+            endHour: isNaN(eh) ? 22 : eh,
+            dailyGoal: Math.max(1, Math.min(50, parseInt(gIn ? gIn.value : '20', 10) || 20)),
+            morning: mIn ? mIn.value : 'balanced',
+            afternoon: aIn ? aIn.value : 'balanced',
+            evening: vIn ? vIn.value : 'light'
+          };
+          localStorage.setItem('talq_notif_start', sv);
+          localStorage.setItem('talq_notif_end', ev);
+          localStorage.setItem('talq_schedule_cfg', JSON.stringify(cfg));
+          if (window.AndroidBridge) {
+            if (typeof window.AndroidBridge.saveScheduleConfig === 'function') {
+              window.AndroidBridge.saveScheduleConfig(JSON.stringify(cfg));
+            } else if (typeof window.AndroidBridge.setNotifWindow === 'function') {
+              window.AndroidBridge.setNotifWindow(cfg.startHour, cfg.endHour);
+            }
           }
+          setTimeout(refreshSchedStatus, 250);
         }
-        sIn.addEventListener('change', pushWindow);
-        eIn.addEventListener('change', pushWindow);
+        [sIn, eIn, gIn, mIn, aIn, vIn].forEach((el) => { if (el) el.addEventListener('change', pushWindow); });
         pushWindow();
       }
 
@@ -6901,7 +6961,8 @@ function openPassageItem(kind, itemId) {
                   en: 'Hello / Good morning',
                   examples: [
                     { fr: 'Bonjour, comment allez-vous ?', en: 'Hello, how are you?', ar: 'مرحباً، كيف حالك؟' },
-                    { fr: 'Bonjour tout le monde !', en: 'Hello everyone!', ar: 'مرحباً بالجميع!' }
+                    { fr: 'Bonjour tout le monde !', en: 'Hello everyone!', ar: 'مرحباً بالجميع!' },
+                    { fr: 'Je dis bonjour à mes voisins.', en: 'I say hello to my neighbors.', ar: 'أقول مرحباً لجيراني.' }
                   ]
                 },
                 {
@@ -6912,7 +6973,8 @@ function openPassageItem(kind, itemId) {
                   en: 'Thank you',
                   examples: [
                     { fr: 'Merci pour votre aide.', en: 'Thank you for your help.', ar: 'شكراً لمساعدتك.' },
-                    { fr: 'Merci beaucoup !', en: 'Thank you very much!', ar: 'شكراً جزيلاً!' }
+                    { fr: 'Merci beaucoup !', en: 'Thank you very much!', ar: 'شكراً جزيلاً!' },
+                    { fr: 'Elle a dit merci.', en: 'She said thank you.', ar: 'قالت شكراً.' }
                   ]
                 }
               ];
