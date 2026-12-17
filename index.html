@@ -6534,7 +6534,7 @@ function openPassageItem(kind, itemId) {
             ipa: w.ipa || '',
             ar: w.ar || '',
             en: w.en || '',
-            examples: Array.isArray(w.examples) ? w.examples.slice(0, 1) : []
+            examples: Array.isArray(w.examples) ? w.examples.slice(0, 3) : []
           }));
         } catch (e) { return []; }
       }
@@ -6880,14 +6880,41 @@ function openPassageItem(kind, itemId) {
               if (typeof buildBalancedDailyWords === 'function') {
                 const plan = buildBalancedDailyWords();
                 if (plan && Array.isArray(plan.words) && plan.words.length) {
-                  sample = plan.words.slice(0, 2).map((w) => ({ id: w.id, fr: w.fr || '', ipa: w.ipa || '', ar: w.ar || '' }));
+                  sample = plan.words.slice(0, 2).map((w) => ({
+                    id: w.id,
+                    fr: w.fr || '',
+                    ipa: w.ipa || '',
+                    ar: w.ar || '',
+                    en: w.en || '',
+                    examples: Array.isArray(w.examples) ? w.examples.slice(0, 3) : []
+                  }));
                 }
               }
             } catch (_) {}
             if (!sample.length) {
               sample = [
-                { id: 'test_1', fr: 'Bonjour', ipa: '/bɔ̃.ʒuʁ/', ar: 'صباح الخير' },
-                { id: 'test_2', fr: 'Merci', ipa: '/mɛʁ.si/', ar: 'شكراً' }
+                {
+                  id: 'test_1',
+                  fr: 'Bonjour',
+                  ipa: '/bɔ̃ʒuʁ/',
+                  ar: 'مرحباً / صباح الخير',
+                  en: 'Hello / Good morning',
+                  examples: [
+                    { fr: 'Bonjour, comment allez-vous ?', en: 'Hello, how are you?', ar: 'مرحباً، كيف حالك؟' },
+                    { fr: 'Bonjour tout le monde !', en: 'Hello everyone!', ar: 'مرحباً بالجميع!' }
+                  ]
+                },
+                {
+                  id: 'test_2',
+                  fr: 'Merci',
+                  ipa: '/mɛʁsi/',
+                  ar: 'شكراً',
+                  en: 'Thank you',
+                  examples: [
+                    { fr: 'Merci pour votre aide.', en: 'Thank you for your help.', ar: 'شكراً لمساعدتك.' },
+                    { fr: 'Merci beaucoup !', en: 'Thank you very much!', ar: 'شكراً جزيلاً!' }
+                  ]
+                }
               ];
             }
             if (typeof window.AndroidBridge.testBubble === 'function') {
