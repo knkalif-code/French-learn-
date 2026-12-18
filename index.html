@@ -4356,6 +4356,7 @@ function openPassageItem(kind, itemId) {
       document.documentElement.classList.toggle('dark', !isLight);
       state.theme = isLight ? 'light' : 'dark';
       const ti = $('theme-icon'); if (ti) ti.textContent = isLight ? '☀️' : '🌙';
+      if (typeof talqSyncThemeToggleLabel === 'function') talqSyncThemeToggleLabel();
       const bg = document.getElementById('app-bg');
       const root = document.documentElement.style;
       const profileOn = state.activeTab === 'profile';
@@ -6532,6 +6533,53 @@ function openPassageItem(kind, itemId) {
     document.addEventListener('focusin', e => { if (e.target && e.target.matches(keyboardTargets)) document.body.classList.add('keyboard-open'); });
     document.addEventListener('focusout', e => { if (e.target && e.target.matches(keyboardTargets)) setTimeout(() => { if (!document.querySelector(keyboardTargets+':focus')) document.body.classList.remove('keyboard-open'); }, 180); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateHeaderAndMetrics(); if (typeof window.refreshSchedStatus === 'function') window.refreshSchedStatus(); } });
+
+
+    // ---- v61: Smart FSRS-lite Review Priority + Today Audio Pre-fetcher ----
+    window.talqWordPriorityScore = function (w) {
+      if (!w) return 0;
+      const rv = (state.review && state.review.words && state.review.words[w.id]) || null;
+      const masteredDate = (state.masteredMap && state.masteredMap[w.id]) || '';
+      if (!masteredDate) return 100; // unmastered words first
+      const daysSince = (() => {
+        try {
+          const baseDate = (rv && rv.last) || masteredDate;
+          const dt = new Date(baseDate + 'T00:00:00');
+          return Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+        } catch (_) { return 0; }
+      })();
+      const reps = (rv && rv.count) || 0;
+      const stability = Math.pow(2.1, Math.min(reps, 6)); // simple spaced-rep stability (days)
+      const retrievability = Math.exp(-daysSince / Math.max(1, stability));
+      return Math.round((1 - retrievability) * 90 + (reps === 0 ? 15 : 0));
+    };
+
+    window.talqPrefetchTodayAudio = function (words) {
+      if (!('caches' in window) || !Array.isArray(words) || !words.length) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      const urls = [];
+      words.slice(0, 20).forEach((w) => {
+        if (w && w.audio && /\.mp3$/i.test(w.audio)) urls.push(w.audio);
+      });
+      if (!urls.length) return;
+      caches.open('dft-audio-v3').then((cache) => {
+        urls.forEach((u) => {
+          cache.match(u, { ignoreSearch: true }).then((hit) => {
+            if (!hit) fetch(u, { mode: 'same-origin' }).then((res) => { if (res && res.ok) cache.put(u, res.clone()).catch(() => {}); }).catch(() => {});
+          }).catch(() => {});
+        });
+      }).catch(() => {});
+    };
+
+    // Keep theme toggle label accurate for current monochrome mode
+    function talqSyncThemeToggleLabel() {
+      const btn = $('theme-toggle-btn');
+      if (!btn) return;
+      const span = btn.querySelector('span');
+      const cur = typeof resolveMonoTheme === 'function' ? resolveMonoTheme() : 'obsidian';
+      const isLight = cur === 'ivory' || cur === 'pure_white';
+      if (span) span.textContent = isLight ? 'المظهر الحالي: فاتح (اضغط للداكن)' : 'المظهر الحالي: داكن (اضغط للفاتح)';
+    }
 
     // ===================================================================
     // 13. INIT
