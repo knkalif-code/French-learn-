@@ -3203,8 +3203,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-6 text-center border border-dashed border-slate-300 dark:border-slate-700">
           <p class="text-2xl mb-1">📭</p><p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">لا توجد كلمات مسجلة في هذا التاريخ.</p>
           <p class="text-xs text-slate-400 mt-1">انتقل إلى قائمة الكلمات واضغط «متقنة ✓» لتسجيل إنجازك اليومي.</p></div>`;
-      if ($('reminder-time-input')) $('reminder-time-input').value = state.reminderTime;
-      updateNotificationStatusText();
+
     }
 
     // ===================================================================
@@ -5712,10 +5711,10 @@ function openPassageItem(kind, itemId) {
       try {
         const t = state.activeTab;
         if (t === 'learn') {
-          $('view-list').classList.toggle('hidden', state.learnSub !== 'list');
-          $('view-flashcards').classList.toggle('hidden', state.learnSub !== 'fc');
-          $('learn-sub-list').className = `py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer transition ${state.learnSub === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
-          $('learn-sub-fc').className = `py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer transition ${state.learnSub === 'fc' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+          if ($('view-list')) $('view-list').classList.toggle('hidden', state.learnSub !== 'list');
+          if ($('view-flashcards')) $('view-flashcards').classList.toggle('hidden', state.learnSub !== 'fc');
+          if ($('learn-sub-list')) $('learn-sub-list').className = `py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer transition ${state.learnSub === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+          if ($('learn-sub-fc')) $('learn-sub-fc').className = `py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer transition ${state.learnSub === 'fc' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
           if (state.learnSub === 'fc') renderFlashcardsView(); else renderWordListView();
         }
         else if (t === 'practice') renderPracticeView();
@@ -5735,11 +5734,15 @@ function openPassageItem(kind, itemId) {
     // ===================================================================
     let swReg = null;
     function updateNotificationStatusText() {
+      if (typeof window.refreshSchedStatus === 'function') {
+        try { window.refreshSchedStatus(); } catch (_) {}
+      }
       const el = $('notif-status-text');
-      if (!('Notification' in window)) { el.textContent = 'متصفحك لا يدعم الإشعارات. استخدم «تقويم جوجل» أو ملف .ics للتذكير.'; return; }
-      if (Notification.permission === 'granted' && state.notifEnabled) el.textContent = `✓ الإشعارات مفعّلة — تذكير يومي الساعة ${state.reminderTime} (يعمل أفضل بعد تثبيت التطبيق).`;
-      else if (Notification.permission === 'denied') el.textContent = '⚠️ الإشعارات محظورة من إعدادات المتصفح. فعّلها من أيقونة القفل بجانب الرابط أو استخدم التقويم.';
-      else el.textContent = 'اضغط «تفعيل الإشعارات» ثم ثبّت التطبيق. للتذكير المضمون حتى والتطبيق مغلق استخدم التقويم.';
+      if (!el) return;
+      if (!('Notification' in window)) { el.textContent = 'الإشعارات التلقائية تعمل داخل تطبيق الأندرويد.'; return; }
+      if (Notification.permission === 'granted' && state.notifEnabled) el.textContent = `✓ الإشعارات مفعّلة (${state.reminderTime})`;
+      else if (Notification.permission === 'denied') el.textContent = '⚠️ الإشعارات محظورة من إعدادات النظام.';
+      else el.textContent = '';
     }
     function settingsPayload() {
       const today = getTodayDateStr();
@@ -5776,7 +5779,7 @@ function openPassageItem(kind, itemId) {
       try {
         const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
         if (perm !== 'granted') { showToast('لم يتم منح إذن الإشعارات.', 'error'); updateNotificationStatusText(); return; }
-        state.notifEnabled = true; state.reminderTime = $('reminder-time-input').value || state.reminderTime; saveState();
+        state.notifEnabled = true; const _rti = $('reminder-time-input'); if (_rti && _rti.value) state.reminderTime = _rti.value; saveState();
         if (swReg && 'periodicSync' in swReg) { try { await swReg.periodicSync.register('dft-daily', { minInterval: 12 * 60 * 60 * 1000 }); } catch (e) {} }
         syncSettingsToSW(); updateNotificationStatusText(); checkReminder();
         showToast('✓ تم تفعيل الإشعارات اليومية', 'success');
@@ -6173,10 +6176,14 @@ function openPassageItem(kind, itemId) {
 
     document.querySelectorAll('.nav-tab, .bottom-tab').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
     window.openSettingsView = function () {
+      const modal = $('settings-modal');
+      if (!modal) return;
       TABS.forEach((t2) => { const v = $('view-' + t2); if (v) v.classList.add('hidden'); });
       if ($('daily-plan-modal')) $('daily-plan-modal').classList.add('hidden');
-      renderSettingsProfileControls(); renderAccountCard(); updateNotificationStatusText();
-      if ($('settings-modal')) $('settings-modal').classList.remove('hidden');
+      modal.classList.remove('hidden');
+      try { renderSettingsProfileControls(); } catch (e) { console.error('settings profile:', e); }
+      try { renderAccountCard(); } catch (e) { console.error('settings account:', e); }
+      try { if (typeof window.refreshSchedStatus === 'function') window.refreshSchedStatus(); } catch (e) { console.error('settings sched:', e); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.closeSettingsView = function () {
@@ -6237,7 +6244,7 @@ function openPassageItem(kind, itemId) {
     if ($('cancel-add-modal-btn')) $('cancel-add-modal-btn').onclick = closeAddModal;
     if ($('add-word-modal')) $('add-word-modal').addEventListener('click', (e) => { if (e.target === $('add-word-modal')) closeAddModal(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeAddModal(); $('settings-modal').classList.add('hidden'); }
+      if (e.key === 'Escape') { closeAddModal(); if (typeof window.closeSettingsView === 'function') window.closeSettingsView(); }
       if (e.key === 'Enter' && e.target && e.target.id === 'wr-input') { e.preventDefault(); wrCheck(); }
     });
     if ($('manual-word-form')) $('manual-word-form').addEventListener('submit', submitNewWord);
@@ -6246,8 +6253,7 @@ function openPassageItem(kind, itemId) {
     const keyboardTargets = 'input,textarea,[contenteditable=true]';
     document.addEventListener('focusin', e => { if (e.target && e.target.matches(keyboardTargets)) document.body.classList.add('keyboard-open'); });
     document.addEventListener('focusout', e => { if (e.target && e.target.matches(keyboardTargets)) setTimeout(() => { if (!document.querySelector(keyboardTargets+':focus')) document.body.classList.remove('keyboard-open'); }, 180); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminder(); updateHeaderAndMetrics(); } });
-    setInterval(checkReminder, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateHeaderAndMetrics(); if (typeof window.refreshSchedStatus === 'function') window.refreshSchedStatus(); } });
 
     // ===================================================================
     // 13. INIT
@@ -6303,7 +6309,6 @@ function openPassageItem(kind, itemId) {
     refreshAllUI();
     moveTabPill(true); moveLearnSubPill(true);
     requestAnimationFrame(() => moveTabPill(true));
-    setTimeout(checkReminder, 1500);
   })();
   </script>
 <script type="module">
@@ -6811,6 +6816,7 @@ function openPassageItem(kind, itemId) {
         if (typeof refreshSchedStatus === 'function') refreshSchedStatus();
       }
 
+      window.refreshSchedStatus = refreshSchedStatus;
       function refreshSchedStatus() {
         const stEl = document.getElementById('bubble-sched-status');
         const batBtn = document.getElementById('battery-unrestricted-btn');
