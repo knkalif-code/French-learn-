@@ -1486,6 +1486,18 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
             <div id="set-appbg-choices" class="flex flex-wrap gap-2"></div>
           </div>
 
+          <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-300">صوت النطق الفرنسي</span>
+              <span id="talq-voice-label" class="text-[11px] text-zinc-400">رجالي — Remy</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="voice-male-btn" type="button" class="tq-chip-btn py-2 px-3 rounded-xl border text-xs font-bold cursor-pointer transition">رجالي (Remy)</button>
+              <button id="voice-female-btn" type="button" class="tq-chip-btn py-2 px-3 rounded-xl border text-xs font-bold cursor-pointer transition">أنثوي (Vivienne)</button>
+            </div>
+            <p class="text-[10px] text-zinc-500">يُطبَّق على التطبيق والبطاقة العائمة، ويعود تلقائياً للرجالي إذا لم يتوفر ملف الصوت الأنثوي بعد.</p>
+          </div>
+
           <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button id="theme-toggle-btn" type="button" class="pro-btn-secondary flex items-center justify-between w-full">
               <span>المظهر (داكن / فاتح)</span>
@@ -1552,6 +1564,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
                 </select>
               </div>
             </div>
+          </div>
+          <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <p class="text-[11px] font-bold text-zinc-400">تخصيص الساعات يدوياً (اضغط على الساعة لتبديل الكثافة)</p>
+              <button id="sched-clear-hours" type="button" class="text-[10px] font-bold text-zinc-400 underline cursor-pointer">إعادة ضبط</button>
+            </div>
+            <div id="sched-hours-grid" class="grid grid-cols-6 gap-1.5"></div>
+            <p class="text-[10px] text-zinc-500">مكثّف • متوازن • خفيف • إيقاف — الفاصل الأدنى = الوقت المتبقي ÷ الكلمات المتبقية</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button id="test-bubble-btn" type="button" class="pro-btn-primary">تجربة النافذة العائمة</button>
@@ -6463,6 +6483,7 @@ function openPassageItem(kind, itemId) {
       try { renderSettingsProfileControls(); } catch (e) { console.error('settings profile:', e); }
       try { renderAccountCard(); } catch (e) { console.error('settings account:', e); }
       try { if (typeof window.refreshSchedStatus === 'function') window.refreshSchedStatus(); } catch (e) { console.error('settings sched:', e); }
+      try { if (typeof talqSyncVoiceUI === 'function') talqSyncVoiceUI(); } catch (_) {}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.closeSettingsView = function () {
@@ -6580,6 +6601,51 @@ function openPassageItem(kind, itemId) {
       const isLight = cur === 'ivory' || cur === 'pure_white';
       if (span) span.textContent = isLight ? 'المظهر الحالي: فاتح (اضغط للداكن)' : 'المظهر الحالي: داكن (اضغط للفاتح)';
     }
+
+
+    // ---- v63: Dual French Neural Voice Preference (Remy male / Vivienne female) ----
+    window.talqGetVoice = function () {
+      try {
+        const v = localStorage.getItem('talq_voice');
+        return v === 'female' ? 'female' : 'male';
+      } catch (_) { return 'male'; }
+    };
+
+    window.talqResolveAudioUrl = function (relPath) {
+      if (!relPath || typeof relPath !== 'string') return '';
+      if (window.talqGetVoice() === 'female') {
+        if (relPath.startsWith('audio/f/')) return relPath;
+        if (relPath.startsWith('audio/')) return 'audio/f/' + relPath.slice('audio/'.length);
+        if (relPath.startsWith('./audio/')) return './audio/f/' + relPath.slice('./audio/'.length);
+      }
+      return relPath;
+    };
+
+    function talqSyncVoiceUI() {
+      const v = window.talqGetVoice();
+      const mBtn = $('voice-male-btn');
+      const fBtn = $('voice-female-btn');
+      const lbl = $('talq-voice-label');
+      if (mBtn) mBtn.classList.toggle('is-active', v === 'male');
+      if (fBtn) fBtn.classList.toggle('is-active', v === 'female');
+      if (lbl) lbl.textContent = v === 'female' ? 'أنثوي — Vivienne' : 'رجالي — Remy';
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.setPreferredVoice === 'function') {
+          window.AndroidBridge.setPreferredVoice(v);
+        }
+      } catch (_) {}
+    }
+
+    function talqSetVoice(v) {
+      const next = v === 'female' ? 'female' : 'male';
+      try { localStorage.setItem('talq_voice', next); } catch (_) {}
+      talqSyncVoiceUI();
+      showToast(next === 'female' ? 'تم اختيار الصوت الأنثوي (Vivienne)' : 'تم اختيار الصوت الرجالي (Remy)', 'success');
+    }
+
+    if ($('voice-male-btn')) $('voice-male-btn').onclick = () => talqSetVoice('male');
+    if ($('voice-female-btn')) $('voice-female-btn').onclick = () => talqSetVoice('female');
+    talqSyncVoiceUI();
 
     // ===================================================================
     // 13. INIT
@@ -6873,6 +6939,7 @@ function openPassageItem(kind, itemId) {
           return src.slice(0, 20).map((w) => ({
             id: w.id,
             fr: w.fr || '',
+                audio: w.audio || '',
             ipa: w.ipa || '',
             ar: w.ar || '',
             en: w.en || '',
@@ -7198,7 +7265,8 @@ function openPassageItem(kind, itemId) {
             dailyGoal: Math.max(1, Math.min(50, parseInt(gIn ? gIn.value : '20', 10) || 20)),
             morning: mIn ? mIn.value : 'balanced',
             afternoon: aIn ? aIn.value : 'balanced',
-            evening: vIn ? vIn.value : 'light'
+            evening: vIn ? vIn.value : 'light',
+            hourlyModes: window._talqHourlyModes || {}
           };
           localStorage.setItem('talq_notif_start', sv);
           localStorage.setItem('talq_notif_end', ev);
@@ -7212,7 +7280,53 @@ function openPassageItem(kind, itemId) {
           }
           setTimeout(refreshSchedStatus, 250);
         }
-        [sIn, eIn, gIn, mIn, aIn, vIn].forEach((el) => { if (el) el.addEventListener('change', pushWindow); });
+        window._talqHourlyModes = (saved && saved.hourlyModes && typeof saved.hourlyModes === 'object') ? saved.hourlyModes : {};
+        const hGrid = document.getElementById('sched-hours-grid');
+        const hClear = document.getElementById('sched-clear-hours');
+        const cycle = ['balanced', 'intense', 'light', 'off'];
+        const modeLabel = { off: '×', light: 'خ', balanced: 'م', intense: '🔥' };
+        const modeCls = {
+          off: 'opacity-40 border-zinc-700',
+          light: 'border-zinc-500',
+          balanced: 'border-zinc-300',
+          intense: 'border-white ring-1 ring-white/50 font-black'
+        };
+        function getFallbackMode(hr) {
+          if (hr >= 6 && hr < 12) return mIn ? mIn.value : 'balanced';
+          if (hr >= 12 && hr < 18) return aIn ? aIn.value : 'balanced';
+          if (hr >= 18 && hr <= 23) return vIn ? vIn.value : 'light';
+          return 'off';
+        }
+        function renderHoursGrid() {
+          if (!hGrid) return;
+          const html = [];
+          for (let hr = 6; hr <= 23; hr++) {
+            const explicit = window._talqHourlyModes[String(hr)];
+            const md = explicit || getFallbackMode(hr);
+            const lbl = String(hr).padStart(2, '0');
+            html.push(`<button type="button" data-hr="${hr}" class="tq-chip-btn py-1.5 rounded-lg border text-[10px] font-bold ltr cursor-pointer transition ${modeCls[md] || ''}">${lbl} ${modeLabel[md] || ''}</button>`);
+          }
+          hGrid.innerHTML = html.join('');
+          hGrid.querySelectorAll('button[data-hr]').forEach((btn) => {
+            btn.onclick = () => {
+              const k = String(btn.dataset.hr);
+              const cur = window._talqHourlyModes[k] || getFallbackMode(parseInt(k, 10));
+              const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+              window._talqHourlyModes[k] = next;
+              renderHoursGrid();
+              pushWindow();
+            };
+          });
+        }
+        if (hClear) {
+          hClear.onclick = () => {
+            window._talqHourlyModes = {};
+            renderHoursGrid();
+            pushWindow();
+          };
+        }
+        [sIn, eIn, gIn, mIn, aIn, vIn].forEach((el) => { if (el) el.addEventListener('change', () => { renderHoursGrid(); pushWindow(); }); });
+        renderHoursGrid();
         pushWindow();
       }
 
