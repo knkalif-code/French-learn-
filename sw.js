@@ -1,5 +1,5 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v63';
+const VERSION = 'dft2000-v64';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './avatars/av1.jpg', './avatars/av2.jpg', './avatars/av3.jpg', './avatars/av4.jpg', './avatars/av5.jpg', './avatars/av6.jpg'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v3';
@@ -66,6 +66,7 @@ self.addEventListener('fetch', (e) => {
   const sameOrigin = url.origin === self.location.origin;
   const cdn = /cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
   if (!sameOrigin && !cdn) return;
+  if (sameOrigin && AUDIO_FILE.test(url.pathname)) { e.respondWith(audioCacheFirst(req)); return; }
   if (sameOrigin && (req.mode === 'navigate' || APP_FILE.test(url.pathname))) { e.respondWith(networkFirst(req)); return; }
   e.respondWith(cacheFirst(req));
 });
