@@ -935,6 +935,155 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     }
   </style>
 
+
+<style id="talq-mono-themes">
+  :root {
+    --tq-bg: #05070e;
+    --tq-surface: #0e1015;
+    --tq-surface-2: #161922;
+    --tq-border: rgba(255,255,255,0.10);
+    --tq-text: #f4f4f5;
+    --tq-muted: #a1a1aa;
+    --tq-nav: #0a0b0f;
+    --tq-accent-bg: #ffffff;
+    --tq-accent-tx: #000000;
+  }
+  html[data-mono-theme="obsidian"] {
+    --tq-bg: #000000; --tq-surface: #0a0a0c; --tq-surface-2: #141418;
+    --tq-border: rgba(255,255,255,0.11); --tq-text: #ffffff; --tq-muted: #a1a1aa; --tq-nav: #000000;
+    --tq-accent-bg: #ffffff; --tq-accent-tx: #000000;
+  }
+  html[data-mono-theme="graphite"] {
+    --tq-bg: #111216; --tq-surface: #1a1c22; --tq-surface-2: #242730;
+    --tq-border: rgba(255,255,255,0.12); --tq-text: #f4f4f5; --tq-muted: #a1a1aa; --tq-nav: #0d0e12;
+    --tq-accent-bg: #f4f4f5; --tq-accent-tx: #111216;
+  }
+  html[data-mono-theme="slate"] {
+    --tq-bg: #1e2026; --tq-surface: #272a32; --tq-surface-2: #323640;
+    --tq-border: rgba(255,255,255,0.14); --tq-text: #fafafa; --tq-muted: #b4b7c0; --tq-nav: #191b20;
+    --tq-accent-bg: #ffffff; --tq-accent-tx: #18181b;
+  }
+  html[data-mono-theme="contrast"] {
+    --tq-bg: #2a2c31; --tq-surface: #111215; --tq-surface-2: #1c1e23;
+    --tq-border: rgba(255,255,255,0.16); --tq-text: #ffffff; --tq-muted: #c4c7ce; --tq-nav: #111215;
+    --tq-accent-bg: #ffffff; --tq-accent-tx: #000000;
+  }
+  html[data-mono-theme="ivory"] {
+    --tq-bg: #f2f2f4; --tq-surface: #ffffff; --tq-surface-2: #e7e7eb;
+    --tq-border: rgba(0,0,0,0.10); --tq-text: #111114; --tq-muted: #52525b; --tq-nav: #ffffff;
+    --tq-accent-bg: #111114; --tq-accent-tx: #ffffff;
+  }
+  html[data-mono-theme="pure_white"] {
+    --tq-bg: #ffffff; --tq-surface: #f5f5f7; --tq-surface-2: #ebebef;
+    --tq-border: rgba(0,0,0,0.12); --tq-text: #000000; --tq-muted: #4b5563; --tq-nav: #ffffff;
+    --tq-accent-bg: #000000; --tq-accent-tx: #ffffff;
+  }
+
+  /* Apply selected monochrome palette uniformly across app */
+  html[data-mono-theme],
+  html[data-mono-theme] body,
+  html[data-mono-theme] body.tab-practice,
+  html[data-mono-theme] body.pr-focus-active,
+  html[data-mono-theme] body:not(.profile-mode),
+  html[data-mono-theme] #app-bg {
+    background: var(--tq-bg) !important;
+    background-color: var(--tq-bg) !important;
+    color: var(--tq-text) !important;
+  }
+  html[data-mono-theme] #app-bg .ab-blob,
+  html[data-mono-theme] #app-bg .ab-stars { display: none !important; }
+  html[data-mono-theme] .pro-set-card,
+  html[data-mono-theme] #settings-modal,
+  html[data-mono-theme] #daily-plan-modal,
+  html[data-mono-theme] .word-card-v21,
+  html[data-mono-theme] .dark\:bg-slate-900,
+  html[data-mono-theme] .bg-white.dark\:bg-slate-900 {
+    background: var(--tq-surface) !important;
+    border-color: var(--tq-border) !important;
+    color: var(--tq-text) !important;
+  }
+  html[data-mono-theme] .pro-set-input,
+  html[data-mono-theme] .dark\:bg-slate-800,
+  html[data-mono-theme] .dark\:bg-slate-800\/60,
+  html[data-mono-theme] .dark\:bg-slate-800\/50 {
+    background: var(--tq-surface-2) !important;
+    border-color: var(--tq-border) !important;
+    color: var(--tq-text) !important;
+  }
+  html[data-mono-theme] #mobile-bottom-nav {
+    background: var(--tq-nav) !important;
+    border-top-color: var(--tq-border) !important;
+  }
+  html[data-mono-theme] #mobile-bottom-nav .bottom-tab {
+    color: var(--tq-muted) !important;
+  }
+  html[data-mono-theme] #mobile-bottom-nav .bottom-tab.is-on {
+    color: var(--tq-text) !important;
+  }
+  html[data-mono-theme] .pro-btn-primary {
+    background: var(--tq-accent-bg) !important;
+    color: var(--tq-accent-tx) !important;
+  }
+  html[data-mono-theme] .pro-btn-secondary {
+    background: var(--tq-surface-2) !important;
+    color: var(--tq-text) !important;
+    border-color: var(--tq-border) !important;
+  }
+  /* Light monochrome overrides (ivory / pure_white) */
+  html[data-mono-theme="ivory"] .text-white,
+  html[data-mono-theme="pure_white"] .text-white,
+  html[data-mono-theme="ivory"] .text-zinc-100,
+  html[data-mono-theme="pure_white"] .text-zinc-100,
+  html[data-mono-theme="ivory"] .text-zinc-200,
+  html[data-mono-theme="pure_white"] .text-zinc-200,
+  html[data-mono-theme="ivory"] .text-slate-900,
+  html[data-mono-theme="pure_white"] .text-slate-900,
+  html[data-mono-theme="ivory"] .text-slate-800,
+  html[data-mono-theme="pure_white"] .text-slate-800,
+  html[data-mono-theme="ivory"] .text-slate-700,
+  html[data-mono-theme="pure_white"] .text-slate-700,
+  html[data-mono-theme="ivory"] .text-slate-100,
+  html[data-mono-theme="pure_white"] .text-slate-100 {
+    color: var(--tq-text) !important;
+  }
+  html[data-mono-theme="ivory"] .text-zinc-300,
+  html[data-mono-theme="pure_white"] .text-zinc-300,
+  html[data-mono-theme="ivory"] .text-zinc-400,
+  html[data-mono-theme="pure_white"] .text-zinc-400,
+  html[data-mono-theme="ivory"] .text-zinc-500,
+  html[data-mono-theme="pure_white"] .text-zinc-500,
+  html[data-mono-theme="ivory"] .text-slate-400,
+  html[data-mono-theme="pure_white"] .text-slate-400,
+  html[data-mono-theme="ivory"] .text-slate-500,
+  html[data-mono-theme="pure_white"] .text-slate-500 {
+    color: var(--tq-muted) !important;
+  }
+  html[data-mono-theme="ivory"] .pro-btn-primary,
+  html[data-mono-theme="pure_white"] .pro-btn-primary,
+  html[data-mono-theme="ivory"] .bg-indigo-600,
+  html[data-mono-theme="pure_white"] .bg-indigo-600,
+  html[data-mono-theme="ivory"] .bg-emerald-600,
+  html[data-mono-theme="pure_white"] .bg-emerald-600 {
+    color: #ffffff !important;
+  }
+  html[data-mono-theme="ivory"] .bg-white,
+  html[data-mono-theme="pure_white"] .bg-white,
+  html[data-mono-theme="ivory"] .bg-slate-50,
+  html[data-mono-theme="pure_white"] .bg-slate-50,
+  html[data-mono-theme="ivory"] .bg-slate-100,
+  html[data-mono-theme="pure_white"] .bg-slate-100 {
+    background-color: var(--tq-surface) !important;
+    border-color: var(--tq-border) !important;
+  }
+  html[data-mono-theme="ivory"] .border-zinc-800,
+  html[data-mono-theme="pure_white"] .border-zinc-800,
+  html[data-mono-theme="ivory"] .border-zinc-800\/80,
+  html[data-mono-theme="pure_white"] .border-zinc-800\/80,
+  html[data-mono-theme="ivory"] .dark\:border-slate-800,
+  html[data-mono-theme="pure_white"] .dark\:border-slate-800 {
+    border-color: var(--tq-border) !important;
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -1209,8 +1358,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           <div class="pt-2 border-t border-zinc-800/80 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-zinc-300">الصورة الشخصية</span>
-              <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
-                رفع صورة <input id="set-avatar-upload" type="file" accept="image/*" class="hidden" />
+              <label for="set-avatar-upload" class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer inline-flex items-center gap-1">
+                رفع صورة <input id="set-avatar-upload" type="file" accept="image/*" class="sr-only" />
               </label>
             </div>
             <div id="set-avatar-choices" class="flex flex-wrap gap-2"></div>
@@ -1219,8 +1368,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           <div class="pt-2 border-t border-zinc-800/80 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-zinc-300">خلفية التطبيق</span>
-              <label class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer">
-                رفع خلفية <input id="set-appbg-upload" type="file" accept="image/*" class="hidden" />
+              <label for="set-appbg-upload" class="pro-btn-secondary px-3 py-1.5 text-[11px] cursor-pointer inline-flex items-center gap-1">
+                رفع خلفية <input id="set-appbg-upload" type="file" accept="image/*" class="sr-only" />
               </label>
             </div>
             <div id="set-appbg-choices" class="flex flex-wrap gap-2"></div>
@@ -4066,76 +4215,95 @@ function openPassageItem(kind, itemId) {
 
     // ---- LIVE APP BACKGROUND ENGINE ----
     const APP_BG_PRESETS = [
-      { id: 'nebula', label: 'سديم كوني' },
-      { id: 'aurora', label: 'شفق قطبي' },
-      { id: 'ocean', label: 'محيط هادئ' },
-      { id: 'alpine', label: 'قمم الجبال' },
-      { id: 'sunset', label: 'غسق دافئ' },
+      { id: 'obsidian', label: 'أسود نقي', swatch: 'linear-gradient(135deg,#000000 65%,#27272a 100%)' },
+      { id: 'graphite', label: 'جرافيت', swatch: 'linear-gradient(135deg,#111216 60%,#3f3f46 100%)' },
+      { id: 'slate', label: 'فولاذي', swatch: 'linear-gradient(135deg,#1e2026 55%,#71717a 100%)' },
+      { id: 'contrast', label: 'متوازن', swatch: 'linear-gradient(135deg,#111215 50%,#e4e4e7 50%)' },
+      { id: 'ivory', label: 'عاجي فاتح', swatch: 'linear-gradient(135deg,#f2f2f4 65%,#d4d4d8 100%)' },
+      { id: 'pure_white', label: 'أبيض ناصع', swatch: 'linear-gradient(135deg,#ffffff 75%,#e5e7eb 100%)' },
     ];
     const BG_GRADS = {
-      midnight: 'radial-gradient(110% 70% at 85% 0%, rgba(88,28,135,0.38) 0%, transparent 52%), linear-gradient(180deg, #070917 0%, #090c1f 60%, #060814 100%)',
-      nebula: 'radial-gradient(120% 80% at 80% 0%, #3b0764 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #0e7490 0%, transparent 55%), linear-gradient(160deg,#07071a,#17103d 60%,#070b22)',
-      aurora: 'radial-gradient(100% 70% at 20% 0%, #0f766e 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, #7c3aed 0%, transparent 55%), linear-gradient(170deg,#04111f,#0b1b33 60%,#06121c)',
-      alpine: 'radial-gradient(120% 70% at 50% 0%, #fb7185 0%, transparent 55%), radial-gradient(100% 60% at 0% 100%, #1e3a8a 0%, transparent 60%), linear-gradient(180deg,#1b1640,#0c1a33 70%,#050b18)',
-      ocean: 'radial-gradient(110% 80% at 100% 0%, #22d3ee 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #1d4ed8 0%, transparent 60%), linear-gradient(170deg,#031a2e,#06254a 60%,#041429)',
-      sunset: 'radial-gradient(120% 80% at 50% 110%, #f97316 0%, transparent 55%), radial-gradient(100% 70% at 100% 0%, #be185d 0%, transparent 60%), linear-gradient(180deg,#2a0f2e,#14082a 70%,#0a0618)'
+      obsidian: 'linear-gradient(180deg,#000000 0%,#08080a 100%)',
+      graphite: 'linear-gradient(180deg,#111216 0%,#181a20 100%)',
+      slate: 'linear-gradient(180deg,#1e2026 0%,#262930 100%)',
+      contrast: 'linear-gradient(180deg,#2a2c31 0%,#1c1e22 100%)',
+      ivory: 'linear-gradient(180deg,#f4f4f6 0%,#e9e9ed 100%)',
+      pure_white: 'linear-gradient(180deg,#ffffff 0%,#f7f7f9 100%)'
     };
+    const BG_LEGACY = { midnight: 'obsidian', nebula: 'obsidian', aurora: 'graphite', ocean: 'slate', alpine: 'contrast', sunset: 'graphite' };
+    function resolveMonoTheme() {
+      const raw = state.appBg || (state.theme === 'light' ? 'ivory' : 'obsidian');
+      if (raw === 'custom' && state.appBgCustom) return state.theme === 'light' ? 'ivory' : 'obsidian';
+      return BG_GRADS[raw] ? raw : (BG_LEGACY[raw] || (state.theme === 'light' ? 'ivory' : 'obsidian'));
+    }
     function syncHeaderVisibility() { const hdr = $('app-header'); if (hdr) hdr.classList.toggle('hidden', !(state.activeTab === 'learn' && state.learnSub === 'list')); }
     function applyLiveBackground() {
       syncHeaderVisibility();
+      const themeKey = resolveMonoTheme();
+      const isLight = themeKey === 'ivory' || themeKey === 'pure_white';
+      document.documentElement.setAttribute('data-mono-theme', themeKey);
+      document.documentElement.classList.toggle('dark', !isLight);
+      state.theme = isLight ? 'light' : 'dark';
+      const ti = $('theme-icon'); if (ti) ti.textContent = isLight ? '☀️' : '🌙';
       const bg = document.getElementById('app-bg');
       const root = document.documentElement.style;
       const profileOn = state.activeTab === 'profile';
       document.body.classList.toggle('profile-mode', profileOn);
-      if (!bg) return;
-      if (!profileOn) {
-        root.setProperty('--ab-grad', '#05070e');
-        root.setProperty('--ab-img', 'none');
-        root.setProperty('--ab-img-op', '0');
-        bg.classList.remove('bg-custom');
-        return;
-      }
-      const preset = BG_GRADS[state.appBg] ? state.appBg : 'nebula';
-      root.setProperty('--ab-grad', BG_GRADS[preset]);
+      root.setProperty('--ab-grad', BG_GRADS[themeKey] || '#000000');
       let img = 'none', custom = false;
-      if (state.avatar === 'custom' && state.avatarCustom) {
-        img = `url("${state.avatarCustom}")`;
-      } else if (state.appBg === 'custom' && state.appBgCustom) {
+      if (state.appBg === 'custom' && state.appBgCustom) {
         img = `url("${state.appBgCustom}")`; custom = true;
+      } else if (profileOn && state.avatar === 'custom' && state.avatarCustom) {
+        img = `url("${state.avatarCustom}")`;
       }
       root.setProperty('--ab-img', img);
-      root.setProperty('--ab-img-op', img !== 'none' ? '1' : '0');
-      bg.classList.toggle('bg-custom', custom);
+      root.setProperty('--ab-img-op', img !== 'none' ? (profileOn ? '0.92' : '0.18') : '0');
+      if (bg) bg.classList.toggle('bg-custom', custom);
     }
 
     // ---- PROFILE VIEW, SETTINGS SYNC & ANIMATED RINGS ----
-    const AVATARS = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
-    const AV_LEGACY = { '🦊': 'av1', '🦉': 'av2', '🦁': 'av3', '🐼': 'av4', '🚀': 'av5', '🎓': 'av6', '🌟': 'av7', '🧠': 'av8' };
+    const AVATARS = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6'];
+    const AV_LEGACY = { '🦊': 'av1', '🦉': 'av2', '🦁': 'av3', '🐼': 'av4', '🚀': 'av5', '🎓': 'av6', '🌟': 'av1', '🧠': 'av2', 'av7': 'av1', 'av8': 'av2' };
+    const AV_IMG = (id) => `./avatars/${id}.jpg`;
+    function renderAvatarImg(id, cls) {
+      const safe = AVATARS.includes(id) ? id : 'av1';
+      return `<img src="${AV_IMG(safe)}" alt="" loading="lazy" class="${cls || 'w-full h-full'} object-cover bg-zinc-950" />`;
+    }
     function getAvatarInnerHtml() {
       const u = ui.authUser;
       const a = AV_LEGACY[state.avatar] || state.avatar;
       const photo = (src) => `<img src="${esc(src)}" alt="" class="w-full h-full object-cover" />`;
       if (a === 'custom' && state.avatarCustom) return photo(state.avatarCustom);
       if (a === 'google' && u && u.photoURL) return photo(u.photoURL);
-      if (AVATARS.includes(a)) return avatarSvg(a, 'w-full h-full');
+      if (AVATARS.includes(a)) return renderAvatarImg(a, 'w-full h-full');
       if (u && u.photoURL) return photo(u.photoURL);
-      return avatarSvg('av1', 'w-full h-full');
+      return renderAvatarImg('av1', 'w-full h-full');
     }
     function compressImageFile(file, maxW, maxH, quality, cb) {
+      if (!file || (file.type && !file.type.startsWith('image/'))) {
+        showToast('اختر ملف صورة صالحاً (JPG / PNG / WebP).', 'error');
+        return;
+      }
       const reader = new FileReader();
+      reader.onerror = () => showToast('تعذر قراءة الصورة. جرّب صورة أخرى.', 'error');
       reader.onload = (ev) => {
         const img = new Image();
+        img.onerror = () => showToast('صيغة الصورة غير مدعومة.', 'error');
         img.onload = () => {
-          const scale = Math.min(maxW / img.width, maxH / img.height, 1);
-          const w = Math.max(1, Math.round(img.width * scale));
-          const h = Math.max(1, Math.round(img.height * scale));
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, 0, 0, w, h);
-          cb(canvas.toDataURL('image/jpeg', quality));
+          try {
+            const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            showToast('تعذر ضغط الصورة.', 'error');
+          }
         };
         img.src = ev.target.result;
       };
@@ -4184,12 +4352,13 @@ function openPassageItem(kind, itemId) {
       if (avBox) {
         const googleBtn = u && u.photoURL ? `<button type="button" data-act="setav" data-val="google" class="w-10 h-10 rounded-xl overflow-hidden border-2 cursor-pointer transition ${state.avatar === 'google' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(u.photoURL)}" class="w-full h-full object-cover" /></button>` : '';
         const customBtn = state.avatarCustom ? `<button type="button" data-act="setav" data-val="custom" class="w-10 h-10 rounded-xl overflow-hidden border-2 cursor-pointer transition ${state.avatar === 'custom' ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-slate-300 dark:border-slate-700'}"><img src="${esc(state.avatarCustom)}" class="w-full h-full object-cover" /></button>` : '';
-        avBox.innerHTML = customBtn + googleBtn + AVATARS.map((av) => `<button type="button" data-act="setav" data-val="${av}" class="w-11 h-11 rounded-xl overflow-hidden cursor-pointer transition border-2 ${(AV_LEGACY[state.avatar] || state.avatar) === av ? 'border-indigo-500 ring-2 ring-indigo-400 scale-105' : 'border-transparent'}">${avatarSvg(av, 'w-full h-full')}</button>`).join('');
+        avBox.innerHTML = customBtn + googleBtn + AVATARS.map((av) => `<button type="button" data-act="setav" data-val="${av}" class="w-14 h-14 rounded-2xl overflow-hidden cursor-pointer transition border-2 bg-zinc-950 ${(AV_LEGACY[state.avatar] || state.avatar) === av ? 'border-white ring-2 ring-zinc-400 scale-105' : 'border-zinc-800 hover:border-zinc-500'}">${renderAvatarImg(av, 'w-full h-full')}</button>`).join('');
       }
       const bgBox = $('set-appbg-choices');
       if (bgBox) {
-        const customBg = state.appBgCustom ? `<button type="button" data-act="setappbg" data-val="custom" class="px-2.5 py-2 rounded-xl border text-[11px] font-black cursor-pointer ${state.appBg === 'custom' ? 'bg-violet-600 text-white border-violet-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">صورتي 🖼️</button>` : '';
-        bgBox.innerHTML = APP_BG_PRESETS.map((b) => `<button type="button" data-act="setappbg" data-val="${b.id}" class="px-2.5 py-2 rounded-xl border text-[11px] font-black cursor-pointer ${state.appBg === b.id ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${b.label}</button>`).join('') + customBg;
+        const activeBg = state.appBg === 'custom' ? 'custom' : resolveMonoTheme();
+        const customBg = state.appBgCustom ? `<button type="button" data-act="setappbg" data-val="custom" class="px-3 py-2 rounded-xl border text-[11px] font-bold cursor-pointer inline-flex items-center gap-2 transition ${activeBg === 'custom' ? 'border-white ring-1 ring-zinc-400 bg-zinc-900 text-white' : 'border-zinc-700 bg-zinc-900/60 text-zinc-300'}"><span class="w-4 h-4 rounded-full overflow-hidden border border-zinc-500"><img src="${esc(state.appBgCustom)}" class="w-full h-full object-cover" /></span>صورتي</button>` : '';
+        bgBox.innerHTML = APP_BG_PRESETS.map((b) => `<button type="button" data-act="setappbg" data-val="${b.id}" class="px-3 py-2 rounded-xl border text-[11px] font-bold cursor-pointer inline-flex items-center gap-2 transition ${activeBg === b.id ? 'border-white ring-1 ring-zinc-400 bg-zinc-900 text-white' : 'border-zinc-700/80 bg-zinc-900/50 text-zinc-300 hover:border-zinc-500'}"><span class="w-4 h-4 rounded-full border border-zinc-500 shrink-0" style="background:${b.swatch}"></span>${b.label}</button>`).join('') + customBg;
       }
     }
 
@@ -5724,8 +5893,6 @@ function openPassageItem(kind, itemId) {
     }
 
     function applyTheme() {
-      document.documentElement.classList.toggle('dark', state.theme === 'dark');
-      $('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
       applyLiveBackground();
     }
 
@@ -6193,7 +6360,7 @@ function openPassageItem(kind, itemId) {
     };
     if ($('open-settings-btn')) $('open-settings-btn').onclick = window.openSettingsView;
     if ($('close-settings-btn')) $('close-settings-btn').onclick = window.closeSettingsView;
-    $('theme-toggle-btn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); };
+    $('theme-toggle-btn').onclick = () => { const cur = resolveMonoTheme(); const nextLight = !(cur === 'ivory' || cur === 'pure_white'); state.theme = nextLight ? 'light' : 'dark'; state.appBg = nextLight ? 'pure_white' : 'obsidian'; saveState(); applyTheme(); renderSettingsProfileControls(); };
 
     let searchTimer = null;
     $('search-input').oninput = (e) => { clearTimeout(searchTimer); const v = e.target.value; searchTimer = setTimeout(() => { state.searchQuery = v; state.listPage = 1; saveState(); renderWordListView(); }, 150); };
