@@ -121,7 +121,9 @@ jobs:
               print(f"Generated {len(tri_tasks)} trilingual AR/EN/connector clips!")
               raise SystemExit(0)
 
-          for d in ("audio/ex", "audio/pk", "audio/slow/ex", "audio/slow/pk"):
+          is_female = voice in ("fr-FR-VivienneMultilingualNeural", "fr-FR-DeniseNeural")
+          fr_prefix = "audio/f" if is_female else "audio"
+          for d in (f"{fr_prefix}/ex", f"{fr_prefix}/pk", f"{fr_prefix}/slow/ex", f"{fr_prefix}/slow/pk"):
               os.makedirs(d, exist_ok=True)
 
           base_items = []
@@ -148,12 +150,12 @@ jobs:
           tasks = []
           if speed_set in ("both", "normal_only"):
               for rel, txt in base_items:
-                  tasks.append((f"audio/{rel}", txt, "+0%"))
+                  tasks.append((f"{fr_prefix}/{rel}", txt, "+0%"))
           if speed_set in ("both", "slow_only"):
               for rel, txt in base_items:
-                  tasks.append((f"audio/slow/{rel}", txt, "-40%"))
+                  tasks.append((f"{fr_prefix}/slow/{rel}", txt, "-40%"))
 
-          print(f"Total targets: {len(tasks)} | voice={voice} | speed_set={speed_set} | overwrite={overwrite}")
+          print(f"Total targets: {len(tasks)} | voice={voice} | dir={fr_prefix} | speed_set={speed_set} | overwrite={overwrite}")
           sem = asyncio.Semaphore(8)
 
           async def gen_one(out, text, rate_str):
