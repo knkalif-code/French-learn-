@@ -1,8 +1,9 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v64';
+const VERSION = 'dft2000-v65';
 const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './avatars/av1.jpg', './avatars/av2.jpg', './avatars/av3.jpg', './avatars/av4.jpg', './avatars/av5.jpg', './avatars/av6.jpg'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v3';
+const CDN_CACHE = 'dft-cdn-v1';
 
 self.addEventListener('install', (e) => {
   // 'reload' bypasses the browser HTTP cache so a fresh copy of every file is stored
@@ -11,7 +12,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== META && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== META && k !== AUDIO_CACHE && k !== CDN_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
@@ -45,6 +46,17 @@ async function networkFirst(req) {
   return Response.error();
 }
 
+async function cdnCacheFirst(req) {
+  const cache = await caches.open(CDN_CACHE);
+  const cached = await cache.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  try {
+    const res = await fetch(req);
+    if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (err) { return Response.error(); }
+}
+
 async function cacheFirst(req) {
   const cache = await caches.open(VERSION);
   const cached = await cache.match(req, { ignoreSearch: true });
@@ -68,6 +80,7 @@ self.addEventListener('fetch', (e) => {
   if (!sameOrigin && !cdn) return;
   if (sameOrigin && AUDIO_FILE.test(url.pathname)) { e.respondWith(audioCacheFirst(req)); return; }
   if (sameOrigin && (req.mode === 'navigate' || APP_FILE.test(url.pathname))) { e.respondWith(networkFirst(req)); return; }
+  if (cdn) { e.respondWith(cdnCacheFirst(req)); return; }
   e.respondWith(cacheFirst(req));
 });
 

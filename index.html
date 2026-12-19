@@ -1195,16 +1195,31 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     box-shadow: 0 8px 24px rgba(0,0,0,0.14) !important;
   }
 
-  /* v64 Light-Theme Cohesive Polish (ivory & pure_white) */
-  /* 1. Folded word cards & unplayed example sentence boxes: pure white + subtle border + bottom shadow */
+  /* Safeguard SVG icon sizing even before Tailwind loads on slow mobile networks */
+  svg.w-3\.5 { width: 0.875rem; height: 0.875rem; }
+  svg.w-4 { width: 1rem; height: 1rem; }
+  svg.w-5 { width: 1.25rem; height: 1.25rem; }
+  svg.w-6 { width: 1.5rem; height: 1.5rem; }
+  svg.w-7 { width: 1.75rem; height: 1.75rem; }
+  svg.w-8 { width: 2rem; height: 2rem; }
+  svg.w-9 { width: 2.25rem; height: 2.25rem; }
+  svg.w-10 { width: 2.5rem; height: 2.5rem; }
+  svg { max-width: 100%; }
+
+  /* v65 Light-Theme Cohesive Polish (ivory & pure_white) */
+  /* 1. White cards with clearer, grounded bottom shadow */
   html[data-mono-theme="ivory"] .word-card-v21,
   html[data-mono-theme="pure_white"] .word-card-v21,
   html[data-mono-theme="ivory"] .word-card-v21[open],
-  html[data-mono-theme="pure_white"] .word-card-v21[open] {
+  html[data-mono-theme="pure_white"] .word-card-v21[open],
+  html[data-mono-theme="ivory"] #settings-modal .pro-set-card,
+  html[data-mono-theme="pure_white"] #settings-modal .pro-set-card,
+  html[data-mono-theme="ivory"] #practice-module-wrap .bg-white,
+  html[data-mono-theme="pure_white"] #practice-module-wrap .bg-white {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14), 0 2px 5px -1px rgba(15, 23, 42, 0.08) !important;
   }
   html[data-mono-theme="ivory"] .word-card-v21 .wc-ex-box,
   html[data-mono-theme="pure_white"] .word-card-v21 .wc-ex-box,
@@ -1212,17 +1227,17 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   html[data-mono-theme="pure_white"] .wc-ex-box {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.11) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
     color: #0f0f12 !important;
-    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.13), 0 2px 4px -1px rgba(15, 23, 42, 0.07) !important;
   }
   html[data-mono-theme="ivory"] .word-card-v21 .wc-ex-box:hover,
   html[data-mono-theme="pure_white"] .word-card-v21 .wc-ex-box:hover,
   html[data-mono-theme="ivory"] .wc-ex-box:hover,
   html[data-mono-theme="pure_white"] .wc-ex-box:hover {
     background: #ffffff !important;
-    border-color: rgba(124, 58, 237, 0.42) !important;
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08) !important;
+    border-color: rgba(124, 58, 237, 0.45) !important;
+    box-shadow: 0 7px 18px -4px rgba(15, 23, 42, 0.16) !important;
   }
   /* Only tint example sentence box when active / audio is playing */
   html[data-mono-theme="ivory"] .word-card-v21 .wc-ex-box.ar-ex-active,
@@ -1233,18 +1248,18 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     background-color: rgba(139, 92, 246, 0.15) !important;
     border: 1px solid rgba(124, 58, 237, 0.65) !important;
     color: #0f0f12 !important;
-    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.20), 0 3px 10px rgba(109, 40, 217, 0.14) !important;
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.22), 0 6px 14px rgba(109, 40, 217, 0.16) !important;
   }
 
-  /* 2. Header Streak, XP & Daily Goal pills: pure white + folded border/shadow, preserving non-white text/icon colors */
+  /* 2. Header Streak, XP & Daily Goal pills: pure white + clearer shadow, preserving non-white text/icon colors */
   html[data-mono-theme="ivory"] .hdr-stat-pill,
   html[data-mono-theme="pure_white"] .hdr-stat-pill,
   html[data-mono-theme="ivory"] #header-daily-box,
   html[data-mono-theme="pure_white"] #header-daily-box {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.14), 0 2px 4px -1px rgba(15, 23, 42, 0.08) !important;
   }
   html[data-mono-theme="ivory"] #header-streak,
   html[data-mono-theme="pure_white"] #header-streak {
@@ -1264,8 +1279,8 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   html[data-mono-theme="pure_white"] #learn-sub-track {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.14), 0 2px 4px -1px rgba(15, 23, 42, 0.08) !important;
   }
   html[data-mono-theme="ivory"] #learn-sub-track .sub-tab-btn,
   html[data-mono-theme="pure_white"] #learn-sub-track .sub-tab-btn,
@@ -1289,9 +1304,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   html[data-mono-theme="pure_white"] #search-bar-wrap {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
     color: #0f0f12 !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.14), 0 2px 4px -1px rgba(15, 23, 42, 0.08) !important;
   }
   html[data-mono-theme="ivory"] #search-bar-wrap #search-input,
   html[data-mono-theme="pure_white"] #search-bar-wrap #search-input {
@@ -1307,7 +1322,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   }
   html[data-mono-theme="ivory"] #search-bar-wrap > span.w-px,
   html[data-mono-theme="pure_white"] #search-bar-wrap > span.w-px {
-    background-color: rgba(15, 23, 42, 0.12) !important;
+    background-color: rgba(15, 23, 42, 0.14) !important;
   }
   html[data-mono-theme="ivory"] #open-learn-filter-btn,
   html[data-mono-theme="pure_white"] #open-learn-filter-btn {
@@ -1318,7 +1333,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     fill: #ffffff !important;
   }
 
-  /* 5. Practice Hub & ALL Practice Sub-Views: beat html.dark body.tab-practice, pure white + white fades + crisp borders/shadows */
+  /* 5. Practice Hub & ALL Practice Sub-Views: beat html.dark body.tab-practice, pure white + clear images + crisp fade + strong shadows */
   html[data-mono-theme="ivory"].dark.tab-practice,
   html[data-mono-theme="pure_white"].dark.tab-practice,
   html[data-mono-theme="ivory"].dark:has(body.tab-practice),
@@ -1352,10 +1367,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   html[data-mono-theme="ivory"] body.tab-practice #mobile-bottom-nav,
   html[data-mono-theme="pure_white"] body.tab-practice #mobile-bottom-nav {
     background: #ffffff !important;
-    border-top-color: rgba(15, 23, 42, 0.10) !important;
+    border-top-color: rgba(15, 23, 42, 0.12) !important;
   }
 
-  /* Practice Hub hero & caption: pure white fade over bright image */
+  /* Practice Hub hero & module hero: NO milky wash over images, pure edge fade to white */
   html[data-mono-theme="ivory"] .pr-hero-wrap,
   html[data-mono-theme="pure_white"] .pr-hero-wrap,
   html[data-mono-theme="ivory"] .pr-hero-media,
@@ -1369,19 +1384,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   }
   html[data-mono-theme="ivory"] .pr-hero-img,
   html[data-mono-theme="pure_white"] .pr-hero-img {
-    filter: brightness(1) saturate(1.02) !important;
+    opacity: 1 !important;
+    filter: none !important;
   }
   html[data-mono-theme="ivory"] .pr-hero-scrim,
   html[data-mono-theme="pure_white"] .pr-hero-scrim {
-    background: linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.34) 55%, #ffffff 100%) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 48%, rgba(255,255,255,0.68) 78%, #ffffff 100%) !important;
   }
   html[data-mono-theme="ivory"] #pr-mod-hero-img,
   html[data-mono-theme="pure_white"] #pr-mod-hero-img {
-    opacity: 0.58 !important;
+    opacity: 1 !important;
+    filter: none !important;
   }
   html[data-mono-theme="ivory"] #pr-mod-hero-scrim,
   html[data-mono-theme="pure_white"] #pr-mod-hero-scrim {
-    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.62) 64%, #ffffff 100%) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0.72) 76%, #ffffff 100%) !important;
   }
   html[data-mono-theme="ivory"] #practice-module-title,
   html[data-mono-theme="pure_white"] #practice-module-title,
@@ -1397,33 +1414,41 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
   html[data-mono-theme="pure_white"] [data-act="prback"],
   html[data-mono-theme="ivory"] #practice-module-badge,
   html[data-mono-theme="pure_white"] #practice-module-badge {
-    background: rgba(255,255,255,0.92) !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
+    background: rgba(255,255,255,0.94) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
     color: #0f0f12 !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
   }
 
-  /* Practice Hub skill cards: pure white card + white gradient fade + folded-card border/shadow */
+  /* Practice Hub skill cards: crisp dark titles + vivid unobstructed image + smooth white fade + strong bottom shadow */
   html[data-mono-theme="ivory"] #practice-cards-grid .pr-card-row,
   html[data-mono-theme="pure_white"] #practice-cards-grid .pr-card-row,
   html[data-mono-theme="ivory"] .pr-card-row,
   html[data-mono-theme="pure_white"] .pr-card-row {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.10) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
     color: #0f0f12 !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14), 0 2px 5px -1px rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-mono-theme="ivory"] #practice-cards-grid .pr-card-row h3,
+  html[data-mono-theme="pure_white"] #practice-cards-grid .pr-card-row h3,
+  html[data-mono-theme="ivory"] .pr-card-row h3,
+  html[data-mono-theme="pure_white"] .pr-card-row h3,
+  html[data-mono-theme="ivory"] #practice-cards-grid .pr-card-row .text-white,
+  html[data-mono-theme="pure_white"] #practice-cards-grid .pr-card-row .text-white {
+    color: #0f0f12 !important;
   }
   html[data-mono-theme="ivory"] #practice-cards-grid .pr-card-img,
   html[data-mono-theme="pure_white"] #practice-cards-grid .pr-card-img {
-    opacity: 0.72 !important;
-    filter: brightness(1) saturate(1) !important;
+    opacity: 1 !important;
+    filter: none !important;
   }
   html[data-mono-theme="ivory"] #practice-cards-grid .pr-card-fade,
   html[data-mono-theme="pure_white"] #practice-cards-grid .pr-card-fade,
   html[data-mono-theme="ivory"] .pr-card-fade,
   html[data-mono-theme="pure_white"] .pr-card-fade {
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.42) 38%, rgba(255,255,255,0.92) 68%, #ffffff 86%) !important;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0.68) 54%, rgba(255,255,255,0.96) 68%, #ffffff 80%) !important;
   }
 </style>
 </head>
@@ -2563,9 +2588,13 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     async function playNeuralPath(relPath, fallbackFr, rate) {
       const reqRate = Number(rate);
       const wantSlow = reqRate > 0 && reqRate < 0.88;
-      const targetPath = (wantSlow && relPath && relPath.startsWith('./audio/'))
+      const resolveV = (p) => (typeof window.talqResolveAudioUrl === 'function' ? window.talqResolveAudioUrl(p) : p);
+      const maleRel = relPath;
+      const maleSlow = (wantSlow && relPath && relPath.startsWith('./audio/'))
         ? './audio/slow/' + relPath.slice('./audio/'.length)
         : relPath;
+      const prefRel = resolveV(maleRel);
+      const prefSlow = resolveV(maleSlow);
       const tryPlay = async (path, pbRate) => {
         if (!path || _missingAudioPaths.has(path)) return false;
         let src = _audioBlobCache.get(path);
@@ -2587,11 +2616,14 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         if (_activeAudio) { try { _activeAudio.pause(); } catch (e) {} }
         if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
         if (wantSlow) {
-          if (await tryPlay(targetPath, 1.0)) return;
-          if (await tryPlay(relPath, Math.max(0.6, reqRate))) return;
+          if (prefSlow !== maleSlow && await tryPlay(prefSlow, 1.0)) return;
+          if (prefRel !== maleRel && await tryPlay(prefRel, Math.max(0.6, reqRate))) return;
+          if (await tryPlay(maleSlow, 1.0)) return;
+          if (await tryPlay(maleRel, Math.max(0.6, reqRate))) return;
         } else {
           const spd = (reqRate > 1.08) ? Math.min(1.75, reqRate) : 1.0;
-          if (await tryPlay(relPath, spd)) return;
+          if (prefRel !== maleRel && await tryPlay(prefRel, spd)) return;
+          if (await tryPlay(maleRel, spd)) return;
         }
       } catch (e) {}
       _browserSpeakText(fallbackFr, 'fr-FR', reqRate || 1);
@@ -3100,13 +3132,21 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         };
         const safetyTimer = setTimeout(done, 16000);
         const tryPlay = async () => {
-          if (path && !_missingAudioPaths.has(path)) {
+          const isFr = (lang || 'fr-FR').toLowerCase().startsWith('fr');
+          const prefPath = (isFr && path && typeof window.talqResolveAudioUrl === 'function') ? window.talqResolveAudioUrl(path) : path;
+          const candidates = (prefPath && prefPath !== path) ? [prefPath, path] : (path ? [path] : []);
+          if (candidates.length) {
             try {
-              let src = _audioBlobCache.get(path);
-              if (!src) {
-                const res = await fetch(path);
-                if (res && res.ok) { src = URL.createObjectURL(await res.blob()); _audioBlobCache.set(path, src); }
-                else _missingAudioPaths.add(path);
+              let src = null;
+              for (const cp of candidates) {
+                if (!cp || _missingAudioPaths.has(cp)) continue;
+                let s = _audioBlobCache.get(cp);
+                if (!s) {
+                  const res = await fetch(cp);
+                  if (res && res.ok) { s = URL.createObjectURL(await res.blob()); _audioBlobCache.set(cp, s); }
+                  else { _missingAudioPaths.add(cp); }
+                }
+                if (s) { src = s; break; }
               }
               if (src && _arRun.active && _arRun.token === token) {
                 const a = _arAudioEl || new Audio();
@@ -6854,8 +6894,10 @@ function openPassageItem(kind, itemId) {
 
     window.talqResolveAudioUrl = function (relPath) {
       if (!relPath || typeof relPath !== 'string') return '';
+      if (/audio\/(ar|en|ex_ar|ex_en|conn)\//.test(relPath)) return relPath;
       if (window.talqGetVoice() === 'female') {
         if (relPath.startsWith('audio/f/')) return relPath;
+        if (relPath.startsWith('./audio/f/')) return relPath;
         if (relPath.startsWith('audio/')) return 'audio/f/' + relPath.slice('audio/'.length);
         if (relPath.startsWith('./audio/')) return './audio/f/' + relPath.slice('./audio/'.length);
       }
@@ -6880,6 +6922,7 @@ function openPassageItem(kind, itemId) {
     function talqSetVoice(v) {
       const next = v === 'female' ? 'female' : 'male';
       try { localStorage.setItem('talq_voice', next); } catch (_) {}
+      try { if (typeof _missingAudioPaths !== 'undefined' && _missingAudioPaths.clear) _missingAudioPaths.clear(); } catch (_) {}
       talqSyncVoiceUI();
       if (typeof window.talqPrefetchTodayAudio === 'function' && typeof getTodayWords === 'function') {
         try { window.talqPrefetchTodayAudio(getTodayWords()); } catch (_) {}
