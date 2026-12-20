@@ -2087,7 +2087,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button id="test-bubble-btn" type="button" class="pro-btn-primary">تجربة النافذة العائمة</button>
             <button id="exact-alarm-btn" type="button" class="pro-btn-secondary hidden">تفعيل المنبه الدقيق</button>
             <button id="battery-unrestricted-btn" type="button" class="pro-btn-secondary hidden">تفعيل العمل الدائم (البطارية)</button>
           </div>
@@ -4212,6 +4211,11 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
       return { need, words: picked };
     }
+    window.buildBalancedDailyWords = buildBalancedDailyWords;
+    window.WORD_INDEX = WORD_INDEX;
+    window.getDailyGoalCount = () => DAILY_GOAL;
+    window.getTodayMasteredCount = () => getWordsMasteredOnDate(getTodayDateStr()).length;
+    setTimeout(() => { try { if (typeof window.syncDailyWordsToAndroid === 'function') window.syncDailyWordsToAndroid(); } catch (_) {} }, 250);
     function openDailyPlanModal() {
       renderDailyPlanModal();
       TABS.forEach((t2) => { const v = $('view-' + t2); if (v) v.classList.add('hidden'); });
@@ -7542,10 +7546,12 @@ function openPassageItem(kind, itemId) {
 
       function getUnmasteredTodayBatch() {
         try {
-          let src = (typeof buildBalancedDailyWords === 'function') ? (buildBalancedDailyWords().words || []) : [];
-          if (!src.length && typeof WORD_INDEX !== 'undefined') {
-            for (const w of WORD_INDEX.values()) {
-              if (w && (!state || !state.masteredMap || !state.masteredMap[w.id])) {
+          const bFn = window.buildBalancedDailyWords || (typeof buildBalancedDailyWords === 'function' ? buildBalancedDailyWords : null);
+          const wIdx = window.WORD_INDEX || (typeof WORD_INDEX !== 'undefined' ? WORD_INDEX : null);
+          let src = bFn ? ((bFn() || {}).words || []) : [];
+          if (!src.length && !bFn && wIdx) {
+            for (const w of wIdx.values()) {
+              if (w) {
                 src.push(w);
                 if (src.length >= 20) break;
               }
@@ -7564,8 +7570,17 @@ function openPassageItem(kind, itemId) {
       }
       window.syncDailyWordsToAndroid = function() {
         try {
-          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function') {
-            window.AndroidBridge.saveDailyWords(JSON.stringify(getUnmasteredTodayBatch()));
+          const batch = getUnmasteredTodayBatch();
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function' && batch.length) {
+            window.AndroidBridge.saveDailyWords(JSON.stringify(batch));
+          }
+          if (window.AndroidBridge && typeof window.AndroidBridge.syncDailyProgress === 'function') {
+            const done = (typeof window.getTodayMasteredCount === 'function') ? window.getTodayMasteredCount() : 0;
+            const goal = (typeof window.getDailyGoalCount === 'function') ? window.getDailyGoalCount() : 20;
+            window.AndroidBridge.syncDailyProgress(done, goal);
+          }
+          if (typeof window.refreshSchedStatus === 'function') {
+            setTimeout(window.refreshSchedStatus, 180);
           }
         } catch (e) {}
       };
@@ -7894,6 +7909,7 @@ function openPassageItem(kind, itemId) {
             if (!m) { window.dftToast && window.dftToast('اختر ساعة ودقيقة أولاً', 'info'); return; }
             const hh = Math.min(23, Math.max(0, parseInt(m[1], 10)));
             const mm = Math.min(59, Math.max(0, parseInt(m[2], 10)));
+            if (typeof window.syncDailyWordsToAndroid === 'function') window.syncDailyWordsToAndroid();
             if (window.AndroidBridge && typeof window.AndroidBridge.setNextBubbleExactTime === 'function') {
               try { window.AndroidBridge.setNextBubbleExactTime(hh, mm); } catch (_) {}
               setTimeout(refreshSchedStatus, 180);
@@ -7906,6 +7922,7 @@ function openPassageItem(kind, itemId) {
         document.querySelectorAll('[data-bubble-delay]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const mins = Math.max(1, parseInt(btn.getAttribute('data-bubble-delay'), 10) || 15);
+            if (typeof window.syncDailyWordsToAndroid === 'function') window.syncDailyWordsToAndroid();
             if (window.AndroidBridge && typeof window.AndroidBridge.setNextBubbleDelayMinutes === 'function') {
               try { window.AndroidBridge.setNextBubbleDelayMinutes(mins); } catch (_) {}
               setTimeout(refreshSchedStatus, 180);
