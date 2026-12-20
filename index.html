@@ -2004,6 +2004,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-xs font-bold text-zinc-200">حالة الجدولة</span>
             <span id="bubble-sched-status" class="text-[11px] text-zinc-400"></span>
+            <p id="bubble-alarm-debug" class="text-[10px] font-bold text-zinc-500 ltr mt-1"></p>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
@@ -7834,6 +7835,10 @@ function openPassageItem(kind, itemId) {
         }
         if (stEl && typeof window.AndroidBridge.getNextBubbleInfo === 'function') {
           try { stEl.textContent = window.AndroidBridge.getNextBubbleInfo(); } catch (_) {}
+        }
+        const dbgEl = document.getElementById('bubble-alarm-debug');
+        if (dbgEl && typeof window.AndroidBridge.getLastAlarmDebug === 'function') {
+          try { dbgEl.textContent = window.AndroidBridge.getLastAlarmDebug(); } catch (_) {}
         }
         if (batBtn && typeof window.AndroidBridge.isBatteryUnrestricted === 'function') {
           try {
