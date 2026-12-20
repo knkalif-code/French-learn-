@@ -1833,6 +1833,121 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style id="talq-v71-fixes">
+  /* #11 Prevent Android copy-selection handles on long-press of reading words */
+  .pk-word, #talq-word-bubble, .pr-q-body, .pr-passage-box {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .pk-word {
+    display: inline-block;
+    border-radius: 0.35rem;
+    padding: 0 0.1rem;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .pk-word:active {
+    background: rgba(124, 58, 237, 0.22);
+  }
+
+  /* #6 Edge-to-edge top hero images (zero gap above on mobile) */
+  #view-practice, #practice-hub, #practice-module {
+    padding-top: 0 !important;
+  }
+  .pr-hero-wrap {
+    margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important;
+    padding-top: 0 !important;
+  }
+  .pr-hero-media {
+    margin-top: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    height: calc(175px + env(safe-area-inset-top, 0px)) !important;
+  }
+  #pr-mod-hero {
+    margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important;
+    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px)) !important;
+    border-radius: 0 0 1.5rem 1.5rem !important;
+  }
+  @media (min-width: 640px) {
+    .pr-hero-media {
+      height: calc(205px + env(safe-area-inset-top, 0px)) !important;
+    }
+  }
+
+  /* #13 Disable random CSS wave bounce when live Web Audio analyser is active */
+  .talq-wave-btn.is-live-audio .talq-wave-bar {
+    animation: none !important;
+    transition: height 0.06s linear, opacity 0.08s linear !important;
+  }
+  .talq-wave-btn:not(.is-playing) .talq-wave-bar {
+    animation: none !important;
+    height: 18% !important;
+    opacity: 0.45 !important;
+  }
+
+  /* #4 & #17 Generalize Light Mode across ALL skills (ivory & pure_white) */
+  html[data-mono-theme="ivory"] #view-writing .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-writing .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] #view-practice .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-practice .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] #view-review .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-review .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] #view-daily .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-daily .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] #view-learn .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-learn .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] #view-home .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] #view-home .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] .wr-card,
+  html[data-mono-theme="pure_white"] .wr-card,
+  html[data-mono-theme="ivory"] #writing-l3-stage,
+  html[data-mono-theme="pure_white"] #writing-l3-stage,
+  html[data-mono-theme="ivory"] #writing-stage,
+  html[data-mono-theme="pure_white"] #writing-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%) !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset !important;
+  }
+  html[data-mono-theme="ivory"] #view-practice .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] #view-practice .bg-\[\#191f45\],
+  html[data-mono-theme="ivory"] #view-writing .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] #view-writing .bg-\[\#191f45\],
+  html[data-mono-theme="ivory"] #view-review .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] #view-review .bg-\[\#191f45\],
+  html[data-mono-theme="ivory"] #view-daily .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] #view-daily .bg-\[\#191f45\] {
+    background: #ffffff !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.14) !important;
+  }
+  html[data-mono-theme="ivory"] #view-writing .text-white,
+  html[data-mono-theme="pure_white"] #view-writing .text-white,
+  html[data-mono-theme="ivory"] #view-practice .text-white:not(.bg-violet-600):not(.pr-hero-overlay *),
+  html[data-mono-theme="pure_white"] #view-practice .text-white:not(.bg-violet-600):not(.pr-hero-overlay *),
+  html[data-mono-theme="ivory"] #view-review .text-white:not(.bg-violet-600),
+  html[data-mono-theme="pure_white"] #view-review .text-white:not(.bg-violet-600) {
+    color: #111318 !important;
+  }
+  html[data-mono-theme="ivory"] #view-writing .text-slate-300,
+  html[data-mono-theme="pure_white"] #view-writing .text-slate-300,
+  html[data-mono-theme="ivory"] #view-writing .text-slate-400,
+  html[data-mono-theme="pure_white"] #view-writing .text-slate-400,
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-400,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-400 {
+    color: #4b5563 !important;
+  }
+  /* Clean flat challenge cards with zero nested box clutter in light mode */
+  html[data-mono-theme="ivory"] #writing-stage .rounded-2xl .rounded-xl,
+  html[data-mono-theme="pure_white"] #writing-stage .rounded-2xl .rounded-xl {
+    box-shadow: none !important;
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -4763,18 +4878,92 @@ function openPassageItem(kind, itemId) {
       let b = document.getElementById('talq-word-bubble');
       if (!b) { b = document.createElement('div'); b.id = 'talq-word-bubble'; document.body.appendChild(b); }
       const rect = el.getBoundingClientRect();
-      b.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><strong class="ltr">${esc(frWord)}</strong>${penalty ? `<span class="text-[10px] font-black text-amber-400">−${penalty}%</span>` : ''}</div><div>${esc(arText || 'أُضيفت لقائمة المراجعة')}</div>`;
+      b.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><strong class="ltr">${esc(frWord)}</strong>${penalty ? `<span class="text-[10px] font-black text-amber-400">−${penalty}%</span>` : ''}</div><div class="talq-bubble-ar">${esc(arText || 'جارٍ جلب الترجمة...')}</div>`;
+      if (!arText && typeof fetchLiveFrArGloss === 'function') fetchLiveFrArGloss(frWord, b, frWord, penalty);
       b.style.top = Math.max(12, rect.top - 74) + 'px';
       b.style.left = Math.max(12, Math.min(window.innerWidth - 260, rect.left)) + 'px';
       b.classList.remove('hidden');
       clearTimeout(window.__talqBubbleT);
       window.__talqBubbleT = setTimeout(() => { if (b) b.classList.add('hidden'); }, 3500);
     }
+    const _talqGlossCache = (() => {
+      try { return JSON.parse(localStorage.getItem('talq_word_gloss_v1') || '{}') || {}; } catch (_) { return {}; }
+    })();
+    const _talqExtraFrAr = {
+      'le':'الـ (مذكر)','la':'الـ (مؤنث)','les':'الـ (جمع)','un':'واحد / نكرة','une':'واحدة / نكرة','des':'بعض / نكرة جمع',
+      'du':'من الـ','de':'من','et':'و','ou':'أو','mais':'لكن','donc':'لذلك','car':'لأن','ni':'ولا','que':'أن / الذي',
+      'qui':'الذي','quoi':'ماذا','où':'أين','dans':'في','sur':'على','sous':'تحت','avec':'مع','sans':'بدون','pour':'من أجل',
+      'par':'بواسطة','vers':'نحو','chez':'عند','entre':'بين','comme':'مثل','plus':'أكثر','moins':'أقل','très':'جداً',
+      'aussi':'أيضاً','tout':'كل','tous':'الجميع','toute':'كل (مؤنث)','toutes':'الجميع (مؤنث)','ne':'لا / لم','pas':'ليس',
+      'est':'يكون','sont':'يكونون','était':'كان','étaient':'كانوا','être':'أن يكون','avoir':'أن يملك','ai':'أملك',
+      'as':'تملك','ons':'نحن','ont':'يملكون','avait':'كان يملك','fait':'يفعل / فعل','faire':'أن يفعل','dit':'يقول / قال',
+      'va':'يذهب','vont':'يذهبون','suis':'أنا أكون','es':'أنت تكون','sommes':'نحن نكون','êtes':'أنتم تكونون',
+      'ce':'هذا','cet':'هذا','cette':'هذه','ces':'هؤلاء','mon':'ـي (مذكر)','ma':'ـي (مؤنث)','mes':'ـي (جمع)',
+      'ton':'ـك','ta':'ـك','tes':'ـك (جمع)','son':'ـه / ـها','sa':'ـه / ـها','ses':'ـه / ـها (جمع)',
+      'notre':'ـنا','nos':'ـنا (جمع)','votre':'ـكم','vos':'ـكم (جمع)','leur':'ـهم','leurs':'ـهم (جمع)',
+      'je':'أنا','tu':'أنت','il':'هو','elle':'هي','on':'المرء / نحن','nous':'نحن','vous':'أنتم / حضرتك','ils':'هم','elles':'هنّ',
+      'me':'ني','te':'ك','se':'نفسه','lui':'له / لها','y':'هناك','en':'منه / منها','si':'إذا / نعم',
+      'bien':'جيداً','mal':'سيئاً','oui':'نعم','non':'لا','jamais':'أبداً','toujours':'دائماً','souvent':'غالباً',
+      'parfois':'أحياناً','déjà':'بالفعل','encore':'ما زال','alors':'إذن','après':'بعد','avant':'قبل','pendant':'خلال',
+      'depuis':'منذ','jusque':'حتى','contre':'ضد','malgré':'رغم','puis':'ثم','ainsi':'هكذا','peut':'يستطيع','doit':'يجب',
+      'veut':'يريد','sait':'يعرف','voit':'يرى','prend':'يأخذ','met':'يضع','donne':'يعطي','trouve':'يجد','reste':'يبقى',
+      'pense':'يفكر','croit':'يعتقد','aime':'يحب','parle':'يتكلم','passe':'يمر','vient':'يأتي','part':'يغادر','arrive':'يصل'
+    };
+    function _normFrWord(w) {
+      return String(w || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
     function getWordArGloss(frTok) {
-      const clean = String(frTok || '').replace(/^[^A-Za-zÀ-ÿ0-9]+|[^A-Za-zÀ-ÿ0-9]+$/g, '').toLowerCase();
+      let raw = String(frTok || '').replace(/^[^A-Za-zÀ-ÿ0-9'’-]+|[^A-Za-zÀ-ÿ0-9'’-]+$/g, '').toLowerCase();
+      if (!raw) return '';
+      raw = raw.replace(/^(?:l|d|qu|j|n|s|c|m|t)['’]/i, '');
+      const clean = raw.replace(/[^A-Za-zÀ-ÿ0-9-]/g, '');
       if (!clean) return '';
-      const hit = CURRICULUM.words.find((w) => String(w.fr || '').toLowerCase().split('/')[0].trim() === clean);
-      return hit ? hit.ar : '';
+      if (_talqGlossCache[clean]) return _talqGlossCache[clean];
+      if (_talqExtraFrAr[clean]) return _talqExtraFrAr[clean];
+      const norm = _normFrWord(clean);
+      const exact = CURRICULUM.words.find((w) => {
+        const parts = String(w.fr || '').toLowerCase().split('/').map((x) => x.trim().replace(/^(?:le|la|les|un|une|des|se|s')\s+/i, ''));
+        return parts.some((p) => p === clean || _normFrWord(p) === norm);
+      });
+      if (exact && exact.ar) return exact.ar;
+      // Morphological stem fallback
+      const stems = [clean];
+      if (clean.endsWith('s') || clean.endsWith('x')) stems.push(clean.slice(0, -1));
+      if (clean.endsWith('es')) stems.push(clean.slice(0, -2), clean.slice(0, -1));
+      if (clean.endsWith('ent')) stems.push(clean.slice(0, -3) + 'er', clean.slice(0, -2));
+      if (clean.endsWith('ons') || clean.endsWith('ez')) stems.push(clean.slice(0, -3) + 'er');
+      if (clean.endsWith('ait') || clean.endsWith('ais') || clean.endsWith('aient')) stems.push(clean.replace(/(aient|ait|ais)$/, 'er'));
+      if (clean.endsWith('é') || clean.endsWith('ée') || clean.endsWith('és') || clean.endsWith('ées')) stems.push(clean.replace(/é(e|s|es)?$/, 'er'));
+      if (clean.endsWith('e')) stems.push(clean.slice(0, -1));
+      for (const st of stems) {
+        if (st.length < 2) continue;
+        const nst = _normFrWord(st);
+        const h = CURRICULUM.words.find((w) => {
+          const p0 = String(w.fr || '').toLowerCase().split('/')[0].trim().replace(/^(?:le|la|les|un|une|des|se|s')\s+/i, '');
+          return p0 === st || _normFrWord(p0) === nst;
+        });
+        if (h && h.ar) return h.ar;
+      }
+      return '';
+    }
+    async function fetchLiveFrArGloss(frTok, bubbleEl, frDisplay, penalty) {
+      let clean = String(frTok || '').replace(/^[^A-Za-zÀ-ÿ0-9'’-]+|[^A-Za-zÀ-ÿ0-9'’-]+$/g, '').toLowerCase().replace(/^(?:l|d|qu|j|n|s|c|m|t)['’]/i, '').replace(/[^A-Za-zÀ-ÿ0-9-]/g, '');
+      if (!clean || _talqGlossCache[clean]) return;
+      try {
+        const resp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=fr|ar`);
+        if (!resp || !resp.ok) return;
+        const data = await resp.json();
+        const tr = data && data.responseData && String(data.responseData.translatedText || '').trim();
+        if (tr && !/MYMEMORY|INVALID/i.test(tr) && tr.toLowerCase() !== clean) {
+          _talqGlossCache[clean] = tr;
+          try { localStorage.setItem('talq_word_gloss_v1', JSON.stringify(_talqGlossCache)); } catch (_) {}
+          const b = document.getElementById('talq-word-bubble');
+          if (b && !b.classList.contains('hidden')) {
+            const valEl = b.querySelector('.talq-bubble-ar');
+            if (valEl) valEl.textContent = tr;
+          }
+        }
+      } catch (_) {}
     }
     document.addEventListener('contextmenu', (ev) => {
       const wEl = ev.target && ev.target.closest ? ev.target.closest('.pk-word[data-wi]') : null;
@@ -4980,10 +5169,10 @@ function openPassageItem(kind, itemId) {
       stage.innerHTML = `<div class="pr-quiz-split">
         <div class="pr-quiz-top">
           ${focusTop}
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-xs font-black text-violet-400 ltr">${esc(it.cefr)} • ${esc(it.topic)}</p>
-              <h3 class="text-2xl sm:text-3xl font-black text-white ltr mt-1">${esc(it.title_fr)}</h3>
+          <div class="flex items-start justify-between gap-3" dir="ltr">
+            <div class="min-w-0 flex-1 text-left" dir="ltr">
+              <p class="text-xs font-black text-violet-400 ltr text-left">${esc(it.cefr)} • ${esc(it.topic)}</p>
+              <h3 class="text-2xl sm:text-3xl font-black text-white ltr text-left mt-1">${esc(it.title_fr)}</h3>
             </div>
             ${listenOnly ? '' : `<button type="button" data-act="qrspeak" data-rate="${spd}" class="px-5 py-2.5 rounded-full bg-violet-500 hover:bg-violet-400 text-white text-sm font-black flex items-center gap-2 shadow-lg shrink-0 cursor-pointer"><span>▶</span><span>استمع</span></button>`}
           </div>
@@ -6495,7 +6684,13 @@ function openPassageItem(kind, itemId) {
       const flashMs = Math.min(8000, baseMs + s.len * perChar);
       r3.parMs = Math.max(7000, s.len * 450);
       r3.attempt = 1; r3.typed = ''; r3.fb = ''; r3.done = false; r3.peekUsed = false; r3.peekOpen = false;
-      if (r3.mode === 'peek') {
+      if (r3.mode === 'paragraph') {
+        // User-controlled reading time for paragraphs (timer starts only after clicking Start)
+        r3.phase = 'view';
+        r3.flashLeftMs = 0;
+        r3.writeStartMs = 0;
+        r3.paraKey = 'para_' + String(r3.idx) + '_' + String(r3.items[r3.idx] || '');
+      } else if (r3.mode === 'peek') {
         r3.phase = 'write'; r3.writeStartMs = Date.now();
         speakText(s.fr, 'fr-FR');
       } else {
@@ -8467,6 +8662,196 @@ function openPassageItem(kind, itemId) {
       });
     })();
   </script>
+
+
+<script id="talq-v71-js">
+(function() {
+  // === #13 Real Web Audio Analyser for Listening Waveform ===
+  let _talqAudioCtx = null;
+  let _talqAnalyser = null;
+  let _talqSourceMap = new WeakMap();
+  let _talqWaveRaf = 0;
+
+  function _stopWaveLoop() {
+    if (_talqWaveRaf) { cancelAnimationFrame(_talqWaveRaf); _talqWaveRaf = 0; }
+    document.querySelectorAll('.talq-wave-btn').forEach(btn => {
+      btn.classList.remove('is-live-audio', 'is-playing');
+      btn.querySelectorAll('.talq-wave-bar').forEach(bar => {
+        bar.style.height = '18%';
+        bar.style.opacity = '0.45';
+      });
+    });
+  }
+
+  function _attachLiveWave(audioEl) {
+    if (!audioEl) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!_talqAudioCtx) _talqAudioCtx = new AC();
+      if (_talqAudioCtx.state === 'suspended') _talqAudioCtx.resume().catch(() => {});
+      if (!_talqSourceMap.has(audioEl)) {
+        const src = _talqAudioCtx.createMediaElementSource(audioEl);
+        const an = _talqAudioCtx.createAnalyser();
+        an.fftSize = 64;
+        an.smoothingTimeConstant = 0.72;
+        src.connect(an);
+        an.connect(_talqAudioCtx.destination);
+        _talqSourceMap.set(audioEl, an);
+      }
+      _talqAnalyser = _talqSourceMap.get(audioEl);
+      if (!_talqAnalyser) return;
+      const data = new Uint8Array(_talqAnalyser.frequencyBinCount);
+      if (_talqWaveRaf) cancelAnimationFrame(_talqWaveRaf);
+
+      const tick = () => {
+        const btn = document.querySelector('.talq-wave-btn');
+        if (!btn || !audioEl || audioEl.paused || audioEl.ended) {
+          _stopWaveLoop();
+          return;
+        }
+        btn.classList.add('is-playing', 'is-live-audio');
+        _talqAnalyser.getByteFrequencyData(data);
+        const bars = btn.querySelectorAll('.talq-wave-bar');
+        let avg = 0;
+        for (let i = 0; i < data.length; i++) avg += data[i];
+        avg = data.length ? avg / data.length : 0;
+        const activeCount = bars.length;
+        bars.forEach((bar, idx) => {
+          const bin = Math.min(data.length - 1, Math.floor((idx / Math.max(1, activeCount)) * 12) + 1);
+          const v = data[bin] || 0;
+          const pct = avg < 3 ? 14 : Math.max(14, Math.min(96, Math.round(14 + (v / 255) * 82)));
+          bar.style.height = pct + '%';
+          bar.style.opacity = avg < 3 ? '0.45' : String((0.55 + (v / 255) * 0.45).toFixed(2));
+        });
+        _talqWaveRaf = requestAnimationFrame(tick);
+      };
+      _talqWaveRaf = requestAnimationFrame(tick);
+    } catch (_) {
+      // If browser blocks MediaElementSource (CORS), fallback smoothly to playing state
+    }
+  }
+
+  // Observe play events globally for audio elements
+  document.addEventListener('play', function(ev) {
+    const t = ev.target;
+    if (t && t.tagName === 'AUDIO') {
+      _attachLiveWave(t);
+    }
+  }, true);
+  document.addEventListener('pause', function(ev) {
+    if (ev.target && ev.target.tagName === 'AUDIO') _stopWaveLoop();
+  }, true);
+  document.addEventListener('ended', function(ev) {
+    if (ev.target && ev.target.tagName === 'AUDIO') _stopWaveLoop();
+  }, true);
+
+  // === #13 Fix "إعادة الجملة" button -> play REAL Neural MP3 slice ===
+  let _sentStopTimer = null;
+  document.addEventListener('click', async function(ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lnav="play"]') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    try {
+      const qr = (typeof ui !== 'undefined' && ui && ui.quizR) ? ui.quizR : null;
+      if (!qr || !qr.item) return;
+      const sents = (typeof splitStorySentences === 'function') ? splitStorySentences(qr.item.text_fr || '') : [qr.item.text_fr || ''];
+      const sIdx = Math.min(sents.length - 1, Math.max(0, qr.sIdx || 0));
+      const curSent = sents[sIdx] || '';
+      if (!curSent) return;
+      const spd = Number(qr.speed) || 1;
+      const packId = qr.item.id;
+
+      // Clear previous slice timer
+      if (_sentStopTimer) { clearTimeout(_sentStopTimer); _sentStopTimer = null; }
+
+      // Try real neural MP3 sliced by sentence boundaries
+      const mp3Rel = `./audio/pk/${encodeURIComponent(packId)}.mp3`;
+      const resolvedUrl = (typeof window.talqResolveAudioUrl === 'function') ? window.talqResolveAudioUrl(mp3Rel) : mp3Rel;
+
+      const audio = new Audio();
+      audio.crossOrigin = 'anonymous';
+      audio.src = resolvedUrl;
+      audio.playbackRate = spd;
+
+      let totalWordsBefore = 0;
+      let totalWords = 0;
+      const sentWordCounts = sents.map(s => s.trim().split(/\s+/).filter(Boolean).length);
+      for (let i = 0; i < sentWordCounts.length; i++) {
+        if (i < sIdx) totalWordsBefore += sentWordCounts[i];
+        totalWords += sentWordCounts[i];
+      }
+      const curWords = sentWordCounts[sIdx] || 1;
+
+      // Attempt exact timings.json first
+      let timings = null;
+      try {
+        if (typeof loadPkTimingsForPath === 'function') timings = await loadPkTimingsForPath(mp3Rel);
+      } catch (_) {}
+
+      const startSlice = () => {
+        const dur = audio.duration || 10;
+        let tStart = (totalWordsBefore / Math.max(1, totalWords)) * dur;
+        let tEnd = ((totalWordsBefore + curWords) / Math.max(1, totalWords)) * dur;
+        if (Array.isArray(timings) && timings.length >= totalWordsBefore + curWords) {
+          const w0 = timings[totalWordsBefore];
+          const w1 = timings[Math.min(timings.length - 1, totalWordsBefore + curWords - 1)];
+          if (w0 && w1 && Number.isFinite(w0.s) && Number.isFinite(w1.e)) {
+            tStart = Math.max(0, w0.s - 0.08);
+            tEnd = Math.min(dur, w1.e + 0.16);
+          }
+        }
+        try { if (typeof _activeAudio !== 'undefined' && _activeAudio && _activeAudio !== audio) _activeAudio.pause(); } catch (_) {}
+        try { _activeAudio = audio; } catch (_) {}
+        audio.currentTime = Math.max(0, tStart);
+        _attachLiveWave(audio);
+        audio.play().then(() => {
+          const ms = Math.max(600, ((tEnd - tStart) / Math.max(0.5, spd)) * 1000);
+          _sentStopTimer = setTimeout(() => {
+            try { audio.pause(); } catch (_) {}
+            _stopWaveLoop();
+          }, ms);
+        }).catch(() => {
+          // Final fallback to SpeechSynthesis
+          if (typeof speakQueue === 'function') speakQueue([curSent], 'fr-FR', spd);
+        });
+      };
+
+      if (audio.readyState >= 1) startSlice();
+      else {
+        audio.addEventListener('loadedmetadata', startSlice, { once: true });
+        audio.addEventListener('error', () => {
+          if (typeof speakQueue === 'function') speakQueue([curSent], 'fr-FR', spd);
+        }, { once: true });
+        audio.load();
+      }
+    } catch (_) {}
+  }, true);
+
+  // === #17 Paragraph Personal Best Time Persistence ===
+  const PARA_BEST_KEY = 'talq_para_best_v1';
+  window.talqGetParaBestMs = function(key) {
+    try {
+      const m = JSON.parse(localStorage.getItem(PARA_BEST_KEY) || '{}') || {};
+      return Number(m[key]) || 0;
+    } catch (_) { return 0; }
+  };
+  window.talqSaveParaBestMs = function(key, ms) {
+    if (!key || !(ms > 0)) return false;
+    try {
+      const m = JSON.parse(localStorage.getItem(PARA_BEST_KEY) || '{}') || {};
+      const prev = Number(m[key]) || 0;
+      if (!prev || ms < prev) {
+        m[key] = Math.round(ms);
+        localStorage.setItem(PARA_BEST_KEY, JSON.stringify(m));
+        return true; // new record!
+      }
+    } catch (_) {}
+    return false;
+  };
+})();
+</script>
 
 </body>
 </html>

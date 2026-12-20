@@ -168,7 +168,7 @@ jobs:
                   for attempt in range(5):
                       try:
                           if is_pk:
-                              comm = edge_tts.Communicate(text, voice, rate=rate_str)
+                              comm = edge_tts.Communicate(text, voice, rate=rate_str, boundary="WordBoundary")
                               audio_bytes = bytearray()
                               words = []
                               async for chunk in comm.stream():
