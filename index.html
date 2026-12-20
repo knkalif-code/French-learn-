@@ -1680,7 +1680,159 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     background: #f5f3ff !important;
     border-color: rgba(124, 58, 237, 0.42) !important;
   }
+
+  /* v70: Edge-to-edge hero images + Test-Paper Typography + Universal Light Mode */
+  #pr-mod-hero, .pr-hero-wrap {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-radius: 0 0 1.5rem 1.5rem !important;
+  }
+  body.tab-practice #app-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    pointer-events: none;
+  }
+  body.tab-practice #app-header button,
+  body.tab-practice #app-header a {
+    pointer-events: auto;
+  }
+  body.tab-practice main {
+    padding-top: 0 !important;
+  }
+  /* Typography: Lora serif for reading/prompt copy, Inter geometric sans for headings & captions */
+  .pk-passage-text, .pr-q-body {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    line-height: 2.05 !important;
+  }
+  .pr-q-heading, #practice-module-title, .pr-hero-caption h2, #quiz-stage h3, #quiz-stage h4 {
+    font-family: 'Inter', 'Tajawal', system-ui, sans-serif !important;
+    letter-spacing: -0.02em;
+  }
+  .pr-q-caption, .pk-speaker-badge {
+    font-family: 'Inter', 'Tajawal', system-ui, sans-serif !important;
+    letter-spacing: 0.04em;
+  }
+  /* Visible unreached segments on light mode dashed progress bar */
+  html[data-mono-theme="ivory"] #quiz-stage .pr-seg-off,
+  html[data-mono-theme="pure_white"] #quiz-stage .pr-seg-off {
+    background-color: rgba(15, 23, 42, 0.16) !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage .pr-seg-on,
+  html[data-mono-theme="pure_white"] #quiz-stage .pr-seg-on {
+    background-color: #7c3aed !important;
+  }
+  /* Universal soft white cards across ALL skills in light mode */
+  html[data-mono-theme="ivory"] #view-writing #wr-stage,
+  html[data-mono-theme="pure_white"] #view-writing #wr-stage,
+  html[data-mono-theme="ivory"] #view-writing #wr-secondary,
+  html[data-mono-theme="pure_white"] #view-writing #wr-secondary,
+  html[data-mono-theme="ivory"] #quiz-stage button[data-act="qropen"],
+  html[data-mono-theme="pure_white"] #quiz-stage button[data-act="qropen"],
+  html[data-mono-theme="ivory"] #quiz-stage .pk-sent-card,
+  html[data-mono-theme="pure_white"] #quiz-stage .pk-sent-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.12), 0 2px 5px -1px rgba(15, 23, 42, 0.06) !important;
+    color: #0f0f12 !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage button[data-act="qropen"].bg-violet-600,
+  html[data-mono-theme="pure_white"] #quiz-stage button[data-act="qropen"].bg-violet-600 {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+  }
+  /* Floating word translation bubble */
+  #talq-word-bubble {
+    position: fixed;
+    z-index: 90;
+    max-width: 17rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 1rem;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    pointer-events: auto;
+  }
+  html[data-mono-theme="ivory"] #talq-word-bubble,
+  html[data-mono-theme="pure_white"] #talq-word-bubble {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(124, 58, 237, 0.35);
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
+  }
+  .pk-word.is-revealed {
+    text-decoration: underline dotted #8b5cf6;
+    text-underline-offset: 4px;
+  }
+  /* Writing 2-mode pill toggle */
+  .wr-mode-toggle {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    gap: 0.25rem;
+  }
+  html.dark .wr-mode-toggle {
+    background: #0e1326;
+    border-color: #242e59;
+  }
+  .wr-mode-btn {
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.78rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .wr-mode-btn.is-active {
+    background: #7c3aed;
+    color: #ffffff;
+  }
+  .wr-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: #ffffff;
+    color: #0f172a;
+  }
+  html.dark .wr-stepper {
+    background: #0e1326;
+    border-color: #242e59;
+    color: #f8fafc;
+  }
+  .wr-stepper button {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.65rem;
+    font-weight: 900;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(124, 58, 237, 0.14);
+    color: #6d28d9;
+    cursor: pointer;
+  }
+  html.dark .wr-stepper button {
+    background: rgba(139, 92, 246, 0.22);
+    color: #ddd6fe;
+  }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -1811,6 +1963,18 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         </div>
 
         <div id="view-writing" class="hidden space-y-6">
+      <div class="flex justify-center pt-1">
+        <div class="wr-mode-toggle" role="tablist">
+          <button type="button" id="wr-tab-challenges" class="wr-mode-btn is-active" onclick="document.getElementById('wr-academic-exams').classList.add('hidden');document.getElementById('wr-stage').classList.remove('hidden');document.getElementById('wr-controls-bar').classList.remove('hidden');this.classList.add('is-active');document.getElementById('wr-tab-exams').classList.remove('is-active');">التحديات</button>
+          <button type="button" id="wr-tab-exams" class="wr-mode-btn" onclick="document.getElementById('wr-academic-exams').classList.remove('hidden');document.getElementById('wr-stage').classList.add('hidden');document.getElementById('wr-controls-bar').classList.add('hidden');this.classList.add('is-active');document.getElementById('wr-tab-challenges').classList.remove('is-active');">الاختبارات</button>
+        </div>
+      </div>
+      <div id="wr-academic-exams" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="pr-soft-card rounded-2xl p-4 bg-[#0e1326] border border-[#242e59]"><p class="text-sm font-black">اختبار تصريف الأفعال (المضارع)</p><p class="text-xs text-slate-400 mt-1">قريباً — قيد الإعداد الأكاديمي</p></div>
+        <div class="pr-soft-card rounded-2xl p-4 bg-[#0e1326] border border-[#242e59]"><p class="text-sm font-black">اختبار الإملاء الصوتي</p><p class="text-xs text-slate-400 mt-1">قريباً — قيد الإعداد الأكاديمي</p></div>
+        <div class="pr-soft-card rounded-2xl p-4 bg-[#0e1326] border border-[#242e59]"><p class="text-sm font-black">اختبار بناء الفقرة القصيرة</p><p class="text-xs text-slate-400 mt-1">قريباً — قيد الإعداد الأكاديمي</p></div>
+        <div class="pr-soft-card rounded-2xl p-4 bg-[#0e1326] border border-[#242e59]"><p class="text-sm font-black">اختبار علامات الترقيم والربط</p><p class="text-xs text-slate-400 mt-1">قريباً — قيد الإعداد الأكاديمي</p></div>
+      </div>
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -2842,7 +3006,26 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       return false;
     }
 
+    let _playReqToken = 0;
+    const _timingsCache = new Map();
+    async function loadPkTimingsForPath(mp3Path) {
+      if (!mp3Path || !mp3Path.includes('/pk/')) return null;
+      const tPath = mp3Path.replace(/\.mp3$/i, '.timings.json');
+      if (_timingsCache.has(tPath)) return _timingsCache.get(tPath);
+      try {
+        const r = await fetch(tPath);
+        if (!r || !r.ok) { _timingsCache.set(tPath, null); return null; }
+        const data = await r.json();
+        if (Array.isArray(data) && data.length) {
+          _timingsCache.set(tPath, data);
+          return data;
+        }
+      } catch (_) {}
+      _timingsCache.set(tPath, null);
+      return null;
+    }
     async function playNeuralPath(relPath, fallbackFr, rate) {
+      const myToken = ++_playReqToken;
       const reqRate = Number(rate);
       const wantSlow = reqRate > 0 && reqRate < 0.88;
       const resolveV = (p) => (typeof window.talqResolveAudioUrl === 'function' ? window.talqResolveAudioUrl(p) : p);
@@ -2862,6 +3045,11 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           src = URL.createObjectURL(blob);
           _audioBlobCache.set(path, src);
         }
+        if (myToken !== _playReqToken) return true; // superseded by newer tap
+        const exactTimings = await loadPkTimingsForPath(path);
+        if (myToken !== _playReqToken) return true;
+        if (exactTimings) window.__pkExactTimings = exactTimings;
+        else window.__pkExactTimings = null;
         const a = new Audio(src);
         a.playbackRate = pbRate;
         _activeAudio = a;
@@ -2900,9 +3088,13 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           if (await tryPlay(maleRel, spd)) return;
         }
       } catch (e) {}
-      _browserSpeakText(fallbackFr, 'fr-FR', reqRate || 1);
+      if (myToken === _playReqToken) _browserSpeakText(fallbackFr, 'fr-FR', reqRate || 1);
     }
     function playNeuralWordAudio(wordId, fallbackFr, rate) {
+      if (typeof audioReaderState !== 'undefined' && audioReaderState && audioReaderState.running && !audioReaderState.inTick) {
+        audioReaderState.pausedByOther = true;
+        setTimeout(() => { if (audioReaderState) audioReaderState.pausedByOther = false; }, 1600);
+      }
       return playNeuralPath(wordId ? `./audio/${encodeURIComponent(wordId)}.mp3` : '', fallbackFr, rate);
     }
     function playNeuralExampleAudio(wordId, exIdx, fallbackFr, rate) {
@@ -2976,10 +3168,18 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         }
         const dur = audioEl.duration;
         if (dur && isFinite(dur) && dur > 0) {
-          const frac = Math.min(1, Math.max(0, audioEl.currentTime / dur));
-          let wi = bounds.findIndex((b) => frac <= b.end);
-          if (wi < 0) wi = bounds.length - 1;
-          pkHighlightIndex(wi);
+          const exact = window.__pkExactTimings;
+          if (Array.isArray(exact) && exact.length) {
+            const ct = audioEl.currentTime;
+            let wi = exact.findIndex((t) => ct <= t.e + 0.03);
+            if (wi < 0) wi = exact.length - 1;
+            pkHighlightIndex(wi);
+          } else {
+            const frac = Math.min(1, Math.max(0, audioEl.currentTime / dur));
+            let wi = bounds.findIndex((b) => frac <= b.end);
+            if (wi < 0) wi = bounds.length - 1;
+            pkHighlightIndex(wi);
+          }
         }
         _pkSyncRaf = requestAnimationFrame(tick);
       };
@@ -4538,6 +4738,88 @@ function openPassageItem(kind, itemId) {
       $('quiz-subcontrols').innerHTML = '';
     }
 
+
+    // v70: Dynamic word-reveal penalty & Listening sentence-by-sentence controls
+    function computeWordRevealPenalty(item) {
+      const wordsLen = String(item && item.text_fr || '').split(/\s+/).filter(Boolean).length || 30;
+      const cefr = String(item && item.cefr || 'A1').toUpperCase().slice(0, 2);
+      const cefrFactor = cefr === 'A1' ? 1 : (cefr === 'A2' ? 1.5 : (cefr === 'B1' ? 2.2 : 3));
+      const lenFactor = Math.max(0.8, Math.min(2.0, wordsLen / 60));
+      const lvlFactor = Math.max(1, 1 + ((state.xp || 0) / 2500));
+      return Math.max(1, Math.round(cefrFactor * lenFactor * lvlFactor));
+    }
+    function saveRevealedWordForReview(frWord, arHint, sourceId) {
+      const clean = String(frWord || '').replace(/^[^A-Za-zÀ-ÿ0-9]+|[^A-Za-zÀ-ÿ0-9]+$/g, '').trim();
+      if (!clean) return;
+      if (!Array.isArray(state.reviewWords)) state.reviewWords = [];
+      const low = clean.toLowerCase();
+      if (!state.reviewWords.some((r) => String(r.fr || '').toLowerCase() === low)) {
+        state.reviewWords.unshift({ fr: clean, ar: arHint || '', src: sourceId || '', ts: Date.now() });
+        if (state.reviewWords.length > 200) state.reviewWords.length = 200;
+        saveState();
+      }
+    }
+    function showWordBubbleAt(el, frWord, arText, penalty) {
+      let b = document.getElementById('talq-word-bubble');
+      if (!b) { b = document.createElement('div'); b.id = 'talq-word-bubble'; document.body.appendChild(b); }
+      const rect = el.getBoundingClientRect();
+      b.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><strong class="ltr">${esc(frWord)}</strong>${penalty ? `<span class="text-[10px] font-black text-amber-400">−${penalty}%</span>` : ''}</div><div>${esc(arText || 'أُضيفت لقائمة المراجعة')}</div>`;
+      b.style.top = Math.max(12, rect.top - 74) + 'px';
+      b.style.left = Math.max(12, Math.min(window.innerWidth - 260, rect.left)) + 'px';
+      b.classList.remove('hidden');
+      clearTimeout(window.__talqBubbleT);
+      window.__talqBubbleT = setTimeout(() => { if (b) b.classList.add('hidden'); }, 3500);
+    }
+    function getWordArGloss(frTok) {
+      const clean = String(frTok || '').replace(/^[^A-Za-zÀ-ÿ0-9]+|[^A-Za-zÀ-ÿ0-9]+$/g, '').toLowerCase();
+      if (!clean) return '';
+      const hit = CURRICULUM.words.find((w) => String(w.fr || '').toLowerCase().split('/')[0].trim() === clean);
+      return hit ? hit.ar : '';
+    }
+    document.addEventListener('contextmenu', (ev) => {
+      const wEl = ev.target && ev.target.closest ? ev.target.closest('.pk-word[data-wi]') : null;
+      if (!wEl || !ui || !ui.quizR || ui.quizR.kind !== 'read') return;
+      ev.preventDefault();
+      const tok = wEl.textContent || '';
+      const gloss = getWordArGloss(tok);
+      const qr = ui.quizR;
+      const pen = qr.done ? 0 : computeWordRevealPenalty(qr.item);
+      if (!qr.done && !wEl.classList.contains('is-revealed')) {
+        qr.helperPenalty = (qr.helperPenalty || 0) + pen;
+        wEl.classList.add('is-revealed');
+        saveRevealedWordForReview(tok, gloss, qr.item.id);
+      }
+      showWordBubbleAt(wEl, tok, gloss, pen);
+    });
+    document.addEventListener('click', (ev) => {
+      const b = document.getElementById('talq-word-bubble');
+      if (b && !b.contains(ev.target) && !(ev.target.closest && ev.target.closest('.pk-word'))) {
+        b.classList.add('hidden');
+      }
+    });
+    // Action handlers for Listening sentence-by-sentence navigation
+    document.addEventListener('click', (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lnav]') : null;
+      if (!btn || !ui || !ui.quizR) return;
+      const qr = ui.quizR;
+      const sents = splitStorySentences(qr.item.text_fr);
+      const act = btn.dataset.lnav;
+      if (act === 'prev') { qr.sIdx = Math.max(0, (qr.sIdx || 0) - 1); qr.sShowFr = false; qr.sShowAr = false; renderPassageStage(qr.kind); }
+      else if (act === 'next') { qr.sIdx = Math.min(sents.length - 1, (qr.sIdx || 0) + 1); qr.sShowFr = false; qr.sShowAr = false; renderPassageStage(qr.kind); }
+      else if (act === 'play') { const s = sents[qr.sIdx || 0]; if (s) speakText(s, 'fr-FR', Number(qr.speed) || 1); }
+      else if (act === 'showfr') {
+        if (!qr.sShowFr) { qr.sShowFr = true; if (!qr.done) qr.helperPenalty = (qr.helperPenalty || 0) + 4; }
+        renderPassageStage(qr.kind);
+      }
+      else if (act === 'showar') {
+        if (!qr.sShowAr) { qr.sShowAr = true; if (!qr.done) qr.helperPenalty = (qr.helperPenalty || 0) + 8; }
+        renderPassageStage(qr.kind);
+      }
+    });
+    // Writing 2-mode pill toggle (التحديات / الاختبارات) + free stepper
+    window.__wrTab = window.__wrTab || 'challenges';
+    window.__wrLen = window.__wrLen || 10;
+
     function splitStorySentences(text) {
       return String(text || '').match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) || [];
     }
@@ -4559,7 +4841,7 @@ function openPassageItem(kind, itemId) {
                 ${pr && pr.done ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 ltr">✓ ${pr.bestPct}%</span>` : ''}
               </div>
               <h4 class="text-sm font-black mt-1.5 ltr text-white truncate">${esc(it.title_fr)}</h4>
-              <p class="text-[11px] font-bold text-slate-400 mt-0.5 truncate">${esc(it.topic)}</p>
+              ${it.title_ar ? `<p class="text-xs font-bold text-slate-400 mt-0.5 truncate">${esc(it.title_ar)}</p>` : ''}
             </div>
             <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-4 py-2 rounded-xl ${pr && pr.done ? 'bg-[#171e3b] border border-[#2a3566] text-slate-200' : 'bg-violet-600 text-white'} text-xs font-black cursor-pointer shrink-0">${pr && pr.done ? 'إعادة' : 'ابدأ'}</button>
           </div>`;
@@ -4583,10 +4865,10 @@ function openPassageItem(kind, itemId) {
           <div class="flex items-center justify-between gap-2">
             <button type="button" data-act="prback" class="px-3.5 py-2 rounded-full bg-[#121735] border border-[#242c57] pr-q-caption text-white flex items-center gap-1.5 cursor-pointer hover:border-violet-500"><span>→</span><span>العودة</span></button>
             <div class="flex items-center gap-1.5 bg-[#121735] border border-[#242c57] rounded-full p-1">
-              <button type="button" data-act="qrsubmode" data-val="quiz" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'quiz' ? 'bg-violet-600 text-white' : 'text-slate-400'}">القراءة</button>
-              <button type="button" data-act="qrsubmode" data-val="dictation" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'dictation' ? 'bg-violet-600 text-white' : 'text-slate-400'}">إملاء</button>
-              <button type="button" data-act="qrspd" class="px-2.5 py-1 rounded-full text-[11px] font-black text-slate-300 ltr cursor-pointer">${spd}x</button>
-              <button type="button" data-act="qrtr" class="w-7 h-7 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة">ع</button>
+              <button type="button" data-act="qrspd" class="px-3 py-1 rounded-full text-[11px] font-black text-slate-300 ltr cursor-pointer">${spd}x</button>
+              ${qr.done
+                ? `<button type="button" data-act="qrtr" class="px-2.5 py-1 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة الكاملة">الترجمة</button>`
+                : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold text-slate-500 cursor-not-allowed" title="تُفتح الترجمة الكاملة بعد إنهاء الاختبار">🔒</span>`}
             </div>
           </div>
           ${renderSegBar(totalDots, curDot)}
@@ -4651,6 +4933,11 @@ function openPassageItem(kind, itemId) {
           <p class="text-4xl font-black text-emerald-400 ltr">${pctScore}%</p>
           <p class="text-base font-black text-white">أتممت «${esc(it.title_fr)}»</p>
           ${qr.helperPenalty ? `<p class="text-xs text-amber-300/80">تم خصم ${qr.helperPenalty}% لاستخدام المساعدة (الترجمة / كشف النص)</p>` : ''}
+          <div class="text-start space-y-2 p-4 rounded-2xl pk-sent-card bg-[#0e1326] border border-[#242e59] mt-3">
+            <p class="text-xs font-black text-violet-400">النص والترجمة الكاملة</p>
+            <p class="ltr pr-q-body text-sm leading-relaxed">${esc(it.text_fr)}</p>
+            ${it.translation_ar ? `<p class="text-sm text-slate-400 leading-relaxed pt-1">${esc(it.translation_ar)}</p>` : ''}
+          </div>
           <div class="flex justify-center gap-2">
             <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة</button>
             <button type="button" data-act="qrexit" class="px-5 py-2.5 rounded-xl bg-[#191f45] text-slate-200 text-xs font-black cursor-pointer">كل النصوص</button>
@@ -4671,10 +4958,24 @@ function openPassageItem(kind, itemId) {
         [58, 92, '0.66s', '0.10s'], [32, 74, '0.80s', '0.22s'], [22, 64, '0.74s', '0.08s']
       ].map(([h, hp, d, dl]) => `<span class="talq-wave-bar" style="--h:${h}%;--hp:${hp}%;--d:${d};--dl:${dl}"></span>`).join('');
       const isPlayingNow = !!(_activeAudio && !_activeAudio.paused && !_activeAudio.ended);
+      const sIdx = Math.min(sents.length - 1, Math.max(0, qr.sIdx || 0));
+      const curSent = sents[sIdx] || '';
       const listenHeroHtml = `<div class="talq-wave-wrap">
         <button type="button" data-act="qrspeak" data-rate="${spd}" aria-label="تشغيل أو إيقاف الصوت" class="talq-wave-btn ${isPlayingNow ? 'is-playing' : ''}">${waveBars}</button>
-        <p class="text-xs font-bold text-slate-400">اضغط على الموجة الصوتية للاستماع أو الإيقاف</p>
-        ${!qr.revealedText ? `<button type="button" data-act="qrreveal" class="px-4 py-2 rounded-full bg-[#191f45] text-xs font-bold text-slate-300 cursor-pointer">إظهار النص المقروء</button>` : ''}
+        <div class="pk-sent-card w-full max-w-md rounded-2xl p-3 space-y-2 text-center bg-[#0e1326] border border-[#242e59]">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-lnav="prev" ${sIdx <= 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-[#191f45] disabled:opacity-35 text-xs font-black text-white cursor-pointer">→ السابقة</button>
+            <span class="text-xs font-black text-slate-300 ltr">${sIdx + 1} / ${sents.length}</span>
+            <button type="button" data-lnav="next" ${sIdx >= sents.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-[#191f45] disabled:opacity-35 text-xs font-black text-white cursor-pointer">التالية ←</button>
+          </div>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <button type="button" data-lnav="play" class="px-3.5 py-1.5 rounded-full bg-violet-600 text-white text-xs font-black cursor-pointer">▶ إعادة الجملة</button>
+            <button type="button" data-lnav="showfr" class="px-3 py-1.5 rounded-full bg-[#191f45] text-slate-200 text-xs font-bold cursor-pointer">إظهار النص (−4%)</button>
+            <button type="button" data-lnav="showar" class="px-3 py-1.5 rounded-full bg-[#191f45] text-slate-200 text-xs font-bold cursor-pointer">المعنى (−8%)</button>
+          </div>
+          ${qr.sShowFr ? `<p class="ltr pr-q-body text-sm font-semibold pt-1">${esc(curSent)}</p>` : ''}
+          ${qr.sShowAr ? `<p class="text-xs text-slate-400 pt-0.5">${esc(it.translation_ar ? (splitStorySentences(it.translation_ar)[sIdx] || 'المعنى متاح كاملاً بعد إنهاء الاختبار') : 'المعنى متاح كاملاً بعد إنهاء الاختبار')}</p>` : ''}
+        </div>
       </div>`;
       stage.innerHTML = `<div class="pr-quiz-split">
         <div class="pr-quiz-top">
@@ -4770,7 +5071,7 @@ function openPassageItem(kind, itemId) {
       const cur = Math.max(0, Number(current) || 0);
       let out = '<div class="flex items-center gap-1.5 w-full">';
       for (let i = 0; i < n; i++) {
-        out += `<span class="h-1 flex-1 rounded-full transition-colors ${i <= cur ? 'bg-violet-400' : 'bg-[#1b2240]'}"></span>`;
+        out += `<span class="h-1.5 flex-1 rounded-full transition-colors ${i <= cur ? 'pr-seg-on bg-violet-400' : 'pr-seg-off bg-[#1b2240]'}"></span>`;
       }
       return out + '</div>';
     }
@@ -6250,7 +6551,7 @@ function openPassageItem(kind, itemId) {
       $('wr-level-tabs').innerHTML = [
         { id: 1, label: 'المستوى ١ • الكلمات' },
         { id: 2, label: 'المستوى ٢ • الجمل (٦٠٠٠)' },
-        { id: 3, label: `المستوى ٣ • التحدي ${l3Open ? '⚡' : '🔒'}` }
+        { id: 3, label: `المستوى ٣ ${l3Open ? '⚡' : '🔒'}` }
       ].map((t) => `<button type="button" data-act="wrlvl" data-val="${t.id}" class="px-3 py-2 rounded-xl cursor-pointer transition ${lvl === t.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${t.label}</button>`).join('');
 
       const modes = [
@@ -6264,7 +6565,11 @@ function openPassageItem(kind, itemId) {
       }
       if (lvl === 2) {
         controlsHtml += `<div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <select id="wr2-size-sel" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 cursor-pointer"><option value="10" ${W.l2Size === 10 ? 'selected' : ''}>١٠ جمل / جولة</option><option value="20" ${W.l2Size === 20 ? 'selected' : ''}>٢٠ جملة / جولة</option></select>
+          <div class="wr-stepper" title="طول الجولة">
+            <button type="button" data-wr-step="-1" aria-label="إنقاص">−</button>
+            <span class="text-xs font-black ltr min-w-[3.2rem] text-center">${W.l2Size} جملة</span>
+            <button type="button" data-wr-step="1" aria-label="زيادة">+</button>
+          </div>
           <select id="wr2-src-sel" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 cursor-pointer"><option value="smart" ${W.l2Source === 'smart' ? 'selected' : ''}>ذكي: المتقنة أولاً ثم الكل</option><option value="mastered" ${W.l2Source === 'mastered' ? 'selected' : ''}>جمل المتقنة فقط</option><option value="all" ${W.l2Source === 'all' ? 'selected' : ''}>كل الـ ٦٠٠٠ جملة</option></select>
         </div>`;
       }
@@ -6277,7 +6582,23 @@ function openPassageItem(kind, itemId) {
           ${[{ id: 'relaxed', l: 'مريح' }, { id: 'standard', l: 'قياسي' }, { id: 'fast', l: 'سريع' }].map((s) => `<button type="button" data-act="wr3speed" data-val="${s.id}" class="px-2.5 py-1 rounded-lg cursor-pointer ${W.l3Speed === s.id ? 'bg-amber-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${s.l}</button>`).join('')}
         </div>`;
       }
-      $('wr-controls-bar').innerHTML = controlsHtml;
+      const filtersOpen = window.__wrFiltersOpen !== false;
+      $('wr-controls-bar').innerHTML = `<div class="w-full flex items-center justify-between gap-2 pb-1">
+        <button type="button" id="wr-toggle-filters" class="px-3 py-1 rounded-xl text-[11px] font-black bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">${filtersOpen ? 'إخفاء التصفيات والإحصاءات ▲' : 'عرض التصفيات والإحصاءات ▼'}</button>
+      </div>` + (filtersOpen ? controlsHtml : '');
+      const tfBtn = document.getElementById('wr-toggle-filters');
+      if (tfBtn) tfBtn.onclick = () => { window.__wrFiltersOpen = !filtersOpen; renderWritingView(); };
+      const stWrap = $('wr-stats');
+      if (stWrap) stWrap.classList.toggle('hidden', !filtersOpen);
+      document.querySelectorAll('[data-wr-step]').forEach((b) => {
+        b.onclick = () => {
+          const d = Number(b.getAttribute('data-wr-step')) || 0;
+          W.l2Size = Math.max(3, Math.min(50, (Number(W.l2Size) || 10) + d));
+          if (typeof buildL2Rounds === 'function') buildL2Rounds();
+          saveState();
+          renderWritingView();
+        };
+      });
 
       const tile = (label, val, sub) => `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-center"><p class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">${label}</p><p class="text-lg sm:text-xl font-black ltr text-indigo-700 dark:text-indigo-300">${val}</p>${sub ? `<p class="text-[10px] text-slate-400 ltr">${sub}</p>` : ''}</div>`;
 
@@ -6459,10 +6780,21 @@ function openPassageItem(kind, itemId) {
         sec.innerHTML = ''; return;
       }
       if (r3.roundDone) {
-        stage.innerHTML = `<div class="text-center space-y-3 py-6"><p class="text-5xl">🔥</p><h3 class="text-xl font-black">أنهيت جولة التحدي!</h3><p class="text-sm text-slate-500">صحيحة: ${r3.okCount} من ${r3.items.length} • مكافأة السرعة: +${r3.speedBonus} XP</p><div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr3start" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">جولة جديدة ⚡</button></div></div>`;
+        stage.innerHTML = `<div class="text-center space-y-3 py-6"><p class="text-5xl">🔥</p><h3 class="text-xl font-black">أنهيت الجولة!</h3><p class="text-sm text-slate-500">صحيحة: ${r3.okCount} من ${r3.items.length} • مكافأة السرعة: +${r3.speedBonus} XP</p><p class="text-[11px] text-slate-400">سيتم الرجوع للواجهة الرئيسية تلقائياً...</p><div class="flex justify-center gap-2 pt-2"><button type="button" data-act="wr3start" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">جولة جديدة ⚡</button></div></div>`;
+        clearTimeout(window.__wrAutoRet);
+        window.__wrAutoRet = setTimeout(() => { if (ui.wr3 && ui.wr3.roundDone) { ui.wr3 = null; renderWritingView(); } }, 4500);
         sec.innerHTML = ''; return;
       }
-      const s3 = SENTENCE_BY_ID.get(r3.items[r3.idx]);
+      let s3 = SENTENCE_BY_ID.get(r3.items[r3.idx]);
+      if (r3.mode === 'paragraph') {
+        const packsR = (getAllPacks && getAllPacks().R) || [];
+        const pk = packsR.length ? packsR[r3.idx % packsR.length] : null;
+        if (pk && pk.text_fr) {
+          const sentsP = splitStorySentences(pk.text_fr).slice(0, 3).join(' ');
+          const arP = pk.translation_ar ? splitStorySentences(pk.translation_ar).slice(0, 3).join(' ') : (pk.title_ar || '');
+          if (sentsP) s3 = { fr: sentsP, ar: arP || 'فقرة قراءة متعددة الجمل' };
+        }
+      }
       const head3 = `<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800"><span class="text-xs font-black text-amber-600">تحدي ${r3.idx + 1} / ${r3.items.length}</span><button type="button" data-act="wr3exit" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">إنهاء ✕</button></div>`;
       if (r3.done) {
         stage.innerHTML = head3 + `<div class="text-center space-y-3"><p class="text-4xl">${r3.ok ? '✅' : '❌'}</p><h3 class="text-2xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s3.fr)}</h3><p class="text-lg font-bold">${esc(s3.ar)}</p><button type="button" data-act="wr3next" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">التالية ←</button></div>`;
@@ -7571,7 +7903,7 @@ function openPassageItem(kind, itemId) {
       window.syncDailyWordsToAndroid = function() {
         try {
           const batch = getUnmasteredTodayBatch();
-          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function' && batch.length) {
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function') {
             window.AndroidBridge.saveDailyWords(JSON.stringify(batch));
           }
           if (window.AndroidBridge && typeof window.AndroidBridge.syncDailyProgress === 'function') {
