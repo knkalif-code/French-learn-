@@ -1681,6 +1681,119 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     border-color: rgba(124, 58, 237, 0.42) !important;
   }
 </style>
+
+<style id="talq-master-v72">
+  /* Typography System (#7) */
+  .pr-q-body, .pk-passage-text {
+    font-family: 'Newsreader', 'Lora', 'Georgia', serif !important;
+    line-height: 1.85 !important;
+  }
+  .pr-q-heading {
+    font-family: 'Inter', 'DM Sans', 'Roboto', system-ui, sans-serif !important;
+    letter-spacing: -0.015em;
+  }
+  .pr-q-caption {
+    font-family: 'Inter', 'DM Sans', 'Roboto', system-ui, sans-serif !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.04em !important;
+    font-weight: 700 !important;
+  }
+
+  /* #11 Suppress native Android copy-selection handles on long-press of reading words */
+  .pk-word, .pk-passage-text, #talq-word-bubble {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .pk-word {
+    cursor: pointer;
+    border-radius: 0.32rem;
+    padding: 0 0.1rem;
+    transition: background-color 0.12s ease;
+  }
+  .pk-word:active, .pk-word.is-held { background: rgba(124, 58, 237, 0.24) !important; }
+  .pk-word.is-revealed { text-decoration: underline dotted #7c3aed; text-underline-offset: 4px; }
+
+  #talq-word-bubble {
+    position: fixed;
+    z-index: 95;
+    max-width: 17.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 1rem;
+    background: #0f172a;
+    color: #f8fafc;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  html[data-mono-theme="ivory"] #talq-word-bubble,
+  html[data-mono-theme="pure_white"] #talq-word-bubble {
+    background: #ffffff;
+    color: #111318;
+    border-color: rgba(124, 58, 237, 0.32);
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.22);
+  }
+
+  /* #6 Edge-to-edge top hero images (zero gap above on mobile) */
+  #view-practice, #practice-hub, #practice-module { padding-top: 0 !important; }
+  .pr-hero-wrap { margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important; padding-top: 0 !important; }
+  .pr-hero-media { margin-top: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; height: calc(175px + env(safe-area-inset-top, 0px)) !important; }
+  #pr-mod-hero { margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important; padding-top: calc(1.25rem + env(safe-area-inset-top, 0px)) !important; border-radius: 0 0 1.5rem 1.5rem !important; }
+
+  /* #13 Real audio waveform (disable fake bounce when live analyser is running) */
+  .talq-wave-btn.is-live-audio .talq-wave-bar { animation: none !important; transition: height 0.06s linear, opacity 0.08s linear !important; }
+  .talq-wave-btn:not(.is-playing) .talq-wave-bar { animation: none !important; height: 18% !important; opacity: 0.45 !important; }
+
+  /* Open test sheet — NO box around passage text */
+  .pr-open-passage { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+
+  /* #4 & #5 Unified Light Mode across ALL skills + visible dashed round segments */
+  html[data-mono-theme="ivory"] .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] .pk-sent-card,
+  html[data-mono-theme="pure_white"] .pk-sent-card,
+  html[data-mono-theme="ivory"] #writing-stage,
+  html[data-mono-theme="pure_white"] #writing-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%) !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16), 0 1px 0 0 #ffffff inset !important;
+  }
+  html[data-mono-theme="ivory"] .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] .bg-\[\#191f45\],
+  html[data-mono-theme="ivory"] .bg-\[\#121735\],
+  html[data-mono-theme="pure_white"] .bg-\[\#121735\] {
+    background: #ffffff !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.13) !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage .text-white:not(.bg-violet-600):not(.bg-violet-500),
+  html[data-mono-theme="pure_white"] #quiz-stage .text-white:not(.bg-violet-600):not(.bg-violet-500),
+  html[data-mono-theme="ivory"] #view-writing .text-white:not(.bg-violet-600):not(.bg-indigo-600):not(.bg-emerald-600),
+  html[data-mono-theme="pure_white"] #view-writing .text-white:not(.bg-violet-600):not(.bg-indigo-600):not(.bg-emerald-600),
+  html[data-mono-theme="ivory"] #view-review .text-white:not(.bg-violet-600),
+  html[data-mono-theme="pure_white"] #view-review .text-white:not(.bg-violet-600) {
+    color: #111318 !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-400,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-400 {
+    color: #4b5563 !important;
+  }
+  /* Visible unreached dashed progress segments in Light Mode (#5) */
+  html[data-mono-theme="ivory"] .bg-white\/10,
+  html[data-mono-theme="pure_white"] .bg-white\/10,
+  html[data-mono-theme="ivory"] .bg-white\/15,
+  html[data-mono-theme="pure_white"] .bg-white\/15,
+  html[data-mono-theme="ivory"] .bg-\[\#1f2650\],
+  html[data-mono-theme="pure_white"] .bg-\[\#1f2650\] {
+    background: rgba(15, 23, 42, 0.16) !important;
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -2770,7 +2883,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
     const _missingAudioPaths = new Set();
     const _audioBlobCache = new Map();
     let _talqInterruptDepth = 0;
-    let _talqArWasPausedAtMs = 0;
     let _talqArResumeTimer = null;
 
     function _talqBeginArInterrupt() {
@@ -2779,15 +2891,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           _talqInterruptDepth++;
           _arRun.interrupted = true;
           if (_talqArResumeTimer) { clearTimeout(_talqArResumeTimer); _talqArResumeTimer = null; }
-          if (typeof _arAudioEl !== 'undefined' && _arAudioEl && !_arAudioEl.paused) {
-            _talqArWasPausedAtMs = _arAudioEl.currentTime || 0;
-            _arAudioEl.pause();
-          }
-          if (typeof _arRun.onInterruptBegin === 'function') _arRun.onInterruptBegin();
+          if (typeof _arAudioEl !== 'undefined' && _arAudioEl && !_arAudioEl.paused) _arAudioEl.pause();
         }
       } catch (_) {}
     }
-
     function _talqEndArInterrupt() {
       try {
         if (_talqInterruptDepth > 0) _talqInterruptDepth--;
@@ -2798,9 +2905,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
             if (_talqInterruptDepth > 0) return;
             if (typeof _arRun !== 'undefined' && _arRun && _arRun.active) {
               _arRun.interrupted = false;
-              if (typeof _arRun.onInterruptEnd === 'function') {
-                _arRun.onInterruptEnd();
-              } else if (typeof _arAudioEl !== 'undefined' && _arAudioEl && _arAudioEl.src && _arAudioEl.paused && !_arAudioEl.ended) {
+              if (typeof _arAudioEl !== 'undefined' && _arAudioEl && _arAudioEl.src && _arAudioEl.paused && !_arAudioEl.ended) {
                 const p = _arAudioEl.play();
                 if (p && p.catch) p.catch(() => {});
               }
@@ -2809,7 +2914,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         }
       } catch (_) {}
     }
-
     function _stopAllDirectAudio() {
       try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
       if (currentAudio) {
@@ -2822,12 +2926,10 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
       document.querySelectorAll('.talq-wave-btn').forEach((btn) => btn.classList.remove('is-playing'));
     }
-
     function stopSpeech() {
       _playReqToken++;
       _stopAllDirectAudio();
     }
-
     function speakQueue(texts, lang, rate, opts) {
       lang = lang || 'fr-FR';
       const fromAr = !!(opts && opts.fromAr);
@@ -2845,20 +2947,16 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
           const frVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(lp));
           const bestVoice = frVoices.find((v) => /natural|neural|google/i.test(v.name)) || frVoices.find((v) => /denise|henri|thomas|amelie|audrey/i.test(v.name)) || frVoices[0] || null;
           let left = list.length;
-          const finishOne = () => {
-            left--;
-            if (left <= 0 && !fromAr) _talqEndArInterrupt();
-          };
+          const finishOne = () => { left--; if (left <= 0 && !fromAr) _talqEndArInterrupt(); };
           list.forEach((t) => {
             const u = new SpeechSynthesisUtterance(t);
             u.lang = lang; u.rate = r;
             if (bestVoice) u.voice = bestVoice;
-            u.onend = finishOne;
-            u.onerror = finishOne;
+            u.onend = finishOne; u.onerror = finishOne;
             window.speechSynthesis.speak(u);
           });
           return;
-        } catch (e) { /* fall through */ }
+        } catch (e) {}
       }
       try {
         if (myToken !== _playReqToken) { if (!fromAr) _talqEndArInterrupt(); return; }
@@ -2866,8 +2964,7 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const a = new Audio(url);
         currentAudio = a;
         const done = () => { if (!fromAr) _talqEndArInterrupt(); };
-        a.onended = done;
-        a.onerror = done;
+        a.onended = done; a.onerror = done;
         const p = a.play();
         if (p && p.catch) p.catch(() => { done(); showToast('تعذر تشغيل الصوت على هذا الجهاز.', 'error'); });
       } catch (e) { if (!fromAr) _talqEndArInterrupt(); showToast('تعذر تشغيل الصوت على هذا الجهاز.', 'error'); }
@@ -2888,14 +2985,9 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const lp = u.lang.slice(0, 2).toLowerCase();
         const v = vs.find((x) => (x.lang || '').toLowerCase().startsWith(lp));
         if (v) u.voice = v;
-        if (typeof onDone === 'function') {
-          u.onend = onDone;
-          u.onerror = onDone;
-        }
+        if (typeof onDone === 'function') { u.onend = onDone; u.onerror = onDone; }
         window.speechSynthesis.speak(u);
-      } catch (_) {
-        if (typeof onDone === 'function') onDone();
-      }
+      } catch (_) { if (typeof onDone === 'function') onDone(); }
     }
     let _wordLookupMap = null;
     function _getWordLookup() {
@@ -2925,27 +3017,19 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
       return false;
     }
-
     async function playNeuralPath(relPath, fallbackFr, rate, opts) {
       const fromAr = !!(opts && opts.fromAr);
       const myToken = ++_playReqToken;
       _stopAllDirectAudio();
       if (!fromAr) _talqBeginArInterrupt();
-
       const reqRate = Number(rate);
       const wantSlow = reqRate > 0 && reqRate < 0.88;
       const resolveV = (p) => (typeof window.talqResolveAudioUrl === 'function' ? window.talqResolveAudioUrl(p) : p);
       const maleRel = relPath;
-      const maleSlow = (wantSlow && relPath && relPath.startsWith('./audio/'))
-        ? './audio/slow/' + relPath.slice('./audio/'.length)
-        : relPath;
+      const maleSlow = (wantSlow && relPath && relPath.startsWith('./audio/')) ? './audio/slow/' + relPath.slice('./audio/'.length) : relPath;
       const prefRel = resolveV(maleRel);
       const prefSlow = resolveV(maleSlow);
-
-      const finishInterrupt = () => {
-        if (!fromAr && myToken === _playReqToken) _talqEndArInterrupt();
-      };
-
+      const finishInterrupt = () => { if (!fromAr && myToken === _playReqToken) _talqEndArInterrupt(); };
       const tryPlay = async (path, pbRate) => {
         if (myToken !== _playReqToken) return 'CANCELLED';
         if (!path || _missingAudioPaths.has(path)) return false;
@@ -2964,46 +3048,23 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         const a = new Audio(src);
         a.playbackRate = pbRate;
         _activeAudio = a;
-        const setWavePlaying = (on) => {
-          document.querySelectorAll('.talq-wave-btn').forEach((btn) => btn.classList.toggle('is-playing', !!on));
-        };
+        const setWavePlaying = (on) => document.querySelectorAll('.talq-wave-btn').forEach((btn) => btn.classList.toggle('is-playing', !!on));
         a.addEventListener('play', () => { if (_activeAudio === a) setWavePlaying(true); });
         a.addEventListener('pause', () => { if (_activeAudio === a) setWavePlaying(false); });
-        a.addEventListener('ended', () => {
-          if (_activeAudio === a) {
-            setWavePlaying(false);
-            _activeAudio = null;
-          }
-          finishInterrupt();
-        });
-        a.addEventListener('error', () => {
-          if (_activeAudio === a) {
-            setWavePlaying(false);
-            _activeAudio = null;
-          }
-          finishInterrupt();
-        });
+        a.addEventListener('ended', () => { if (_activeAudio === a) { setWavePlaying(false); _activeAudio = null; } finishInterrupt(); });
+        a.addEventListener('error', () => { if (_activeAudio === a) { setWavePlaying(false); _activeAudio = null; } finishInterrupt(); });
         if (window.__pkSyncWeights) startPkWordSync(a, window.__pkSyncWeights);
         await a.play();
-        if (myToken !== _playReqToken) {
-          try { a.pause(); } catch (_) {}
-          if (_activeAudio === a) _activeAudio = null;
-          return 'CANCELLED';
-        }
+        if (myToken !== _playReqToken) { try { a.pause(); } catch (_) {} if (_activeAudio === a) _activeAudio = null; return 'CANCELLED'; }
         if (typeof window.__pkPendingSeekFrac === 'number' && isFinite(window.__pkPendingSeekFrac)) {
           const fracToSeek = window.__pkPendingSeekFrac;
           window.__pkPendingSeekFrac = null;
-          const doSeek = () => {
-            if (a.duration && isFinite(a.duration) && a.duration > 0) {
-              a.currentTime = Math.max(0, Math.min(a.duration - 0.05, fracToSeek * a.duration));
-            }
-          };
+          const doSeek = () => { if (a.duration && isFinite(a.duration) && a.duration > 0) a.currentTime = Math.max(0, Math.min(a.duration - 0.05, fracToSeek * a.duration)); };
           if (a.duration && isFinite(a.duration) && a.duration > 0) doSeek();
           else a.addEventListener('loadedmetadata', doSeek, { once: true });
         }
         return true;
       };
-
       try {
         let r;
         if (wantSlow) {
@@ -3724,7 +3785,6 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
       }
     }
 
-    // Wait helper while an external sound or side-card read is interrupting the main track
     function _arWaitIfInterrupted(token) {
       return new Promise((resolve) => {
         const check = () => {
@@ -3735,21 +3795,15 @@ html.dark body,html.dark #app-bg{background-color:#070a1f!important}
         check();
       });
     }
-
     async function _arPlaySideCardAndResume(w) {
       if (!w) return;
       const cfg = getArCfg();
       _talqBeginArInterrupt();
       const sideToken = ++_arRun.sideToken;
-      try {
-        await readSingleCardSequence(w, cfg, _arRun.token, sideToken);
-      } catch (_) {}
+      try { await readSingleCardSequence(w, cfg, _arRun.token, sideToken); } catch (_) {}
       _talqEndArInterrupt();
     }
-
     async function startAudioReader(startWordId) {
-      // If a main auto-read track is ALREADY running and user long-pressed another card elsewhere:
-      // DO NOT replace or reset the track! Read that single card completely, then resume where we paused.
       if (_arRun.active && startWordId) {
         const sideW = getWordById(startWordId);
         const curW = _arRun.list[_arRun.idx];
@@ -4708,12 +4762,9 @@ function openPassageItem(kind, itemId) {
           const lvlBorder = lvlKey === 'A1' ? 'border-emerald-500/35 hover:border-emerald-400/70' : (lvlKey === 'A2' ? 'border-sky-500/35 hover:border-sky-400/70' : (lvlKey === 'B1' ? 'border-violet-500/35 hover:border-violet-400/70' : 'border-amber-500/35 hover:border-amber-400/70'));
           return `<div class="rounded-2xl bg-[#0e1326] border ${pr && pr.done ? 'border-emerald-500/60' : lvlBorder} p-4 flex items-center justify-between gap-3 transition">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 ltr">${esc(it.cefr)} • ${it.questions.length} أسئلة</span>
-                ${pr && pr.done ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 ltr">✓ ${pr.bestPct}%</span>` : ''}
-              </div>
-              <h4 class="text-sm font-black mt-1.5 ltr text-white truncate">${esc(it.title_fr)}</h4>
-              <p class="text-[11px] font-bold text-slate-400 mt-0.5 truncate">${esc(it.topic)}</p>
+              <h4 class="text-sm font-black ltr text-left text-white truncate">${esc(it.title_fr)}</h4>
+              <p class="text-xs font-bold text-slate-400 mt-0.5 truncate">${esc(it.title_ar || it.topic)}</p>
+              ${pr && pr.done ? `<span class="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 ltr">${pr.bestPct}%</span>` : ''}
             </div>
             <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-4 py-2 rounded-xl ${pr && pr.done ? 'bg-[#171e3b] border border-[#2a3566] text-slate-200' : 'bg-violet-600 text-white'} text-xs font-black cursor-pointer shrink-0">${pr && pr.done ? 'إعادة' : 'ابدأ'}</button>
           </div>`;
@@ -4737,10 +4788,8 @@ function openPassageItem(kind, itemId) {
           <div class="flex items-center justify-between gap-2">
             <button type="button" data-act="prback" class="px-3.5 py-2 rounded-full bg-[#121735] border border-[#242c57] pr-q-caption text-white flex items-center gap-1.5 cursor-pointer hover:border-violet-500"><span>→</span><span>العودة</span></button>
             <div class="flex items-center gap-1.5 bg-[#121735] border border-[#242c57] rounded-full p-1">
-              <button type="button" data-act="qrsubmode" data-val="quiz" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'quiz' ? 'bg-violet-600 text-white' : 'text-slate-400'}">القراءة</button>
-              <button type="button" data-act="qrsubmode" data-val="dictation" class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer ${mode === 'dictation' ? 'bg-violet-600 text-white' : 'text-slate-400'}">إملاء</button>
               <button type="button" data-act="qrspd" class="px-2.5 py-1 rounded-full text-[11px] font-black text-slate-300 ltr cursor-pointer">${spd}x</button>
-              <button type="button" data-act="qrtr" class="w-7 h-7 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة">ع</button>
+              ${!listenOnly && !qr.done ? `<button type="button" disabled class="w-7 h-7 rounded-full opacity-35 text-slate-400 text-xs font-black flex items-center justify-center cursor-not-allowed" title="تُفتح الترجمة بعد إنهاء الاختبار">ع</button>` : `<button type="button" data-act="qrtr" class="w-7 h-7 rounded-full ${showTr ? 'bg-violet-600 text-white' : 'text-slate-300'} text-xs font-black flex items-center justify-center cursor-pointer" title="الترجمة">ع</button>`}
             </div>
           </div>
           ${renderSegBar(totalDots, curDot)}
@@ -4804,7 +4853,12 @@ function openPassageItem(kind, itemId) {
           <p class="text-3xl text-amber-400 tracking-widest">${stars}</p>
           <p class="text-4xl font-black text-emerald-400 ltr">${pctScore}%</p>
           <p class="text-base font-black text-white">أتممت «${esc(it.title_fr)}»</p>
-          ${qr.helperPenalty ? `<p class="text-xs text-amber-300/80">تم خصم ${qr.helperPenalty}% لاستخدام المساعدة (الترجمة / كشف النص)</p>` : ''}
+          ${qr.helperPenalty ? `<p class="text-xs text-amber-300/80">تم خصم ${qr.helperPenalty}% لاستخدام المساعدة</p>` : ''}
+          <div class="text-start space-y-2 p-4 rounded-2xl pk-sent-card mt-3">
+            <p class="text-xs font-black text-violet-400">النص والترجمة الكاملة</p>
+            <p class="ltr pr-q-body text-sm leading-relaxed">${esc(it.text_fr)}</p>
+            ${it.translation_ar ? `<p class="text-sm text-slate-400 leading-relaxed pt-1">${esc(it.translation_ar)}</p>` : ''}
+          </div>
           <div class="flex justify-center gap-2">
             <button type="button" data-act="qropen" data-kind="${kind}" data-id="${esc(it.id)}" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة</button>
             <button type="button" data-act="qrexit" class="px-5 py-2.5 rounded-xl bg-[#191f45] text-slate-200 text-xs font-black cursor-pointer">كل النصوص</button>
@@ -4825,26 +4879,39 @@ function openPassageItem(kind, itemId) {
         [58, 92, '0.66s', '0.10s'], [32, 74, '0.80s', '0.22s'], [22, 64, '0.74s', '0.08s']
       ].map(([h, hp, d, dl]) => `<span class="talq-wave-bar" style="--h:${h}%;--hp:${hp}%;--d:${d};--dl:${dl}"></span>`).join('');
       const isPlayingNow = !!(_activeAudio && !_activeAudio.paused && !_activeAudio.ended);
+      const sIdx = Math.min(sents.length - 1, Math.max(0, qr.sIdx || 0));
+      const curSent = sents[sIdx] || '';
       const listenHeroHtml = `<div class="talq-wave-wrap">
         <button type="button" data-act="qrspeak" data-rate="${spd}" aria-label="تشغيل أو إيقاف الصوت" class="talq-wave-btn ${isPlayingNow ? 'is-playing' : ''}">${waveBars}</button>
-        <p class="text-xs font-bold text-slate-400">اضغط على الموجة الصوتية للاستماع أو الإيقاف</p>
-        ${!qr.revealedText ? `<button type="button" data-act="qrreveal" class="px-4 py-2 rounded-full bg-[#191f45] text-xs font-bold text-slate-300 cursor-pointer">إظهار النص المقروء</button>` : ''}
+        <div class="pk-sent-card w-full max-w-md rounded-2xl p-3 space-y-2 text-center">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-lnav="prev" ${sIdx <= 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-[#191f45] disabled:opacity-35 text-xs font-black text-white cursor-pointer">→ السابقة</button>
+            <span class="text-xs font-black text-slate-300 ltr">${sIdx + 1} / ${sents.length}</span>
+            <button type="button" data-lnav="next" ${sIdx >= sents.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-[#191f45] disabled:opacity-35 text-xs font-black text-white cursor-pointer">التالية ←</button>
+          </div>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <button type="button" data-lnav="play" class="px-3.5 py-1.5 rounded-full bg-violet-600 text-white text-xs font-black cursor-pointer">إعادة الجملة</button>
+            <button type="button" data-lnav="showfr" class="px-3 py-1.5 rounded-full bg-[#191f45] text-slate-200 text-xs font-bold cursor-pointer">إظهار النص (−4%)</button>
+            <button type="button" data-lnav="showar" class="px-3 py-1.5 rounded-full bg-[#191f45] text-slate-200 text-xs font-bold cursor-pointer">المعنى (−8%)</button>
+          </div>
+          ${qr.sShowFr ? `<p class="ltr pr-q-body text-sm font-semibold pt-1 text-left">${esc(curSent)}</p>` : ''}
+          ${qr.sShowAr ? `<p class="text-xs text-slate-400 pt-0.5">${esc(it.translation_ar ? (splitStorySentences(it.translation_ar)[sIdx] || 'المعنى الكامل متاح بعد نهاية الاختبار') : 'المعنى الكامل متاح بعد نهاية الاختبار')}</p>` : ''}
+        </div>
       </div>`;
       stage.innerHTML = `<div class="pr-quiz-split">
         <div class="pr-quiz-top">
           ${focusTop}
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-xs font-black text-violet-400 ltr">${esc(it.cefr)} • ${esc(it.topic)}</p>
-              <h3 class="text-2xl sm:text-3xl font-black text-white ltr mt-1">${esc(it.title_fr)}</h3>
+          <div class="flex items-start justify-between gap-3" dir="ltr">
+            <div class="min-w-0 flex-1 text-left" dir="ltr">
+              <p class="pr-q-caption text-violet-400 ltr text-left">${esc(it.cefr)} • ${esc(it.topic)}</p>
+              <h3 class="pr-q-heading text-2xl sm:text-3xl font-black text-white ltr text-left mt-1">${esc(it.title_fr)}</h3>
             </div>
             ${listenOnly ? '' : `<button type="button" data-act="qrspeak" data-rate="${spd}" class="px-5 py-2.5 rounded-full bg-violet-500 hover:bg-violet-400 text-white text-sm font-black flex items-center gap-2 shadow-lg shrink-0 cursor-pointer"><span>▶</span><span>استمع</span></button>`}
           </div>
           ${listenOnly ? listenHeroHtml : ''}
-          ${(!listenOnly || qr.revealedText) ? `
-          <div class="space-y-3 py-1">
-            <div class="pk-passage-text ltr">${parsed.html}</div>
-            ${showTr && it.translation_ar ? `<p class="text-base leading-relaxed text-[#94a3b8] pt-2">${esc(it.translation_ar)}</p>` : ''}
+          ${!listenOnly ? `
+          <div class="space-y-3 py-1 pr-open-passage">
+            <div class="pk-passage-text pr-q-body ltr text-left">${parsed.html}</div>
           </div>` : ''}
         </div>
         <div class="pr-quiz-bottom-sheet pk-q-sheet space-y-3">
@@ -6348,7 +6415,13 @@ function openPassageItem(kind, itemId) {
       const flashMs = Math.min(8000, baseMs + s.len * perChar);
       r3.parMs = Math.max(7000, s.len * 450);
       r3.attempt = 1; r3.typed = ''; r3.fb = ''; r3.done = false; r3.peekUsed = false; r3.peekOpen = false;
-      if (r3.mode === 'peek') {
+      if (r3.mode === 'paragraph') {
+        // User-controlled reading: NO vanishing countdown!
+        r3.phase = 'view';
+        r3.flashLeftMs = 0;
+        r3.writeStartMs = 0;
+        r3.paraKey = 'para_' + String(r3.idx) + '_' + String(r3.items[r3.idx] || '');
+      } else if (r3.mode === 'peek') {
         r3.phase = 'write'; r3.writeStartMs = Date.now();
         speakText(s.fr, 'fr-FR');
       } else {
@@ -6404,7 +6477,7 @@ function openPassageItem(kind, itemId) {
       $('wr-level-tabs').innerHTML = [
         { id: 1, label: 'المستوى ١ • الكلمات' },
         { id: 2, label: 'المستوى ٢ • الجمل (٦٠٠٠)' },
-        { id: 3, label: `المستوى ٣ • التحدي ${l3Open ? '⚡' : '🔒'}` }
+        { id: 3, label: `المستوى ٣ ${l3Open ? '' : '(مغلق)'}` }
       ].map((t) => `<button type="button" data-act="wrlvl" data-val="${t.id}" class="px-3 py-2 rounded-xl cursor-pointer transition ${lvl === t.id ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${t.label}</button>`).join('');
 
       const modes = [
@@ -6621,7 +6694,14 @@ function openPassageItem(kind, itemId) {
       if (r3.done) {
         stage.innerHTML = head3 + `<div class="text-center space-y-3"><p class="text-4xl">${r3.ok ? '✅' : '❌'}</p><h3 class="text-2xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s3.fr)}</h3><p class="text-lg font-bold">${esc(s3.ar)}</p><button type="button" data-act="wr3next" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black cursor-pointer">التالية ←</button></div>`;
       } else if (r3.phase === 'view') {
-        stage.innerHTML = head3 + `<div class="text-center space-y-4"><p class="text-xs font-bold text-amber-600">⏱️ ركّز! ستختفي الجملة تلقائياً خلال ${(r3.flashLeftMs / 1000).toFixed(1)} ث</p><h3 class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 ltr-center">${esc(s3.fr)}</h3><p class="text-lg font-bold">${esc(s3.ar)}</p><button type="button" data-act="wr3skipview" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">جاهز للكتابة الآن ←</button></div>`;
+        const bestMs = (r3.mode === 'paragraph' && typeof window.talqGetParaBestMs === 'function') ? window.talqGetParaBestMs(r3.paraKey || '') : 0;
+        const bestTxt = bestMs ? `أفضل رقم قياسي: ${(bestMs / 1000).toFixed(1)} ث` : 'اقرأ بهدوء ثم اضغط ابدأ ليبدأ المؤقت';
+        stage.innerHTML = head3 + `<div class="text-center space-y-4 py-2">
+          <p class="pr-q-caption text-slate-500 dark:text-slate-400">${r3.mode === 'paragraph' ? bestTxt : `ستختفي الجملة خلال ${(r3.flashLeftMs / 1000).toFixed(1)} ث`}</p>
+          <p class="pr-q-body text-xl sm:text-2xl ltr text-left max-w-xl mx-auto leading-relaxed">${esc(s3.fr)}</p>
+          <p class="text-base font-bold text-slate-600 dark:text-slate-300 max-w-xl mx-auto">${esc(s3.ar)}</p>
+          <button type="button" data-act="wr3skipview" class="px-6 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-black cursor-pointer">ابدأ الكتابة ←</button>
+        </div>`;
       } else {
         stage.innerHTML = head3 + `<div class="text-center space-y-4">
           <p class="text-lg font-black">${esc(s3.ar)}</p>
@@ -7703,7 +7783,7 @@ function openPassageItem(kind, itemId) {
           const bFn = window.buildBalancedDailyWords || (typeof buildBalancedDailyWords === 'function' ? buildBalancedDailyWords : null);
           const wIdx = window.WORD_INDEX || (typeof WORD_INDEX !== 'undefined' ? WORD_INDEX : null);
           let src = bFn ? ((bFn() || {}).words || []) : [];
-          if (!src.length && wIdx) {
+          if (!src.length && !bFn && wIdx) {
             for (const w of wIdx.values()) {
               if (w) {
                 src.push(w);
@@ -7725,7 +7805,7 @@ function openPassageItem(kind, itemId) {
       window.syncDailyWordsToAndroid = function() {
         try {
           const batch = getUnmasteredTodayBatch();
-          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function' && batch.length) {
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function') {
             window.AndroidBridge.saveDailyWords(JSON.stringify(batch));
           }
           if (window.AndroidBridge && typeof window.AndroidBridge.syncDailyProgress === 'function') {
@@ -8289,6 +8369,270 @@ function openPassageItem(kind, itemId) {
       });
     })();
   </script>
+
+
+<script id="talq-master-v72-js">
+(function() {
+  // === #11 Multi-layer Word Translation Bubble (with live fallback + auto-save to review) ===
+  const GLOSS_KEY = 'talq_word_gloss_v1';
+  let _glossCache = {};
+  try { _glossCache = JSON.parse(localStorage.getItem(GLOSS_KEY) || '{}') || {}; } catch (_) {}
+  const EXTRA_FR_AR = {
+    'le':'الـ (مذكر)','la':'الـ (مؤنث)','les':'الـ (جمع)','un':'واحد / نكرة','une':'واحدة / نكرة','des':'بعض',
+    'du':'من الـ','de':'من','et':'و','ou':'أو','mais':'لكن','donc':'لذلك','car':'لأن','ni':'ولا','que':'أن / الذي',
+    'qui':'الذي','quoi':'ماذا','où':'أين','dans':'في','sur':'على','sous':'تحت','avec':'مع','sans':'بدون','pour':'من أجل',
+    'par':'بواسطة','vers':'نحو','chez':'عند','entre':'بين','comme':'مثل','plus':'أكثر','moins':'أقل','très':'جداً',
+    'aussi':'أيضاً','tout':'كل','tous':'الجميع','toute':'كل (مؤنث)','toutes':'الجميع','ne':'لا / لم','pas':'ليس',
+    'est':'يكون','sont':'يكونون','était':'كان','étaient':'كانوا','être':'أن يكون','avoir':'أن يملك',
+    'fait':'يفعل / فعل','faire':'أن يفعل','dit':'يقول / قال','va':'يذهب','vont':'يذهبون','suis':'أنا أكون',
+    'ce':'هذا','cet':'هذا','cette':'هذه','ces':'هؤلاء','je':'أنا','tu':'أنت','il':'هو','elle':'هي','on':'المرء / نحن',
+    'nous':'نحن','vous':'أنتم','ils':'هم','elles':'هنّ','bien':'جيداً','mal':'سيئاً','oui':'نعم','non':'لا',
+    'jamais':'أبداً','toujours':'دائماً','souvent':'غالباً','parfois':'أحياناً','déjà':'بالفعل','encore':'ما زال',
+    'alors':'إذن','après':'بعد','avant':'قبل','pendant':'خلال','depuis':'منذ','jusque':'حتى','contre':'ضد','malgré':'رغم',
+    'puis':'ثم','ainsi':'هكذا','peut':'يستطيع','doit':'يجب','veut':'يريد','sait':'يعرف','voit':'يرى','prend':'يأخذ'
+  };
+  function _normFr(w) {
+    return String(w || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function _lookupLocalGloss(frTok) {
+    let raw = String(frTok || '').replace(/^[^A-Za-zÀ-ÿ0-9'’-]+|[^A-Za-zÀ-ÿ0-9'’-]+$/g, '').toLowerCase();
+    raw = raw.replace(/^(?:l|d|qu|j|n|s|c|m|t)['’]/i, '');
+    const clean = raw.replace(/[^A-Za-zÀ-ÿ0-9-]/g, '');
+    if (!clean) return { clean: '', ar: '' };
+    if (_glossCache[clean]) return { clean, ar: _glossCache[clean] };
+    if (EXTRA_FR_AR[clean]) return { clean, ar: EXTRA_FR_AR[clean] };
+    const words = (typeof CURRICULUM !== 'undefined' && CURRICULUM.words) ? CURRICULUM.words : [];
+    const stems = [clean];
+    if (clean.endsWith('s') || clean.endsWith('x')) stems.push(clean.slice(0, -1));
+    if (clean.endsWith('es')) stems.push(clean.slice(0, -2), clean.slice(0, -1));
+    if (clean.endsWith('ent')) stems.push(clean.slice(0, -3) + 'er', clean.slice(0, -2));
+    if (clean.endsWith('ons') || clean.endsWith('ez')) stems.push(clean.slice(0, -3) + 'er');
+    if (/(aient|ait|ais)$/.test(clean)) stems.push(clean.replace(/(aient|ait|ais)$/, 'er'));
+    if (/é(e|s|es)?$/.test(clean)) stems.push(clean.replace(/é(e|s|es)?$/, 'er'));
+    if (clean.endsWith('e')) stems.push(clean.slice(0, -1));
+    for (const st of stems) {
+      if (st.length < 2) continue;
+      const nst = _normFr(st);
+      const hit = words.find((w) => {
+        const p0 = String(w.fr || '').toLowerCase().split('/')[0].trim().replace(/^(?:le|la|les|un|une|des|se|s')\s+/i, '');
+        return p0 === st || _normFr(p0) === nst;
+      });
+      if (hit && hit.ar) return { clean, ar: hit.ar };
+    }
+    return { clean, ar: '' };
+  }
+  function _saveToReview(fr, ar) {
+    try {
+      if (typeof state === 'undefined' || !state) return;
+      if (!Array.isArray(state.reviewWords)) state.reviewWords = [];
+      const k = String(fr || '').toLowerCase();
+      if (!state.reviewWords.some((x) => String(x.fr || '').toLowerCase() === k)) {
+        state.reviewWords.unshift({ fr, ar: ar || '—', ts: Date.now() });
+        if (state.reviewWords.length > 200) state.reviewWords.length = 200;
+        if (typeof saveState === 'function') saveState();
+      }
+    } catch (_) {}
+  }
+  function _calcPenalty(qr) {
+    try {
+      const len = String((qr && qr.item && qr.item.text_fr) || '').split(/\s+/).length;
+      const cefr = String((qr && qr.item && qr.item.cefr) || 'A1').toUpperCase();
+      const base = cefr.startsWith('B') ? 3 : cefr.startsWith('A2') ? 2 : 1.5;
+      const lenAdj = len > 80 ? 0.6 : len > 45 ? 0.85 : 1;
+      const xp = (typeof state !== 'undefined' && state && state.xp) ? state.xp : 0;
+      const lvlAdj = xp > 800 ? 1.2 : xp > 300 ? 1.0 : 0.8;
+      return Math.max(1, Math.min(6, Math.round(base * lenAdj * lvlAdj)));
+    } catch (_) { return 2; }
+  }
+  function _showBubble(el, fr, ar, penalty) {
+    let b = document.getElementById('talq-word-bubble');
+    if (!b) { b = document.createElement('div'); b.id = 'talq-word-bubble'; document.body.appendChild(b); }
+    const rect = el.getBoundingClientRect();
+    b.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;"><strong dir="ltr">${fr}</strong>${penalty ? `<span style="font-size:11px;font-weight:800;color:#fbbf24;">−${penalty}%</span>` : ''}</div><div class="talq-b-ar">${ar || 'جارٍ جلب الترجمة...'}</div>`;
+    b.style.top = Math.max(12, rect.top - 72) + 'px';
+    b.style.left = Math.max(12, Math.min(window.innerWidth - 260, rect.left)) + 'px';
+    b.style.display = 'block';
+    clearTimeout(window.__talqBT);
+    window.__talqBT = setTimeout(() => { b.style.display = 'none'; }, 3800);
+  }
+  document.addEventListener('contextmenu', function(ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('.pk-word')) ev.preventDefault();
+  }, true);
+  let _lpTimer = null;
+  document.addEventListener('pointerdown', function(ev) {
+    const wEl = ev.target && ev.target.closest ? ev.target.closest('.pk-word') : null;
+    if (!wEl) {
+      const b = document.getElementById('talq-word-bubble');
+      if (b && !ev.target.closest('#talq-word-bubble')) b.style.display = 'none';
+      return;
+    }
+    wEl.classList.add('is-held');
+    clearTimeout(_lpTimer);
+    _lpTimer = setTimeout(async () => {
+      const fr = (wEl.textContent || '').trim();
+      const { clean, ar } = _lookupLocalGloss(fr);
+      const qr = (typeof ui !== 'undefined' && ui && ui.quizR) ? ui.quizR : null;
+      const inQuiz = !!(qr && !qr.done && !wEl.classList.contains('is-revealed'));
+      const pen = inQuiz ? _calcPenalty(qr) : 0;
+      if (inQuiz) { qr.helperPenalty = (qr.helperPenalty || 0) + pen; wEl.classList.add('is-revealed'); }
+      _showBubble(wEl, fr, ar, pen);
+      _saveToReview(clean || fr, ar);
+      if (!ar && clean) {
+        try {
+          const resp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=fr|ar`);
+          if (resp && resp.ok) {
+            const data = await resp.json();
+            const tr = data && data.responseData && String(data.responseData.translatedText || '').trim();
+            if (tr && !/MYMEMORY|INVALID/i.test(tr) && tr.toLowerCase() !== clean) {
+              _glossCache[clean] = tr;
+              try { localStorage.setItem(GLOSS_KEY, JSON.stringify(_glossCache)); } catch (_) {}
+              const el = document.querySelector('#talq-word-bubble .talq-b-ar');
+              if (el) el.textContent = tr;
+              _saveToReview(clean, tr);
+            }
+          }
+        } catch (_) {}
+      }
+    }, 360);
+  }, true);
+  ['pointerup', 'pointercancel', 'pointermove'].forEach((evt) => {
+    document.addEventListener(evt, () => {
+      clearTimeout(_lpTimer);
+      document.querySelectorAll('.pk-word.is-held').forEach((x) => x.classList.remove('is-held'));
+    }, true);
+  });
+
+  // === #13 Real Web Audio API Analyser driving Listening Waveform ===
+  let _ac = null;
+  let _srcMap = new WeakMap();
+  let _raf = 0;
+  function _stopWave() {
+    if (_raf) { cancelAnimationFrame(_raf); _raf = 0; }
+    document.querySelectorAll('.talq-wave-btn').forEach((btn) => {
+      btn.classList.remove('is-live-audio', 'is-playing');
+      btn.querySelectorAll('.talq-wave-bar').forEach((b) => { b.style.height = '18%'; b.style.opacity = '0.45'; });
+    });
+  }
+  function _attachWave(audioEl) {
+    if (!audioEl) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!_ac) _ac = new AC();
+      if (_ac.state === 'suspended') _ac.resume().catch(() => {});
+      if (!_srcMap.has(audioEl)) {
+        const src = _ac.createMediaElementSource(audioEl);
+        const an = _ac.createAnalyser();
+        an.fftSize = 64;
+        an.smoothingTimeConstant = 0.72;
+        src.connect(an);
+        an.connect(_ac.destination);
+        _srcMap.set(audioEl, an);
+      }
+      const an = _srcMap.get(audioEl);
+      if (!an) return;
+      const data = new Uint8Array(an.frequencyBinCount);
+      if (_raf) cancelAnimationFrame(_raf);
+      const tick = () => {
+        const btn = document.querySelector('.talq-wave-btn');
+        if (!btn || !audioEl || audioEl.paused || audioEl.ended) { _stopWave(); return; }
+        btn.classList.add('is-playing', 'is-live-audio');
+        an.getByteFrequencyData(data);
+        let avg = 0;
+        for (let i = 0; i < data.length; i++) avg += data[i];
+        avg = data.length ? avg / data.length : 0;
+        const bars = btn.querySelectorAll('.talq-wave-bar');
+        bars.forEach((b, idx) => {
+          const bin = Math.min(data.length - 1, Math.floor((idx / Math.max(1, bars.length)) * 12) + 1);
+          const v = data[bin] || 0;
+          const pct = avg < 3 ? 14 : Math.max(14, Math.min(96, Math.round(14 + (v / 255) * 82)));
+          b.style.height = pct + '%';
+          b.style.opacity = avg < 3 ? '0.45' : String((0.55 + (v / 255) * 0.45).toFixed(2));
+        });
+        _raf = requestAnimationFrame(tick);
+      };
+      _raf = requestAnimationFrame(tick);
+    } catch (_) {}
+  }
+  document.addEventListener('play', (ev) => { if (ev.target && ev.target.tagName === 'AUDIO') _attachWave(ev.target); }, true);
+  document.addEventListener('pause', (ev) => { if (ev.target && ev.target.tagName === 'AUDIO') _stopWave(); }, true);
+  document.addEventListener('ended', (ev) => { if (ev.target && ev.target.tagName === 'AUDIO') _stopWave(); }, true);
+
+  // === #13 Sentence Navigation & Real Neural MP3 Slice Playback ===
+  let _sentTimer = null;
+  document.addEventListener('click', async function(ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lnav]') : null;
+    if (!btn || typeof ui === 'undefined' || !ui || !ui.quizR) return;
+    const qr = ui.quizR;
+    const sents = (typeof splitStorySentences === 'function') ? splitStorySentences(qr.item.text_fr || '') : [qr.item.text_fr || ''];
+    const act = btn.dataset.lnav;
+    if (act === 'prev') { qr.sIdx = Math.max(0, (qr.sIdx || 0) - 1); qr.sShowFr = false; qr.sShowAr = false; renderPassageStage(qr.kind); return; }
+    if (act === 'next') { qr.sIdx = Math.min(sents.length - 1, (qr.sIdx || 0) + 1); qr.sShowFr = false; qr.sShowAr = false; renderPassageStage(qr.kind); return; }
+    if (act === 'showfr') { if (!qr.sShowFr) { qr.sShowFr = true; if (!qr.done) qr.helperPenalty = (qr.helperPenalty || 0) + 4; } renderPassageStage(qr.kind); return; }
+    if (act === 'showar') { if (!qr.sShowAr) { qr.sShowAr = true; if (!qr.done) qr.helperPenalty = (qr.helperPenalty || 0) + 8; } renderPassageStage(qr.kind); return; }
+    if (act === 'play') {
+      ev.preventDefault();
+      const sIdx = Math.min(sents.length - 1, Math.max(0, qr.sIdx || 0));
+      const curSent = sents[sIdx] || '';
+      if (!curSent) return;
+      const spd = Number(qr.speed) || 1;
+      if (_sentTimer) { clearTimeout(_sentTimer); _sentTimer = null; }
+      const mp3Rel = `./audio/pk/${encodeURIComponent(qr.item.id)}.mp3`;
+      const url = (typeof window.talqResolveAudioUrl === 'function') ? window.talqResolveAudioUrl(mp3Rel) : mp3Rel;
+      const audio = new Audio();
+      audio.crossOrigin = 'anonymous';
+      audio.src = url;
+      audio.playbackRate = spd;
+      const wc = sents.map((s) => s.trim().split(/\s+/).filter(Boolean).length);
+      let before = 0, total = 0;
+      wc.forEach((n, i) => { if (i < sIdx) before += n; total += n; });
+      const curW = wc[sIdx] || 1;
+      let timings = null;
+      try { if (typeof loadPkTimingsForPath === 'function') timings = await loadPkTimingsForPath(mp3Rel); } catch (_) {}
+      const start = () => {
+        const dur = audio.duration || 10;
+        let t0 = (before / Math.max(1, total)) * dur;
+        let t1 = ((before + curW) / Math.max(1, total)) * dur;
+        if (Array.isArray(timings) && timings.length >= before + curW) {
+          const w0 = timings[before], w1 = timings[Math.min(timings.length - 1, before + curW - 1)];
+          if (w0 && w1 && Number.isFinite(w0.s) && Number.isFinite(w1.e)) {
+            t0 = Math.max(0, w0.s - 0.08);
+            t1 = Math.min(dur, w1.e + 0.16);
+          }
+        }
+        try { if (typeof _stopAllDirectAudio === 'function') _stopAllDirectAudio(); } catch (_) {}
+        try { _activeAudio = audio; } catch (_) {}
+        audio.currentTime = Math.max(0, t0);
+        _attachWave(audio);
+        audio.play().then(() => {
+          _sentTimer = setTimeout(() => { try { audio.pause(); } catch (_) {} _stopWave(); }, Math.max(600, ((t1 - t0) / Math.max(0.5, spd)) * 1000));
+        }).catch(() => { if (typeof speakQueue === 'function') speakQueue([curSent], 'fr-FR', spd); });
+      };
+      if (audio.readyState >= 1) start();
+      else {
+        audio.addEventListener('loadedmetadata', start, { once: true });
+        audio.addEventListener('error', () => { if (typeof speakQueue === 'function') speakQueue([curSent], 'fr-FR', spd); }, { once: true });
+        audio.load();
+      }
+    }
+  }, true);
+
+  // === #17 Paragraph Personal Best Time Persistence ===
+  const PARA_KEY = 'talq_para_best_v1';
+  window.talqGetParaBestMs = function(key) {
+    try { return Number((JSON.parse(localStorage.getItem(PARA_KEY) || '{}') || {})[key]) || 0; } catch (_) { return 0; }
+  };
+  window.talqSaveParaBestMs = function(key, ms) {
+    if (!key || !(ms > 0)) return false;
+    try {
+      const m = JSON.parse(localStorage.getItem(PARA_KEY) || '{}') || {};
+      const prev = Number(m[key]) || 0;
+      if (!prev || ms < prev) { m[key] = Math.round(ms); localStorage.setItem(PARA_KEY, JSON.stringify(m)); return true; }
+    } catch (_) {}
+    return false;
+  };
+})();
+</script>
 
 </body>
 </html>
