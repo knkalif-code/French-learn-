@@ -1,0 +1,142 @@
+  /* v44: True #05070e practice background (beats html.dark body #070a1f), unobstructed hero image, compact quiz split */
+  html.dark.tab-practice,
+  html.dark:has(body.tab-practice),
+  html.dark body.tab-practice,
+  html.dark body.tab-practice #app-bg,
+  body.tab-practice,
+  body.tab-practice main,
+  body.tab-practice #view-practice,
+  body.tab-practice #practice-hub,
+  body.tab-practice #practice-module-wrap,
+  html.dark body.pr-focus-active,
+  html.dark body.pr-focus-active #app-bg {
+    background: #05070e !important;
+    background-color: #05070e !important;
+  }
+  html.dark body.tab-practice #mobile-bottom-nav {
+    background: #070a14 !important;
+    border-top-color: #161d36 !important;
+  }
+
+  /* Practice Hub Hero: image on top fading into #05070e, text cleanly below on #05070e */
+  .pr-hero-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    margin: -1rem -0.75rem 0.5rem !important;
+    background: #05070e !important;
+    overflow: hidden !important;
+  }
+  @media (min-width: 640px) {
+    .pr-hero-wrap {
+      margin: -1.5rem -1.5rem 0.75rem !important;
+    }
+  }
+  .pr-hero-media {
+    position: relative;
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    background: #05070e;
+  }
+  @media (min-width: 640px) {
+    .pr-hero-media {
+      height: 195px;
+    }
+  }
+  .pr-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: brightness(0.84) saturate(0.98);
+  }
+  .pr-hero-scrim {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(5,7,14,0.06) 0%, rgba(5,7,14,0.34) 55%, #05070e 100%) !important;
+    pointer-events: none;
+  }
+  .pr-hero-caption {
+    position: relative;
+    z-index: 2;
+    padding: 0.25rem 1.15rem 0.85rem;
+    background: #05070e;
+    text-align: start;
+  }
+  @media (min-width: 640px) {
+    .pr-hero-caption {
+      padding: 0.35rem 1.75rem 1rem;
+    }
+  }
+
+  /* Quiz Split (all skills): prompt anchored top, answers anchored bottom (thumb zone) */
+  .pr-quiz-split {
+    min-height: calc(100dvh - 6rem) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 1.25rem !important;
+  }
+  .pr-quiz-bottom-sheet {
+    margin-top: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 1.5rem !important;
+    border: 1px solid #1e2545 !important;
+    padding: 1rem !important;
+    gap: 0.55rem !important;
+  }
+  /* Listening big animated waveform button */
+  .talq-wave-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0 0.75rem;
+    gap: 0.85rem;
+  }
+  .talq-wave-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.36rem;
+    width: 100%;
+    max-width: 17.5rem;
+    height: 7.25rem;
+    border-radius: 2rem;
+    background: rgba(109, 118, 255, 0.14);
+    border: 1px solid rgba(109, 118, 255, 0.32);
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 10px 28px -10px rgba(99, 102, 241, 0.45);
+  }
+  .talq-wave-btn:active { transform: scale(0.97); }
+  .talq-wave-bar {
+    display: block;
+    width: 0.36rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #8b5cf6 0%, #6366f1 100%);
+    height: var(--h, 28%);
+    transition: height 0.2s ease, opacity 0.2s ease;
+    opacity: 0.72;
+  }
+  .talq-wave-btn.is-playing {
+    background: rgba(109, 118, 255, 0.22);
+    box-shadow: 0 12px 32px -8px rgba(124, 58, 237, 0.55);
+  }
+  .talq-wave-btn.is-playing .talq-wave-bar {
+    opacity: 1;
+    animation: talqWavePulse var(--d, 0.9s) ease-in-out infinite alternate;
+    animation-delay: var(--dl, 0s);
+  }
+  @keyframes talqWavePulse {
+    0% { height: 18%; transform: scaleY(0.82); }
+    100% { height: var(--hp, 88%); transform: scaleY(1); }
+  }
+  .pk-word { cursor: pointer; }
+  .pk-word:hover { background: rgba(139, 92, 246, 0.18); }

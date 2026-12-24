@@ -18,7 +18,7 @@
 
   /* Irregular verb forms that can't be derived from the infinitive (accent-stripped). */
   var IRR = {
-    etre: 'suis es est sommes etes sont etais etait etions etiez etaient ete serai sera seront soit',
+    etre: 'suis es est sommes etes sont etais etait etions etiez etaient ete serai sera serons serez seront sois soit soyons soyez',
     avoir: 'ai as a avons avez ont avais avait avaient eu aura auront aie',
     dire: 'dis dit disons dites disent disais disait',
     pouvoir: 'peux peut pouvons pouvez peuvent pouvais pouvait pu',
@@ -36,8 +36,12 @@
     hair: 'hais hait haissons haissez haissent',
     revivre: 'revis revit revivons revivez revivent revecu',
     servir: 'sers sert servons servez servent servait servi',
-    tuer: 'tue tues tuent tuons tuez tue',
-    oser: 'ose oses osent osons osez',
+    payer: 'paie paies paient paye payes payent payons payez payait paye',
+    tuer: 'tue tues tuent tuons tuez tuait',
+    oser: 'ose oses osent osons osez osait',
+    valoir: 'vaux vaut valons valez valent valait valu vaudra',
+    nier: 'nie nies nient nions niez niait',
+    souvenir: 'souviens souvient souvenons souvenez souviennent souvenait souvenu souviendra',
     devoir: 'dois doit devons devez doivent devait du',
     prendre: 'prends prend prenons prenez prennent prenait pris',
     boire: 'bois boit buvons buvez boivent buvait bu',
@@ -86,6 +90,11 @@
     if (/[\s'-]/.test(lem)) {
       var i = s.indexOf(lem);
       if (i >= 0) return [i, i + lem.length];
+      if (/ que$/.test(lem)) {
+        var elided = lem.slice(0, -1) + "'";
+        var ei = s.indexOf(elided);
+        if (ei >= 0) return [ei, ei + elided.length];
+      }
       var first = lem.split(/[\s'-]+/)[0];
       return first && first.length >= 4 ? tokenSearch(s, first, w.verb) : null;
     }

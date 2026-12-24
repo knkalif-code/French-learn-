@@ -1,0 +1,7 @@
+    /* Smooth scrolling & zero lag on long word lists */
+    #word-list-container > *,
+    #daily-plan-list > * {
+      content-visibility: auto;
+      contain-intrinsic-size: 140px;
+    }
+  

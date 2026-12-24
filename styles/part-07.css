@@ -1,0 +1,10 @@
+    /* Eliminate expensive backdrop-filter GPU stalls on mobile WebViews */
+    .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    #mobile-bottom-nav {
+      background: rgba(5, 7, 14, 0.96) !important;
+      will-change: transform;
+    }
+  

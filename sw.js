@@ -1,6 +1,6 @@
 /* Service worker: offline cache + local reminder notifications */
-const VERSION = 'dft2000-v72-master';
-const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './avatars/av1.jpg', './avatars/av2.jpg', './avatars/av3.jpg', './avatars/av4.jpg', './avatars/av5.jpg', './avatars/av6.jpg'];
+const VERSION = 'dft2000-v75-modular';
+const SHELL = ['./', './index.html', './core.js', './packs.js', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './assets/pr-globe.jpg', './assets/pr-hero.jpg', './assets/pr-listen.jpg', './assets/pr-patterns.jpg', './assets/pr-read.jpg', './assets/pr-trophy.jpg', './assets/pr-vocab.jpg', './assets/pr-write.jpg', './assets/talq-logo.png', './assets/card-sec1.jpg', './assets/card-sec2.jpg', './assets/card-read.jpg', './assets/card-listen.jpg', './assets/card-writing.jpg', './assets/card-review.jpg', './assets/card-sec4.jpg', './assets/card-dom.jpg', './styles/part-01.css', './styles/part-02.css', './styles/part-03.css', './styles/part-04.css', './styles/part-05.css', './styles/part-06.css', './styles/part-07.css', './styles/part-08.css', './styles/part-09.css', './styles/part-10.css', './js/v45-popup.js', './js/v48-auth-modal.js', './js/v51-app-fixes.js', './js/v52-controllers.js', './js/v72-master.js'];
 const META = 'dft-meta';
 const AUDIO_CACHE = 'dft-audio-v3';
 const CDN_CACHE = 'dft-cdn-v1';
@@ -27,21 +27,28 @@ async function audioCacheFirst(req) {
     return res;
   } catch (e) { return Response.error(); }
 }
-const APP_FILE = /(?:\/|\.html|\.js|\.webmanifest|\.json)$/i;
+const APP_FILE = /(?:\/|\.html|\.css|\.js|\.webmanifest|\.json)$/i;
 
 async function networkFirst(req) {
   const cache = await caches.open(VERSION);
   const cached = await cache.match(req.url, { ignoreSearch: true });
-  const bgFetch = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
-    .then((res) => {
-      if (res && res.ok) cache.put(req.url, res.clone()).catch(() => {});
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 3500) : null;
+  try {
+    const res = await fetch(req.url, {
+      cache: 'no-cache',
+      credentials: 'same-origin',
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (res && res.ok) {
+      cache.put(req.url, res.clone()).catch(() => {});
       return res;
-    })
-    .catch(() => null);
-  // Instant load from cache when available; revalidate silently in background
+    }
+  } catch (_) {
+    if (timer) clearTimeout(timer);
+  }
   if (cached) return cached;
-  const fresh = await bgFetch;
-  if (fresh) return fresh;
   if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
   return Response.error();
 }

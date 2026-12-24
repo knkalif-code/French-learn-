@@ -1,0 +1,109 @@
+  /* Typography System (#7) */
+  .pr-q-body, .pk-passage-text {
+    font-family: 'Newsreader', 'Lora', 'Georgia', serif !important;
+    line-height: 1.85 !important;
+  }
+  .pr-q-heading {
+    font-family: 'Inter', 'DM Sans', 'Roboto', system-ui, sans-serif !important;
+    letter-spacing: -0.015em;
+  }
+  .pr-q-caption {
+    font-family: 'Inter', 'DM Sans', 'Roboto', system-ui, sans-serif !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.04em !important;
+    font-weight: 700 !important;
+  }
+
+  /* #11 Suppress native Android copy-selection handles on long-press of reading words */
+  .pk-word, .pk-passage-text, #talq-word-bubble {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .pk-word {
+    cursor: pointer;
+    border-radius: 0.32rem;
+    padding: 0 0.1rem;
+    transition: background-color 0.12s ease;
+  }
+  .pk-word:active, .pk-word.is-held { background: rgba(124, 58, 237, 0.24) !important; }
+  .pk-word.is-revealed { text-decoration: underline dotted #7c3aed; text-underline-offset: 4px; }
+
+  #talq-word-bubble {
+    position: fixed;
+    z-index: 95;
+    max-width: 17.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 1rem;
+    background: #0f172a;
+    color: #f8fafc;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  html[data-mono-theme="ivory"] #talq-word-bubble,
+  html[data-mono-theme="pure_white"] #talq-word-bubble {
+    background: #ffffff;
+    color: #111318;
+    border-color: rgba(124, 58, 237, 0.32);
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.22);
+  }
+
+  /* #6 Edge-to-edge top hero images (zero gap above on mobile) */
+  #view-practice, #practice-hub, #practice-module { padding-top: 0 !important; }
+  .pr-hero-wrap { margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important; padding-top: 0 !important; }
+  .pr-hero-media { margin-top: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; height: calc(175px + env(safe-area-inset-top, 0px)) !important; }
+  #pr-mod-hero { margin-top: calc(-1 * max(0px, env(safe-area-inset-top, 0px)) - 1.25rem) !important; padding-top: calc(1.25rem + env(safe-area-inset-top, 0px)) !important; border-radius: 0 0 1.5rem 1.5rem !important; }
+
+  /* #13 Real audio waveform (disable fake bounce when live analyser is running) */
+  .talq-wave-btn.is-live-audio .talq-wave-bar { animation: none !important; transition: height 0.06s linear, opacity 0.08s linear !important; }
+  .talq-wave-btn:not(.is-playing) .talq-wave-bar { animation: none !important; height: 18% !important; opacity: 0.45 !important; }
+
+  /* Open test sheet — NO box around passage text */
+  .pr-open-passage { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+
+  /* #4 & #5 Unified Light Mode across ALL skills + visible dashed round segments */
+  html[data-mono-theme="ivory"] .bg-\[\#0e1326\],
+  html[data-mono-theme="pure_white"] .bg-\[\#0e1326\],
+  html[data-mono-theme="ivory"] .pk-sent-card,
+  html[data-mono-theme="pure_white"] .pk-sent-card,
+  html[data-mono-theme="ivory"] #writing-stage,
+  html[data-mono-theme="pure_white"] #writing-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%) !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16), 0 1px 0 0 #ffffff inset !important;
+  }
+  html[data-mono-theme="ivory"] .bg-\[\#191f45\],
+  html[data-mono-theme="pure_white"] .bg-\[\#191f45\],
+  html[data-mono-theme="ivory"] .bg-\[\#121735\],
+  html[data-mono-theme="pure_white"] .bg-\[\#121735\] {
+    background: #ffffff !important;
+    color: #111318 !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.13) !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage .text-white:not(.bg-violet-600):not(.bg-violet-500),
+  html[data-mono-theme="pure_white"] #quiz-stage .text-white:not(.bg-violet-600):not(.bg-violet-500),
+  html[data-mono-theme="ivory"] #view-writing .text-white:not(.bg-violet-600):not(.bg-indigo-600):not(.bg-emerald-600),
+  html[data-mono-theme="pure_white"] #view-writing .text-white:not(.bg-violet-600):not(.bg-indigo-600):not(.bg-emerald-600),
+  html[data-mono-theme="ivory"] #view-review .text-white:not(.bg-violet-600),
+  html[data-mono-theme="pure_white"] #view-review .text-white:not(.bg-violet-600) {
+    color: #111318 !important;
+  }
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-300,
+  html[data-mono-theme="ivory"] #quiz-stage .text-slate-400,
+  html[data-mono-theme="pure_white"] #quiz-stage .text-slate-400 {
+    color: #4b5563 !important;
+  }
+  /* Visible unreached dashed progress segments in Light Mode (#5) */
+  html[data-mono-theme="ivory"] .bg-white\/10,
+  html[data-mono-theme="pure_white"] .bg-white\/10,
+  html[data-mono-theme="ivory"] .bg-white\/15,
+  html[data-mono-theme="pure_white"] .bg-white\/15,
+  html[data-mono-theme="ivory"] .bg-\[\#1f2650\],
+  html[data-mono-theme="pure_white"] .bg-\[\#1f2650\] {
+    background: rgba(15, 23, 42, 0.16) !important;
+  }
