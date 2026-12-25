@@ -42,6 +42,19 @@
     valoir: 'vaux vaut valons valez valent valait valu vaudra',
     nier: 'nie nies nient nions niez niait',
     souvenir: 'souviens souvient souvenons souvenez souviennent souvenait souvenu souviendra',
+    devenir: 'deviens devient devenons devenez deviennent devenait devenu devenue devenus devenues deviendra',
+    revenir: 'reviens revient revenons revenez reviennent revenait revenu revenue revenus revenues reviendra',
+    prevenir: 'previens previent prevenons prevenez previennent prevenait prevenu prevenue',
+    soutenir: 'soutiens soutient soutenons soutenez soutiennent soutenait soutenu soutenue',
+    obtenir: 'obtiens obtient obtenons obtenez obtiennent obtenait obtenu obtenue',
+    surprendre: 'surprends surprend surprenons surpreniez surprennent surprenait surpris surprise',
+    survivre: 'survis survit survivons survivez survivent survivait survecu',
+    promettre: 'promets promet promettons promettez promettent promettait promis promise',
+    naitre: 'nais nait naissons naissez naissent naissait ne nee nes nees naitra',
+    agir: 'agis agit agissons agissez agissent agissait agi',
+    unir: 'unis unit unissons unissez unissent unissait uni unie unis unies',
+    dejeuner: 'dejeune dejeunes dejeunons dejeunez dejeunent dejeunait',
+    diner: 'dine dines dinons dinez dinent dinait',
     devoir: 'dois doit devons devez doivent devait du',
     prendre: 'prends prend prenons prenez prennent prenait pris',
     boire: 'bois boit buvons buvez boivent buvait bu',
@@ -73,12 +86,25 @@
     while ((m = re.exec(s))) {
       var t = m[0], at = [m.index, m.index + t.length];
       if (t === lem) return at;
+      if (lem.length === 2 && t === lem + 's') return at;
       if (lem.length < 3) continue;
-      if (forms && forms.indexOf(t) >= 0) return at;
+      if ((forms || (IRR[lem])) && (forms || IRR[lem]).indexOf(t) >= 0) return at;
       if (isVerb) {
         if (stem2 && t.indexOf(stem2) === 0 && t.length <= stem2.length + 5) return at;
         if (stem.length >= 3 && t.indexOf(stem) === 0 && t.length <= stem.length + 6) return at;
-      } else if (t.indexOf(lem) === 0 && t.length <= lem.length + 2) return at;
+      } else {
+        if (t.indexOf(lem) === 0 && t.length <= lem.length + 2) return at;
+        if (lem === 'œil' && (t === 'yeux' || t === 'oeil')) return at;
+        if (lem === 'vieux' && /^vieil/.test(t)) return at;
+        if (lem === 'nouveau' && /^nouvel/.test(t)) return at;
+        if (lem === 'faux' && /^fauss/.test(t)) return at;
+        if (lem === 'fou' && /^foll?/.test(t)) return at;
+        if (lem === 'doux' && /^douc/.test(t)) return at;
+        if (lem.endsWith('eux') && t.indexOf(lem.slice(0, -1) + 'se') === 0) return at;
+        if (lem.endsWith('if') && t.indexOf(lem.slice(0, -1) + 've') === 0) return at;
+        if (lem.endsWith('eur') && t.indexOf(lem.slice(0, -1) + 'se') === 0) return at;
+        if (lem.endsWith('al') && t === lem.slice(0, -2) + 'aux') return at;
+      }
     }
     return null;
   }
@@ -95,10 +121,24 @@
         var ei = s.indexOf(elided);
         if (ei >= 0) return [ei, ei + elided.length];
       }
+      if (/ de$/.test(lem)) {
+        var du = lem.slice(0, -2) + 'du ';
+        var di = s.indexOf(du);
+        if (di >= 0) return [di, di + du.length - 1];
+        var dEl = lem.slice(0, -1) + "'";
+        var dei = s.indexOf(dEl);
+        if (dei >= 0) return [dei, dei + dEl.length];
+      }
       var first = lem.split(/[\s'-]+/)[0];
       return first && first.length >= 4 ? tokenSearch(s, first, w.verb) : null;
     }
-    return tokenSearch(s, lem, w.verb);
+    var hit = tokenSearch(s, lem, w.verb);
+    if (!hit && lem.length >= 2 && /e$/.test(lem)) {
+      var el = lem.slice(0, -1) + "'";
+      var posEl = s.indexOf(el);
+      if (posEl >= 0 && (posEl === 0 || !/[a-zœæ]/.test(s[posEl - 1]))) return [posEl, posEl + el.length];
+    }
+    return hit;
   }
 
   function chunkSizes(n) {
@@ -172,7 +212,7 @@
     return { families: families, groups: groups, words: words, paragraphs: paragraphs };
   }
 
-  var api = { build: build, findToken: findToken, lemmaOf: lemmaOf, base: base };
+  var api = { build: build, findToken: findToken, lemmaOf: lemmaOf, base: base, IRR: IRR };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFT_CORE = api;
 })(typeof window !== 'undefined' ? window : globalThis);
