@@ -29,7 +29,7 @@
       window.syncDailyWordsToAndroid = function() {
         try {
           const batch = getUnmasteredTodayBatch();
-          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function') {
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function' && Array.isArray(batch)) {
             window.AndroidBridge.saveDailyWords(JSON.stringify(batch));
           }
           if (window.AndroidBridge && typeof window.AndroidBridge.syncDailyProgress === 'function') {
