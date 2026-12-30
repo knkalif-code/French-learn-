@@ -22,6 +22,7 @@ on:
           - both
           - slow_only
           - normal_only
+          - pk_only
           - trilingual_ar_en
       overwrite:
         description: 'Overwrite existing audio files'
@@ -127,14 +128,15 @@ jobs:
               os.makedirs(d, exist_ok=True)
 
           base_items = []
-          for e in entries:
-              wid = f"w{e[0]:04d}"
-              clean_w = re.sub(r"\([^)]*\)", "", e[4]).split("/")[0].strip()
-              if clean_w:
-                  base_items.append((f"{wid}.mp3", clean_w))
-              for idx, ex in enumerate(e[10] or []):
-                  if ex and ex[0]:
-                      base_items.append((f"ex/{wid}_{idx}.mp3", ex[0].strip()))
+          if speed_set != "pk_only":
+              for e in entries:
+                  wid = f"w{e[0]:04d}"
+                  clean_w = re.sub(r"\([^)]*\)", "", e[4]).split("/")[0].strip()
+                  if clean_w:
+                      base_items.append((f"{wid}.mp3", clean_w))
+                  for idx, ex in enumerate(e[10] or []):
+                      if ex and ex[0]:
+                          base_items.append((f"ex/{wid}_{idx}.mp3", ex[0].strip()))
 
           if os.path.exists("packs.js"):
               with open("packs.js", "r", encoding="utf-8") as f:
@@ -148,10 +150,10 @@ jobs:
                               base_items.append((f"pk/{it['id']}.mp3", it["text_fr"].strip()))
 
           tasks = []
-          if speed_set in ("both", "normal_only"):
+          if speed_set in ("both", "normal_only", "pk_only"):
               for rel, txt in base_items:
                   tasks.append((f"{fr_prefix}/{rel}", txt, "+0%"))
-          if speed_set in ("both", "slow_only"):
+          if speed_set in ("both", "slow_only", "pk_only"):
               for rel, txt in base_items:
                   tasks.append((f"{fr_prefix}/slow/{rel}", txt, "-40%"))
 
