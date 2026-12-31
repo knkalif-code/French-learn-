@@ -586,7 +586,7 @@
     } catch (e) {}
   }
 
-  function logPatternAttempt(itemId, ok) {
+  function logPatternAttempt(itemId, ok, errorType) {
     try {
       if (window.TalqLog && typeof window.TalqLog.recordAttempt === 'function') {
         window.TalqLog.recordAttempt({
@@ -594,6 +594,7 @@
           id: itemId,
           surface: 'patterns',
           ok: ok,
+          errorType: ok ? '' : (errorType || 'order'),
           ms: Math.max(0, Date.now() - (uiState.startedAt || Date.now()))
         });
       }

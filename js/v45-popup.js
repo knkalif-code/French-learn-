@@ -85,6 +85,7 @@
         const wrap = document.getElementById('vp-ar-wrap');
         const btn = document.getElementById('vp-reveal-btn');
         if (wrap) wrap.style.display = _meaningVisible ? 'block' : 'none';
+        if (_meaningVisible && _popWord && window.TalqLog && window.TalqLog.recordReveal) window.TalqLog.recordReveal('word', _popWord.id, 'bubble');
         if (btn) btn.textContent = _meaningVisible ? '🙈 إخفاء المعنى' : '👁️ إظهار المعنى';
       };
       window.v45SpeakPopup = function() {
@@ -133,10 +134,12 @@
                 stEl.style.background = '#064e3b';
                 stEl.style.color = '#6ee7b7';
                 stEl.textContent = '✅ نطق ممتاز: ' + heard;
+                if (window.TalqLog && _popWord && window.TalqLog.recordAttempt) window.TalqLog.recordAttempt({ kind: 'word', id: _popWord.id, surface: 'bubble_speech', ok: true });
               } else {
                 stEl.style.background = '#450a0a';
                 stEl.style.color = '#fca5a5';
                 stEl.textContent = '❌ سمعت "' + (heard || '...') + '" — حاول مجدداً';
+                if (window.TalqLog && _popWord && window.TalqLog.recordAttempt) window.TalqLog.recordAttempt({ kind: 'word', id: _popWord.id, surface: 'bubble_speech', ok: false, errorType: 'pronunciation' });
               }
             }
           };
@@ -174,6 +177,9 @@
         if (enEl) enEl.textContent = w.en || '';
         const cTxt = (typeof count === 'number' && count > 0) ? ('المتراكم: ' + count) : 'كلمة اليوم';
         document.getElementById('vp-progress').textContent = cTxt;
+        if (window.TalqLog && typeof window.TalqLog.recordExposure === 'function') {
+          window.TalqLog.recordExposure('word', w.id, 'bubble', 1);
+        }
       };
       window.v45MasterPopup = function() {
         if (_popWord && typeof toggleMasterWord === 'function') {

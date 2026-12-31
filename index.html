@@ -40,6 +40,48 @@
 
 <link rel="stylesheet" href="./styles/part-09.css" />
 
+  <style id="talq-v85-search-style">
+    mark.search-hl-green {
+      background: rgba(16, 185, 129, 0.22);
+      color: #059669;
+      border-radius: 5px;
+      padding: 0 3px;
+      font-weight: 900;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    html.dark mark.search-hl-green,
+    body.dark mark.search-hl-green {
+      background: rgba(16, 185, 129, 0.28);
+      color: #34d399;
+    }
+    .search-lang-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .15s ease;
+      border: 1px solid #252d59;
+      background: #121735;
+      color: #cbd5e1;
+    }
+    .search-lang-pill.is-active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .search-ex-preview {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <noscript><p style="padding:2rem;text-align:center">يتطلب هذا التطبيق تفعيل JavaScript.</p></noscript>
@@ -112,7 +154,18 @@
         <span id="title-total-groups" class="hidden">148</span>
         <span id="stat-filtered-count" class="hidden">2000</span>
 
+        <div id="search-lang-bar" class="hidden flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-slate-400">نطاق البحث:</span>
+          <button type="button" id="search-lang-fr" class="search-lang-pill is-active" data-lang="fr">الفرنسية</button>
+          <button type="button" id="search-lang-en" class="search-lang-pill" data-lang="en">الإنجليزية</button>
+        </div>
+        <div id="search-primary-empty" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 text-center border border-slate-200 dark:border-slate-800">
+          <p class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white" id="search-primary-empty-text">لا توجد نتائج مطابقة</p>
+        </div>
         <div id="words-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <div id="search-more-wrap" class="hidden text-center pt-1">
+          <button id="search-more-btn" type="button" class="px-5 py-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-black cursor-pointer hover:bg-emerald-500/20 transition"></button>
+        </div>
       <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 border border-slate-200 dark:border-slate-800"></div>
 
       <div id="words-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800">
@@ -1839,25 +1892,26 @@
     }
 
     
-    function renderWordCardHtml(w, openByDefault) {
+    function renderWordCardHtml(w, openByDefault, searchMeta) {
       const md = state.masteredMap[w.id];
       const openAttr = openByDefault ? ' open' : '';
       return `
         <details class="word-card-v21 rounded-2xl overflow-hidden transition"${openAttr}>
           <summary class="wc-collapsed px-4 py-3.5 flex items-center justify-between gap-3 select-none">
             <div class="min-w-0 text-start">
-              <p class="text-base sm:text-lg font-black text-white truncate">${esc(w.ar)}</p>
+              <p class="text-base sm:text-lg font-black text-white truncate">${(searchMeta && searchMeta.lang === "ar") ? highlightSearchMatch(w.ar, searchMeta.rawQ, "ar") : esc(w.ar)}</p>
               <p class="text-[11px] font-bold text-[#8e96c8] mt-0.5 flex items-center gap-1.5 flex-wrap">
                 <span class="text-violet-400">|</span>
                 <span>الأمثلة والتفاصيل • ${esc(w.number)}</span>
-                ${w.en ? `<span class="ltr px-1.5 py-0.5 rounded bg-[#1b224b] text-[10px] text-[#a5b0e3]">${esc(w.en)}</span>` : ''}
+                ${w.en ? `<span class="ltr px-1.5 py-0.5 rounded bg-[#1b224b] text-[10px] text-[#a5b0e3]">${(searchMeta && searchMeta.lang === "en") ? highlightSearchMatch(w.en, searchMeta.rawQ, "en") : esc(w.en)}</span>` : ''}
               </p>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
-              <span class="ltr text-lg sm:text-xl font-black text-white">${formatFrenchSilent(w.fr)}</span>
+              <span class="ltr text-lg sm:text-xl font-black text-white">${(searchMeta && searchMeta.lang === "fr") ? highlightSearchMatch(w.fr, searchMeta.rawQ, "fr") : formatFrenchSilent(w.fr)}</span>
               <svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
           </summary>
+          ${(searchMeta && searchMeta.examplePreview) ? `<div class="px-4 pb-3"><div class="search-ex-preview ${searchMeta.lang === 'ar' ? 'text-right' : 'ltr text-left'} text-slate-800 dark:text-slate-100">${searchMeta.examplePreview}</div></div>` : ''}
 
           <div class="wc-expanded p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
@@ -1895,9 +1949,9 @@
               </p>
               ${w.examples.map((ex, i) => `
                 <button type="button" data-act="speakex" data-id="${esc(w.id)}" data-i="${i}" data-ar-ex="${esc(w.id)}_${i}" class="wc-ex-box w-full text-start rounded-xl hover:border-violet-500/50 px-3.5 py-2.5 transition cursor-pointer block">
-                  <p class="ltr text-sm sm:text-base font-bold text-white leading-snug">${highlightTargetInExample(ex.fr, w.fr)}</p>
-                  ${ex.en ? `<p class="ltr text-[11px] sm:text-xs text-slate-400/75 mt-0.5 leading-snug">${esc(ex.en)}</p>` : ''}
-                  <p class="text-xs text-[#8e96c8] mt-1">${esc(ex.ar)}</p>
+                  <p class="ltr text-sm sm:text-base font-bold text-white leading-snug">${(searchMeta && searchMeta.lang === "fr") ? highlightSearchMatch(ex.fr, searchMeta.rawQ, "fr") : highlightTargetInExample(ex.fr, w.fr)}</p>
+                  ${ex.en ? `<p class="ltr text-[11px] sm:text-xs text-slate-400/75 mt-0.5 leading-snug">${(searchMeta && searchMeta.lang === "en") ? highlightSearchMatch(ex.en, searchMeta.rawQ, "en") : esc(ex.en)}</p>` : ''}
+                  <p class="text-xs text-[#8e96c8] mt-1">${(searchMeta && searchMeta.lang === "ar") ? highlightSearchMatch(ex.ar, searchMeta.rawQ, "ar") : esc(ex.ar)}</p>
                 </button>
               `).join('')}
             </div>` : ''}
@@ -2032,67 +2086,157 @@
       const n = normalizeSearchText(s);
       return n ? n.split(/[\s']+/).filter(Boolean) : [];
     }
-    function scoreSearchMatch(w, rawQ, normQ, qTokens, strictWord) {
-      const fields = [w.fr || '', w.en || '', w.ar || ''];
-      const numStr = String(w.number || '');
-      if (numStr && numStr === normQ) return 100;
-
-      // 1. Exact full entry match (e.g. "Tout" -> word "Tout", "كم" -> exact Arabic entry)
-      for (let i = 0; i < fields.length; i++) {
-        const nf = normalizeSearchText(fields[i]);
-        if (!nf) continue;
-        if (nf === normQ) return 100;
-        // Handle slash-separated meanings like "كم / كمية"
-        const parts = String(fields[i]).split(/[/،,;|()]+/).map(normalizeSearchText).filter(Boolean);
-        if (parts.indexOf(normQ) !== -1) return 96;
-      }
-
-      // 2. Standalone full-word match in title/meaning/translation
-      const fieldWords = [];
-      for (let i = 0; i < fields.length; i++) {
-        const toks = tokenizeWords(fields[i]);
-        for (let t = 0; t < toks.length; t++) fieldWords.push(toks[t]);
-      }
-      const normCombined = ' ' + fieldWords.join(' ') + ' ';
-      if (qTokens.length > 1) {
-        if (normCombined.indexOf(' ' + qTokens.join(' ') + ' ') !== -1) return 86;
-      } else if (fieldWords.indexOf(normQ) !== -1) {
-        return 82;
-      }
-
-      // 3. Word-prefix match in title/meaning ONLY when user did NOT type a trailing space
-      if (!strictWord && qTokens.length === 1 && normQ.length >= 2) {
-        for (let i = 0; i < fieldWords.length; i++) {
-          if (fieldWords[i].startsWith(normQ)) return 56;
+    let _searchLangMode = 'fr';
+    let _showExtendedSearch = false;
+    function detectSearchLang(rawQ) {
+      if (/[\u0600-\u06FF]/.test(String(rawQ || ''))) return 'ar';
+      if (/^\d+$/.test(String(rawQ || '').trim())) return 'num';
+      return _searchLangMode === 'en' ? 'en' : 'fr';
+    }
+    function _normCharForMap(ch) {
+      const c = String(ch || '').toLowerCase();
+      if (/[\u064B-\u065F\u0670\u0640]/.test(c)) return '';
+      if (c === 'أ' || c === 'إ' || c === 'آ' || c === 'ٱ') return 'ا';
+      if (c === 'ة') return 'ه';
+      if (c === 'ى') return 'ي';
+      if (c === '’' || c === '‘' || c === '`') return "'";
+      return c.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function highlightSearchMatch(text, rawQ, lang) {
+      const src = String(text || '');
+      const normQ = normalizeSearchText(rawQ);
+      if (!src || !normQ) return esc(src);
+      let normStr = '';
+      const mapStart = [];
+      const mapEnd = [];
+      for (let i = 0; i < src.length; i++) {
+        const mapped = _normCharForMap(src[i]);
+        for (let k = 0; k < mapped.length; k++) {
+          normStr += mapped[k];
+          mapStart.push(i);
+          mapEnd.push(i + 1);
         }
       }
+      const ranges = [];
+      let pos = 0;
+      while ((pos = normStr.indexOf(normQ, pos)) !== -1) {
+        ranges.push([mapStart[pos], mapEnd[pos + normQ.length - 1]]);
+        pos += normQ.length;
+      }
+      if (!ranges.length) return esc(src);
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged = [ranges[0]];
+      for (let i = 1; i < ranges.length; i++) {
+        const last = merged[merged.length - 1];
+        if (ranges[i][0] <= last[1]) last[1] = Math.max(last[1], ranges[i][1]);
+        else merged.push(ranges[i]);
+      }
+      let out = '';
+      let cur = 0;
+      for (let i = 0; i < merged.length; i++) {
+        const [st, en] = merged[i];
+        if (st > cur) out += esc(src.slice(cur, st));
+        out += '<mark class="search-hl-green">' + esc(src.slice(st, en)) + '</mark>';
+        cur = en;
+      }
+      if (cur < src.length) out += esc(src.slice(cur));
+      return out;
+    }
+    function scoreSearchMatchDetailed(w, rawQ, normQ, qTokens, strictWord, lang) {
+      if (lang === 'num') {
+        const numStr = String(w.number || '');
+        if (numStr === normQ) return { tier: 'primary', score: 100, lang: 'num', examplePreview: '' };
+        return { tier: 'none', score: 0, lang: 'num', examplePreview: '' };
+      }
+      // STRICT language separation: NEVER search w.pr / w.ipa, NEVER mix fr/en/ar
+      const titleField = lang === 'ar' ? String(w.ar || '') : (lang === 'en' ? String(w.en || '') : String(w.fr || ''));
+      const normTitle = normalizeSearchText(titleField);
+      const titleParts = titleField.split(/[/،,;|()]+/).map(normalizeSearchText).filter(Boolean);
+      const titleWords = tokenizeWords(titleField);
+      const titleJoin = ' ' + titleWords.join(' ') + ' ';
 
-      // 4. Match inside the 6,000 example sentences (fr / ar / en)
+      // Primary 1: Exact full entry or slash-separated part
+      if (normTitle && normTitle === normQ) return { tier: 'primary', score: 100, lang, examplePreview: '' };
+      if (titleParts.indexOf(normQ) !== -1) return { tier: 'primary', score: 96, lang, examplePreview: '' };
+
+      // Primary 2: Exact whole word or exact phrase in the title field
+      if (qTokens.length > 1) {
+        if (titleJoin.indexOf(' ' + qTokens.join(' ') + ' ') !== -1) return { tier: 'primary', score: 88, lang, examplePreview: '' };
+      } else if (titleWords.indexOf(normQ) !== -1) {
+        return { tier: 'primary', score: 84, lang, examplePreview: '' };
+      }
+
+      // Primary 3: Starts-with on title or any word in title (NO mid-word match!)
+      if (!strictWord && qTokens.length === 1 && normQ.length >= 2) {
+        if (normTitle.startsWith(normQ)) return { tier: 'primary', score: 72, lang, examplePreview: '' };
+        for (let i = 0; i < titleWords.length; i++) {
+          if (titleWords[i].startsWith(normQ)) return { tier: 'primary', score: 68, lang, examplePreview: '' };
+        }
+      } else if (!strictWord && qTokens.length > 1 && normTitle.startsWith(normQ)) {
+        return { tier: 'primary', score: 70, lang, examplePreview: '' };
+      }
+
+      // Primary 4: Exact word/phrase inside example sentences of the SAME language
       const exs = Array.isArray(w.examples) ? w.examples : [];
       for (let i = 0; i < exs.length; i++) {
         const ex = exs[i];
         if (!ex) continue;
-        const exText = [ex.fr || '', ex.ar || '', ex.en || ''].join(' ');
-        const exToks = tokenizeWords(exText);
-        if (qTokens.length > 1) {
-          const exJoin = ' ' + exToks.join(' ') + ' ';
-          if (exJoin.indexOf(' ' + qTokens.join(' ') + ' ') !== -1) return 38;
-        } else if (exToks.indexOf(normQ) !== -1) {
-          return 34;
-        } else if (!strictWord && normQ.length >= 2) {
-          for (let j = 0; j < exToks.length; j++) {
-            if (exToks[j].startsWith(normQ)) return 22;
+        const exField = lang === 'ar' ? String(ex.ar || '') : (lang === 'en' ? String(ex.en || '') : String(ex.fr || ''));
+        if (!exField) continue;
+        const exToks = tokenizeWords(exField);
+        const exJoin = ' ' + exToks.join(' ') + ' ';
+        const exactExHit = qTokens.length > 1
+          ? exJoin.indexOf(' ' + qTokens.join(' ') + ' ') !== -1
+          : exToks.indexOf(normQ) !== -1;
+        if (exactExHit) {
+          return { tier: 'primary', score: 42, lang, examplePreview: highlightSearchMatch(exField, rawQ, lang) };
+        }
+      }
+
+      // Secondary (behind "Show more" button): mid-word substring in SAME language field or SAME language examples
+      if (!strictWord && normQ.length >= 2) {
+        if (normTitle && normTitle.indexOf(normQ) !== -1) {
+          return { tier: 'secondary', score: 18, lang, examplePreview: '' };
+        }
+        for (let i = 0; i < exs.length; i++) {
+          const ex = exs[i];
+          if (!ex) continue;
+          const exField = lang === 'ar' ? String(ex.ar || '') : (lang === 'en' ? String(ex.en || '') : String(ex.fr || ''));
+          if (!exField) continue;
+          const normEx = normalizeSearchText(exField);
+          if (normEx.indexOf(normQ) !== -1) {
+            return { tier: 'secondary', score: 12, lang, examplePreview: highlightSearchMatch(exField, rawQ, lang) };
           }
         }
       }
-      return 0;
+
+      return { tier: 'none', score: 0, lang, examplePreview: '' };
+    }
+    function scoreSearchMatch(w, rawQ, normQ, qTokens, strictWord) {
+      return scoreSearchMatchDetailed(w, rawQ, normQ, qTokens, strictWord, detectSearchLang(rawQ)).score;
+    }
+    function searchWordsStrict(baseFiltered, rawQ) {
+      const strictWord = /\s+$/.test(rawQ);
+      const normQ = normalizeSearchText(rawQ);
+      const qTokens = tokenizeWords(rawQ);
+      const lang = detectSearchLang(rawQ);
+      const primary = [];
+      const secondary = [];
+      for (let i = 0; i < baseFiltered.length; i++) {
+        const w = baseFiltered[i];
+        const res = scoreSearchMatchDetailed(w, rawQ, normQ, qTokens, strictWord, lang);
+        if (res.tier === 'primary') primary.push({ w, score: res.score, meta: { lang: res.lang, rawQ, examplePreview: res.examplePreview } });
+        else if (res.tier === 'secondary') secondary.push({ w, score: res.score, meta: { lang: res.lang, rawQ, examplePreview: res.examplePreview } });
+      }
+      const sorter = (a, b) => (b.score - a.score) || ((a.w.number || 0) - (b.w.number || 0));
+      primary.sort(sorter);
+      secondary.sort(sorter);
+      return { lang, primary, secondary };
     }
     function getFilteredWords() {
       const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
       const rawQ = String(state.searchQuery || '');
-      const strictWord = /\s+$/.test(rawQ);
       const normQ = normalizeSearchText(rawQ);
-      const qTokens = tokenizeWords(rawQ);
       const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
 
       const baseFiltered = getAllWords().filter((w) => {
@@ -2106,14 +2250,11 @@
       });
 
       if (normQ) {
-        const scored = [];
-        for (let i = 0; i < baseFiltered.length; i++) {
-          const w = baseFiltered[i];
-          const sc = scoreSearchMatch(w, rawQ, normQ, qTokens, strictWord);
-          if (sc > 0) scored.push({ w, sc });
+        const res = searchWordsStrict(baseFiltered, rawQ);
+        if (window.TalqLog && typeof window.TalqLog.recordSearch === 'function') {
+          window.TalqLog.recordSearch(rawQ, res.lang, res.primary.length + res.secondary.length);
         }
-        scored.sort((a, b) => (b.sc - a.sc) || ((a.w.number || 0) - (b.w.number || 0)));
-        return scored.map((x) => x.w);
+        return res.primary.map((x) => x.w);
       }
 
       const isDefaultView = state.selectedFamily === 'all' && state.selectedGroup === 'all' && (!state.selectedTopic || state.selectedTopic === 'all') && (!state.statusFilter || state.statusFilter === 'all');
@@ -2360,21 +2501,87 @@
       $('status-filter').value = state.statusFilter;
       if ($('search-input') !== document.activeElement) $('search-input').value = state.searchQuery;
 
-      const q = base(state.searchQuery.trim());
+      const rawQ = String(state.searchQuery || '');
+      const _isSearching = Boolean(normalizeSearchText(rawQ));
       const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
-      const filtered = getAllWords().filter((w) => {
+      const baseFiltered = getAllWords().filter((w) => {
         if (allowed && !allowed.has(w.group)) return false;
         if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
         if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
         const m = Boolean(state.masteredMap[w.id]);
         if (state.statusFilter === 'mastered' && !m) return false;
         if (state.statusFilter === 'unmastered' && m) return false;
-        if (!q) return true;
-        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
+        return true;
       });
+
+      const langBar = $('search-lang-bar');
+      const primaryEmpty = $('search-primary-empty');
+      const primaryEmptyText = $('search-primary-empty-text');
+      const moreWrap = $('search-more-wrap');
+      const moreBtn = $('search-more-btn');
+      const grid = $('words-grid'), emptyEl = $('words-empty-state');
+      const _hasExplicitFilter = state.selectedFamily !== 'all' || state.selectedGroup !== 'all' || (state.selectedTopic && state.selectedTopic !== 'all') || (state.statusFilter && state.statusFilter !== 'all');
+
+      if (_isSearching) {
+        const res = searchWordsStrict(baseFiltered, rawQ);
+        const showLatinToggle = (res.lang === 'fr' || res.lang === 'en');
+        if (langBar) {
+          langBar.classList.toggle('hidden', !showLatinToggle);
+          const bFr = $('search-lang-fr'), bEn = $('search-lang-en');
+          if (bFr) bFr.classList.toggle('is-active', _searchLangMode !== 'en');
+          if (bEn) bEn.classList.toggle('is-active', _searchLangMode === 'en');
+        }
+        const combined = _showExtendedSearch ? res.primary.concat(res.secondary) : res.primary;
+        $('stat-filtered-count').textContent = res.primary.length;
+
+        if (!res.primary.length && !res.secondary.length) {
+          if (primaryEmpty) primaryEmpty.classList.add('hidden');
+          if (moreWrap) moreWrap.classList.add('hidden');
+          grid.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          renderPaginationBar('pagination-bottom', 1, 1, 0);
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        if (!res.primary.length && res.secondary.length > 0 && !_showExtendedSearch) {
+          if (primaryEmpty && primaryEmptyText) {
+            primaryEmptyText.textContent = `لا توجد نتائج مطابقة تماماً لـ «${rawQ.trim()}»`;
+            primaryEmpty.classList.remove('hidden');
+          }
+        } else {
+          if (primaryEmpty) primaryEmpty.classList.add('hidden');
+        }
+        if (moreWrap && moreBtn) {
+          if (res.secondary.length > 0) {
+            moreWrap.classList.remove('hidden');
+            moreBtn.textContent = _showExtendedSearch
+              ? 'إخفاء النتائج الإضافية'
+              : `إظهار المزيد من النتائج (كلمات تحتوي الجزء في الوسط...) — ${res.secondary.length}`;
+            moreBtn.onclick = () => { _showExtendedSearch = !_showExtendedSearch; renderWordListView(); };
+          } else {
+            moreWrap.classList.add('hidden');
+          }
+        }
+        const totalPages = Math.max(1, Math.ceil(combined.length / state.pageSize));
+        state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
+        const pageItems = combined.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
+        const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        renderPaginationBar('pagination-bottom', state.listPage, totalPages, combined.length, change, { simpleOnly: true });
+        grid.innerHTML = pageItems.map((item) => renderWordCardHtml(item.w, _arRun.active && item.w.id === _arRun.prevId, item.meta)).join('');
+        if (window.__dftIconify) window.__dftIconify(grid);
+        return;
+      }
+
+      if (langBar) langBar.classList.add('hidden');
+      if (primaryEmpty) primaryEmpty.classList.add('hidden');
+      if (moreWrap) moreWrap.classList.add('hidden');
+      _showExtendedSearch = false;
+
+      const filtered = (!_hasExplicitFilter && window.TalqLog && typeof window.TalqLog.sortBySmartPriority === 'function')
+        ? window.TalqLog.sortBySmartPriority(baseFiltered)
+        : baseFiltered;
       $('stat-filtered-count').textContent = filtered.length;
 
-      const grid = $('words-grid'), emptyEl = $('words-empty-state');
       if (!filtered.length) {
         grid.innerHTML = ''; emptyEl.classList.remove('hidden');
         renderPaginationBar('pagination-bottom', 1, 1, 0);
@@ -2385,11 +2592,9 @@
       state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
       const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
       const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      const _hasExplicitFilter = state.selectedFamily !== 'all' || state.selectedGroup !== 'all' || (state.selectedTopic && state.selectedTopic !== 'all') || (state.statusFilter && state.statusFilter !== 'all');
-      const _isSearching = Boolean(normalizeSearchText(state.searchQuery || ''));
-      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change, { simpleOnly: _isSearching || !_hasExplicitFilter });
+      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change, { simpleOnly: !_hasExplicitFilter });
 
-      grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, _arRun.active ? (w.id === _arRun.prevId) : (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()))).join('');
+      grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, _arRun.active ? (w.id === _arRun.prevId) : (idx === 0 && state.listPage === 1))).join('');
       if (window.__dftIconify) window.__dftIconify(grid);
     }
 
@@ -2486,6 +2691,7 @@
     }
 
     function recordWordReview(id, remembered) {
+      if (window.TalqLog && typeof window.TalqLog.recordAttempt === 'function') window.TalqLog.recordAttempt({ kind: 'word', id, surface: 'review', ok: !!remembered, errorType: remembered ? '' : 'recall' });
       const today = getTodayDateStr();
       const cur = state.review.words[id] || { count: 0, lastDate: '', forgotten: 0 };
       cur.count++;
@@ -4115,6 +4321,7 @@ function openPassageItem(kind, itemId) {
       };
     }
     function completeWordRitual() { clearKeyboardOpen();
+      try { if (ui && ui.ritual && ui.ritual.wordId && window.TalqLog && window.TalqLog.recordAttempt) window.TalqLog.recordAttempt({ kind: 'word', id: ui.ritual.wordId, surface: 'ritual', ok: true }); } catch (_) {}
       const w = RITUAL.word;
       if (!w) return;
       const ms = Math.round(performance.now() - RITUAL.t0);
@@ -5665,10 +5872,10 @@ function openPassageItem(kind, itemId) {
           renderPracticeView();
         } break;
 
-        case 'speakfr': if (w) playNeuralWordAudio(w.id, w.fr); break;
-        case 'speakslow': if (w) playNeuralWordAudio(w.id, w.fr, 0.7); break;
+        case 'speakfr': if (w) { playNeuralWordAudio(w.id, w.fr); if (window.TalqLog) window.TalqLog.recordListen('word', w.id, 'learn', 1); } break;
+        case 'speakslow': if (w) { playNeuralWordAudio(w.id, w.fr, 0.7); if (window.TalqLog) window.TalqLog.recordListen('word', w.id, 'learn_slow', 1); } break;
         case 'speaken': if (w) speakText(w.en, 'en-US'); break;
-        case 'speakex': if (w && w.examples[+el.dataset.i]) playNeuralExampleAudio(w.id, +el.dataset.i, w.examples[+el.dataset.i].fr); break;
+        case 'speakex': if (w && w.examples[+el.dataset.i]) { playNeuralExampleAudio(w.id, +el.dataset.i, w.examples[+el.dataset.i].fr); if (window.TalqLog) window.TalqLog.recordListen('sentence', w.id + '_ex_' + (+el.dataset.i), 'learn_ex', 1); } break;
         case 'openfc': { const idx = getAllWords().findIndex((x) => x.id === id); state.fcGroupId = 'all'; state.fcIndex = Math.max(0, idx); ui.fcRevealed = false; state.learnSub = 'fc'; switchTab('learn'); break; }
         case 'tok': openInspector(id); break;
         case 'readpara': { const p = CURRICULUM.paragraphs.find((x) => x.id === id); if (p) speakQueue(p.items.map((i) => i.fr), 'fr-FR'); break; }
@@ -5689,9 +5896,9 @@ function openPassageItem(kind, itemId) {
         case 'quiznext': quizNext(); break;
         case 'quizagain': ui.quiz = null; renderPracticeView(); break;
         case 'quizspeak': if (ui.quiz && !ui.quiz.done) speakText(ui.quiz.questions[ui.quiz.idx].word.fr, 'fr-FR'); break;
-        case 'fcspeak': { const l = fcList(), x = l[state.fcIndex]; if (x) playNeuralWordAudio(x.id, x.fr); break; }
-        case 'fcexspeak': { const l = fcList(), x = l[state.fcIndex]; if (x && x.examples[+el.dataset.i]) playNeuralExampleAudio(x.id, +el.dataset.i, x.examples[+el.dataset.i].fr); break; }
-        case 'fcreveal': ui.fcRevealed = !ui.fcRevealed; renderFlashcardsView(); break;
+        case 'fcspeak': { const l = fcList(), x = l[state.fcIndex]; if (x) { playNeuralWordAudio(x.id, x.fr); if (window.TalqLog) window.TalqLog.recordListen('word', x.id, 'flashcards', 1); } break; }
+        case 'fcexspeak': { const l = fcList(), x = l[state.fcIndex]; if (x && x.examples[+el.dataset.i]) { playNeuralExampleAudio(x.id, +el.dataset.i, x.examples[+el.dataset.i].fr); if (window.TalqLog) window.TalqLog.recordListen('sentence', x.id + '_ex_' + (+el.dataset.i), 'flashcards_ex', 1); } break; }
+        case 'fcreveal': { ui.fcRevealed = !ui.fcRevealed; if (ui.fcRevealed) { const _l = fcList(), _x = _l[state.fcIndex]; if (_x && window.TalqLog) window.TalqLog.recordReveal('word', _x.id, 'flashcards'); } renderFlashcardsView(); break; }
         case 'fcrep': {
           const l = fcList(), x = l[state.fcIndex]; if (!x) break;
           verifyWordPronunciation(x); break;
@@ -5824,7 +6031,10 @@ function openPassageItem(kind, itemId) {
     $('theme-toggle-btn').onclick = () => { const cur = resolveMonoTheme(); const nextLight = !(cur === 'ivory' || cur === 'pure_white'); state.theme = nextLight ? 'light' : 'dark'; state.appBg = nextLight ? 'pure_white' : 'obsidian'; saveState(); applyTheme(); renderSettingsProfileControls(); };
 
     let searchTimer = null;
-    $('search-input').oninput = (e) => { clearTimeout(searchTimer); const v = e.target.value; searchTimer = setTimeout(() => { state.searchQuery = v; state.listPage = 1; saveState(); renderWordListView(); }, 150); };
+    $('search-input').oninput = (e) => { clearTimeout(searchTimer); const v = e.target.value; _showExtendedSearch = false; searchTimer = setTimeout(() => { state.searchQuery = v; state.listPage = 1; saveState(); renderWordListView(); }, 150); };
+    const _slFr = $('search-lang-fr'), _slEn = $('search-lang-en');
+    if (_slFr) _slFr.onclick = () => { _searchLangMode = 'fr'; _showExtendedSearch = false; state.listPage = 1; renderWordListView(); };
+    if (_slEn) _slEn.onclick = () => { _searchLangMode = 'en'; _showExtendedSearch = false; state.listPage = 1; renderWordListView(); };
     $('group-select-dropdown').onchange = (e) => { state.selectedGroup = e.target.value; state.listPage = 1; saveState(); renderWordListView(); };
     $('status-filter').onchange = (e) => { state.statusFilter = e.target.value; state.listPage = 1; saveState(); renderWordListView(); };
     $('reset-filters-btn').onclick = () => { state.selectedFamily = 'all'; state.selectedGroup = 'all'; state.statusFilter = 'all'; state.searchQuery = ''; state.listPage = 1; saveState(); renderWordListView(); };
@@ -6073,11 +6283,32 @@ function openPassageItem(kind, itemId) {
       return copy;
     }
     function progressRef(uid) { return doc(db, 'users', uid, 'data', 'progress'); }
+    function activityRef(uid) { return doc(db, 'users', uid, 'data', 'activity_log_v2'); }
+    let activityPushTimer = null;
+    async function pushActivityNow(logData) {
+      if (!currentUser || !logData) return;
+      try {
+        await setDoc(activityRef(currentUser.uid), { log: logData, updatedAt: logData.updatedAt || Date.now() }, { merge: true });
+      } catch (e) { console.warn('activity cloud save failed', e); }
+    }
+    window.dftActivityCloudPush = function (logData) {
+      if (!currentUser || !logData) return;
+      clearTimeout(activityPushTimer);
+      activityPushTimer = setTimeout(() => pushActivityNow(logData), 2500);
+    };
 
+    let _lastRemoteStats = { mastered: 0, xp: 0 };
     async function pushNow(state) {
       if (!currentUser) return;
+      const localMastered = Object.keys((state && state.masteredMap) || {}).length;
+      const localXp = Number((state && state.xp) || 0);
+      if ((_lastRemoteStats.mastered > 0 || _lastRemoteStats.xp >= 15) && localMastered === 0 && localXp < 15) {
+        console.warn('Blocked destructive cloud overwrite from empty local state');
+        return;
+      }
       try {
         await setDoc(progressRef(currentUser.uid), { state: cloudPayload(state), updatedAt: state.updatedAt || Date.now() });
+        _lastRemoteStats = { mastered: Math.max(_lastRemoteStats.mastered, localMastered), xp: Math.max(_lastRemoteStats.xp, localXp) };
       } catch (e) { console.warn('cloud save failed', e); }
     }
     window.dftCloudPush = function (state) {
@@ -6113,6 +6344,10 @@ function openPassageItem(kind, itemId) {
           const snap = await getDoc(progressRef(user.uid));
           const remote = snap.exists() ? snap.data() : null;
           if (remote && remote.state) {
+            _lastRemoteStats = {
+              mastered: Object.keys(remote.state.masteredMap || {}).length,
+              xp: Number(remote.state.xp || 0)
+            };
             const merged = this.mergeStates(local, remote.state);
             window.dftApplyCloudState(merged);
             const remoteCount = Object.keys(remote.state.masteredMap || {}).length;
@@ -6124,6 +6359,17 @@ function openPassageItem(kind, itemId) {
           } else if (Object.keys(local.masteredMap || {}).length > 0 || (Number(local.xp) || 0) > 0) {
             await pushNow(local);
             window.dftToast && window.dftToast('تم حفظ تقدمك في الحساب', 'success');
+          }
+          // Lossless CRDT merge for Activity Engine v2
+          if (window.TalqLog && typeof window.TalqLog.mergeRemote === 'function') {
+            try {
+              const aSnap = await getDoc(activityRef(user.uid));
+              const remoteLog = aSnap.exists() ? (aSnap.data() && aSnap.data().log) : null;
+              const mergedLog = window.TalqLog.mergeRemote(remoteLog || null);
+              if (mergedLog && (Object.keys(mergedLog.words || {}).length > 0 || Object.keys(mergedLog.daily || {}).length > 0)) {
+                await pushActivityNow(mergedLog);
+              }
+            } catch (ae) { console.warn('activity cloud sync failed', ae); }
           }
         } catch (e) {
           console.warn('sync failed', e);

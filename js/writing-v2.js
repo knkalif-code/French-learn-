@@ -157,6 +157,9 @@
     else if (_setup.source === 'unmastered') filtered = allW.filter(function (w) { return !isMastered(w.id); });
     else if (_setup.source === 'family' && _setup.sourceVal) filtered = allW.filter(function (w) { return w.family === _setup.sourceVal; });
     else if (_setup.source === 'topic' && _setup.sourceVal) filtered = allW.filter(function (w) { return getWordTopicSafe(w) === _setup.sourceVal; });
+    else if (_setup.source === 'unseen' && root.TalqLog && root.TalqLog.getChallengeBatch) filtered = root.TalqLog.getChallengeBatch(allW, { mode: 'unseen', count: Math.max(20, allW.length) });
+    else if (_setup.source === 'least_exposed' && root.TalqLog && root.TalqLog.getLeastExposed) filtered = root.TalqLog.getLeastExposed(allW);
+    else if (_setup.source === 'weakest' && root.TalqLog && root.TalqLog.getChallengeBatch) filtered = root.TalqLog.getChallengeBatch(allW, { mode: 'weakest', count: Math.max(20, allW.length) });
     else if (_setup.source === 'smart' && root.TalqLog) filtered = root.TalqLog.sortBySmartPriority(allW);
 
     if (_setup.level === 'words') {
@@ -305,12 +308,21 @@
     s.results.push({ id: cur.id, acc: acc, ms: elapsed, errors: s.errors });
     bumpLocalStats(s.level, acc, elapsed);
     if (root.TalqLog) {
+      var _et = '';
+      if (acc < 80) {
+        var _strip = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(); };
+        var _u = _strip(s.typed), _g = _strip(cur.fr || cur.text || '');
+        if (_u && _g && _u === _g) _et = 'accent';
+        else if (_u && _g && _u.split(' ').sort().join(' ') === _g.split(' ').sort().join(' ')) _et = 'order';
+        else _et = 'spelling';
+      }
       root.TalqLog.recordAttempt({
         kind: cur.kind || 'word',
         id: cur.wordId || cur.id,
         surface: s.type === 'path' ? 'writing_path' : ('writing_' + (s.level === 'words' ? 'l1' : s.level === 'sentences' ? 'l2' : 'l3')),
         ok: acc >= 80,
         ms: elapsed,
+        errorType: _et,
         wrongChars: s.wrongChars
       });
     }
