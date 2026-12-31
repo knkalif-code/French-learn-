@@ -880,7 +880,21 @@
     const SENTENCE_BY_ID = new Map(SENTENCES_LIST.map((s) => [s.sid, s]));
     const $ = (id) => document.getElementById(id);
     const base = DFT_CORE.base;
-    const DAILY_GOAL = 20;
+    const DAILY_PLAN_CONFIG = { minDaily: 5, maxDaily: 60, defaultDaily: 20, totalVocabTarget: 2000 };
+    function getDailyGoal() {
+      const raw = Number((typeof state !== "undefined" && state && state.dailyGoal) || DAILY_PLAN_CONFIG.defaultDaily);
+      if (!Number.isFinite(raw)) return DAILY_PLAN_CONFIG.defaultDaily;
+      return Math.max(DAILY_PLAN_CONFIG.minDaily, Math.min(DAILY_PLAN_CONFIG.maxDaily, Math.round(raw)));
+    }
+    window.DAILY_PLAN_CONFIG = DAILY_PLAN_CONFIG;
+    window.setDailyGoal = function(n) {
+      const v = Math.max(DAILY_PLAN_CONFIG.minDaily, Math.min(DAILY_PLAN_CONFIG.maxDaily, Math.round(Number(n) || DAILY_PLAN_CONFIG.defaultDaily)));
+      state.dailyGoal = v;
+      if (typeof saveState === "function") saveState();
+      if (typeof refreshAllUI === "function") refreshAllUI();
+      if (typeof window.syncDailyWordsToAndroid === "function") window.syncDailyWordsToAndroid();
+      return v;
+    };
     const MASTER_XP = 15;
 
     function esc(s) {
@@ -1103,11 +1117,11 @@
         state.xp += MASTER_XP;
         state.selectedCalendarDate = today;
         const n = getWordsMasteredOnDate(today).length;
-        if (n >= DAILY_GOAL && !state.bonusDates[today]) {
+        if (n >= getDailyGoal() && !state.bonusDates[today]) {
           state.bonusDates[today] = true; state.xp += 50;
           showToast('🎉 رائع! أتممت هدف اليوم (٢٠ كلمة) وحصلت على +50 XP إضافية!', 'success');
         } else {
-          showToast(`✓ أتقنت "${word.fr}"! (+15 XP • إنجاز اليوم ${n}/${DAILY_GOAL})`, 'success');
+          showToast(`✓ أتقنت "${word.fr}"! (+15 XP • إنجاز اليوم ${n}/${getDailyGoal()})`, 'success');
         }
       }
       saveState();
@@ -1626,11 +1640,11 @@
       const totalMastered = Object.keys(state.masteredMap).filter((id) => getWordById(id)).length;
       const totalWords = getAllWords().length;
       const streak = calculateStreak();
-      const pct = Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100));
+      const pct = Math.min(100, Math.round((todayCount / getDailyGoal()) * 100));
       const lvlInfo = computeLevelInfo(state.xp); const level = lvlInfo.level;
       $('header-streak').textContent = streak;
       $('header-xp').textContent = `${state.xp} XP`;
-      if ($('header-daily-text')) $('header-daily-text').textContent = `${todayCount} / ${DAILY_GOAL}`;
+      if ($('header-daily-text')) $('header-daily-text').textContent = `${todayCount} / ${getDailyGoal()}`;
       if ($('header-daily-bar')) $('header-daily-bar').style.width = `${pct}%`;
       $('title-total-words').textContent = totalWords;
       if ($('title-total-groups')) $('title-total-groups').textContent = CURRICULUM.groups.length;
@@ -1649,24 +1663,39 @@
     // ===================================================================
     // 4. TAB 1 — WORD LIST
     // ===================================================================
-    function renderPaginationBar(containerId, page, totalPages, totalItems, onChange) {
+    function renderPaginationBar(containerId, page, totalPages, totalItems, onChange, opts) {
       const el = $(containerId);
-      if (!totalItems) { el.innerHTML = ''; return; }
-      el.innerHTML = `
-        <div class="text-xs font-bold text-slate-600 dark:text-slate-300">صفحة <span class="font-black text-indigo-600 dark:text-indigo-400 ltr">${page}</span> من <span class="font-black ltr">${totalPages}</span> (إجمالي ${totalItems})</div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-nav="first" ${page <= 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأولى</button>
-          <button type="button" data-nav="prev" ${page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">→ السابقة</button>
-          <button type="button" data-nav="next" ${page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">التالية ←</button>
-          <button type="button" data-nav="last" ${page >= totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأخيرة</button>
-        </div>`;
-      el.querySelectorAll('button[data-nav]').forEach((btn) => {
-        btn.onclick = () => {
-          const d = btn.dataset.nav;
-          if (d === 'first') onChange(1);
-          else if (d === 'prev' && page > 1) onChange(page - 1);
-          else if (d === 'next' && page < totalPages) onChange(page + 1);
-          else if (d === 'last') onChange(totalPages);
+      if (!el) return;
+      if (!totalItems || totalPages <= 1) {
+        el.innerHTML = '';
+        el.classList.add('hidden');
+        return;
+      }
+      el.classList.remove('hidden');
+      const simpleOnly = Boolean(opts && opts.simpleOnly);
+      if (simpleOnly) {
+        el.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-2">
+            <button type="button" data-nav="prev" ${page <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-black disabled:opacity-40 cursor-pointer">→ السابق</button>
+            <button type="button" data-nav="next" ${page >= totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black disabled:opacity-40 cursor-pointer">التالي ←</button>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="text-xs font-bold text-slate-600 dark:text-slate-300">صفحة <span class="font-black text-indigo-600 dark:text-indigo-400 ltr">${page}</span> من <span class="font-black ltr">${totalPages}</span> (إجمالي ${totalItems})</div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-nav="first" ${page <= 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأولى</button>
+            <button type="button" data-nav="prev" ${page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">→ السابقة</button>
+            <button type="button" data-nav="next" ${page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">التالية ←</button>
+            <button type="button" data-nav="last" ${page >= totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40 cursor-pointer">الأخيرة</button>
+          </div>`;
+      }
+      el.querySelectorAll('button[data-nav]').forEach((b) => {
+        b.onclick = () => {
+          const n = b.dataset.nav;
+          if (n === 'first' && page > 1) onChange(1);
+          else if (n === 'prev' && page > 1) onChange(page - 1);
+          else if (n === 'next' && page < totalPages) onChange(page + 1);
+          else if (n === 'last' && page < totalPages) onChange(totalPages);
         };
       });
     }
@@ -1986,25 +2015,112 @@
       return new Promise((r) => setTimeout(() => r(), ms));
     }
 
+    function normalizeSearchText(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[’‘`]/g, "'")
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\p{L}\p{N}\s']/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function tokenizeWords(s) {
+      const n = normalizeSearchText(s);
+      return n ? n.split(/[\s']+/).filter(Boolean) : [];
+    }
+    function scoreSearchMatch(w, rawQ, normQ, qTokens, strictWord) {
+      const fields = [w.fr || '', w.en || '', w.ar || ''];
+      const numStr = String(w.number || '');
+      if (numStr && numStr === normQ) return 100;
+
+      // 1. Exact full entry match (e.g. "Tout" -> word "Tout", "كم" -> exact Arabic entry)
+      for (let i = 0; i < fields.length; i++) {
+        const nf = normalizeSearchText(fields[i]);
+        if (!nf) continue;
+        if (nf === normQ) return 100;
+        // Handle slash-separated meanings like "كم / كمية"
+        const parts = String(fields[i]).split(/[/،,;|()]+/).map(normalizeSearchText).filter(Boolean);
+        if (parts.indexOf(normQ) !== -1) return 96;
+      }
+
+      // 2. Standalone full-word match in title/meaning/translation
+      const fieldWords = [];
+      for (let i = 0; i < fields.length; i++) {
+        const toks = tokenizeWords(fields[i]);
+        for (let t = 0; t < toks.length; t++) fieldWords.push(toks[t]);
+      }
+      const normCombined = ' ' + fieldWords.join(' ') + ' ';
+      if (qTokens.length > 1) {
+        if (normCombined.indexOf(' ' + qTokens.join(' ') + ' ') !== -1) return 86;
+      } else if (fieldWords.indexOf(normQ) !== -1) {
+        return 82;
+      }
+
+      // 3. Word-prefix match in title/meaning ONLY when user did NOT type a trailing space
+      if (!strictWord && qTokens.length === 1 && normQ.length >= 2) {
+        for (let i = 0; i < fieldWords.length; i++) {
+          if (fieldWords[i].startsWith(normQ)) return 56;
+        }
+      }
+
+      // 4. Match inside the 6,000 example sentences (fr / ar / en)
+      const exs = Array.isArray(w.examples) ? w.examples : [];
+      for (let i = 0; i < exs.length; i++) {
+        const ex = exs[i];
+        if (!ex) continue;
+        const exText = [ex.fr || '', ex.ar || '', ex.en || ''].join(' ');
+        const exToks = tokenizeWords(exText);
+        if (qTokens.length > 1) {
+          const exJoin = ' ' + exToks.join(' ') + ' ';
+          if (exJoin.indexOf(' ' + qTokens.join(' ') + ' ') !== -1) return 38;
+        } else if (exToks.indexOf(normQ) !== -1) {
+          return 34;
+        } else if (!strictWord && normQ.length >= 2) {
+          for (let j = 0; j < exToks.length; j++) {
+            if (exToks[j].startsWith(normQ)) return 22;
+          }
+        }
+      }
+      return 0;
+    }
     function getFilteredWords() {
       const visibleGroups = state.selectedFamily === 'all' ? CURRICULUM.groups : CURRICULUM.groups.filter((g) => g.family === state.selectedFamily);
-      const q = base((state.searchQuery || '').trim());
+      const rawQ = String(state.searchQuery || '');
+      const strictWord = /\s+$/.test(rawQ);
+      const normQ = normalizeSearchText(rawQ);
+      const qTokens = tokenizeWords(rawQ);
       const allowed = state.selectedFamily === 'all' ? null : new Set(visibleGroups.map((g) => g.id));
-      const filtered = getAllWords().filter((w) => {
+
+      const baseFiltered = getAllWords().filter((w) => {
         if (allowed && !allowed.has(w.group)) return false;
         if (state.selectedGroup !== 'all' && w.group !== state.selectedGroup) return false;
         if (state.selectedTopic && state.selectedTopic !== 'all' && getWordTopic(w) !== state.selectedTopic) return false;
         const m = Boolean(state.masteredMap[w.id]);
         if (state.statusFilter === 'mastered' && !m) return false;
         if (state.statusFilter === 'unmastered' && m) return false;
-        if (!q) return true;
-        return base(`${w.fr} ${w.en} ${w.ar} ${w.ipa || ''} ${w.pr || ''} ${w.number}`).includes(q);
+        return true;
       });
-      const isDefaultView = !q && state.selectedFamily === 'all' && state.selectedGroup === 'all' && (!state.selectedTopic || state.selectedTopic === 'all') && (!state.statusFilter || state.statusFilter === 'all');
-      if (isDefaultView && window.TalqLog && typeof window.TalqLog.sortBySmartPriority === 'function') {
-        return window.TalqLog.sortBySmartPriority(filtered);
+
+      if (normQ) {
+        const scored = [];
+        for (let i = 0; i < baseFiltered.length; i++) {
+          const w = baseFiltered[i];
+          const sc = scoreSearchMatch(w, rawQ, normQ, qTokens, strictWord);
+          if (sc > 0) scored.push({ w, sc });
+        }
+        scored.sort((a, b) => (b.sc - a.sc) || ((a.w.number || 0) - (b.w.number || 0)));
+        return scored.map((x) => x.w);
       }
-      return filtered;
+
+      const isDefaultView = state.selectedFamily === 'all' && state.selectedGroup === 'all' && (!state.selectedTopic || state.selectedTopic === 'all') && (!state.statusFilter || state.statusFilter === 'all');
+      if (isDefaultView && window.TalqLog && typeof window.TalqLog.sortBySmartPriority === 'function') {
+        return window.TalqLog.sortBySmartPriority(baseFiltered);
+      }
+      return baseFiltered;
     }
 
     function getArWordList(scope) {
@@ -2269,7 +2385,9 @@
       state.listPage = Math.min(Math.max(1, state.listPage), totalPages);
       const pageItems = filtered.slice((state.listPage - 1) * state.pageSize, state.listPage * state.pageSize);
       const change = (p) => { state.listPage = p; saveState(); renderWordListView(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change);
+      const _hasExplicitFilter = state.selectedFamily !== 'all' || state.selectedGroup !== 'all' || (state.selectedTopic && state.selectedTopic !== 'all') || (state.statusFilter && state.statusFilter !== 'all');
+      const _isSearching = Boolean(normalizeSearchText(state.searchQuery || ''));
+      renderPaginationBar('pagination-bottom', state.listPage, totalPages, filtered.length, change, { simpleOnly: _isSearching || !_hasExplicitFilter });
 
       grid.innerHTML = pageItems.map((w, idx) => renderWordCardHtml(w, _arRun.active ? (w.id === _arRun.prevId) : (idx === 0 && state.listPage === 1 && !state.searchQuery.trim()))).join('');
       if (window.__dftIconify) window.__dftIconify(grid);
@@ -2731,7 +2849,7 @@
     function buildBalancedDailyWords() {
       const today = getTodayDateStr();
       const todayDone = getWordsMasteredOnDate(today).length;
-      const need = Math.max(0, DAILY_GOAL - todayDone);
+      const need = Math.max(0, getDailyGoal() - todayDone);
       if (!need) return { need: 0, words: [] };
       const famStats = FAMILIES.map((f) => {
         const fw = getAllWords().filter((w) => w.family === f.id);
@@ -2751,7 +2869,7 @@
     }
     window.buildBalancedDailyWords = buildBalancedDailyWords;
     window.WORD_INDEX = WORD_INDEX;
-    window.getDailyGoalCount = () => DAILY_GOAL;
+    window.getDailyGoalCount = getDailyGoal;
     window.getTodayMasteredCount = () => getWordsMasteredOnDate(getTodayDateStr()).length;
     setTimeout(() => { try { if (typeof window.syncDailyWordsToAndroid === 'function') window.syncDailyWordsToAndroid(); } catch (_) {} }, 250);
     function openDailyPlanModal() {
@@ -2766,8 +2884,8 @@
       const todayDone = getWordsMasteredOnDate(today).length;
       const plan = buildBalancedDailyWords();
       $('daily-plan-subtitle').textContent = plan.need
-        ? `أنجزت ${todayDone} / ${DAILY_GOAL} اليوم — إليك ${plan.words.length} كلمة متبقية موزعة بتوازن على الأقسام الـ ٩`
-        : `أتممت هدف اليوم بالكامل (${todayDone} / ${DAILY_GOAL}) 🎉`;
+        ? `أنجزت ${todayDone} / ${getDailyGoal()} اليوم — إليك ${plan.words.length} كلمة متبقية موزعة بتوازن على الأقسام الـ ٩`
+        : `أتممت هدف اليوم بالكامل (${todayDone} / ${getDailyGoal()}) 🎉`;
       const box = $('daily-plan-list');
       if (!plan.words.length) {
         box.innerHTML = `<div class="text-center py-8 space-y-2"><p class="text-4xl">🏆</p><p class="text-base font-black text-emerald-500">أحسنت! أكملت ٢٠ كلمة اليوم.</p></div>`;
@@ -5235,7 +5353,7 @@ function openPassageItem(kind, itemId) {
     }
     function settingsPayload() {
       const today = getTodayDateStr();
-      return { enabled: Boolean(state.notifEnabled), time: state.reminderTime, goal: DAILY_GOAL, todayCount: getWordsMasteredOnDate(today).length, todayStr: today, streak: calculateStreak(), lastNotified: state.lastNotifDate };
+      return { enabled: Boolean(state.notifEnabled), time: state.reminderTime, goal: getDailyGoal(), todayCount: getWordsMasteredOnDate(today).length, todayStr: today, streak: calculateStreak(), lastNotified: state.lastNotifDate };
     }
     function syncSettingsToSW() {
       try {
@@ -5259,9 +5377,9 @@ function openPassageItem(kind, itemId) {
       const due = new Date(); due.setHours(h, m, 0, 0);
       if (now < due) return;
       const n = getWordsMasteredOnDate(today).length;
-      if (n >= DAILY_GOAL) { state.lastNotifDate = today; saveState(); return; }
+      if (n >= getDailyGoal()) { state.lastNotifDate = today; saveState(); return; }
       const streak = calculateStreak();
-      showNotif('وقت مراجعة الفرنسية 🇫🇷', streak ? `سلسلتك ${streak} يوماً 🔥 — أنجزت ${n}/${DAILY_GOAL} اليوم.` : `أنجزت ${n}/${DAILY_GOAL} اليوم. ابدأ الآن!`).then((ok) => { if (ok) { state.lastNotifDate = today; saveState(); syncSettingsToSW(); } });
+      showNotif('وقت مراجعة الفرنسية 🇫🇷', streak ? `سلسلتك ${streak} يوماً 🔥 — أنجزت ${n}/${getDailyGoal()} اليوم.` : `أنجزت ${n}/${getDailyGoal()} اليوم. ابدأ الآن!`).then((ok) => { if (ok) { state.lastNotifDate = today; saveState(); syncSettingsToSW(); } });
     }
     async function enableNotifications() {
       if (!('Notification' in window)) { showToast('متصفحك لا يدعم الإشعارات.', 'error'); return; }

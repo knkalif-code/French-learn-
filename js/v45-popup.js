@@ -7,7 +7,7 @@
           const bFn = window.buildBalancedDailyWords || (typeof buildBalancedDailyWords === 'function' ? buildBalancedDailyWords : null);
           const wIdx = window.WORD_INDEX || (typeof WORD_INDEX !== 'undefined' ? WORD_INDEX : null);
           let src = bFn ? ((bFn() || {}).words || []) : [];
-          if (!src.length && !bFn && wIdx) {
+          if (!src.length && wIdx) {
             for (const w of wIdx.values()) {
               if (w) {
                 src.push(w);
@@ -15,7 +15,11 @@
               }
             }
           }
-          return src.slice(0, 20).map((w) => ({
+          const goal = (typeof window.getDailyGoalCount === 'function') ? window.getDailyGoalCount() : 20;
+          const done = (typeof window.getTodayMasteredCount === 'function') ? window.getTodayMasteredCount() : 0;
+          const remaining = Math.max(0, goal - done);
+          if (remaining <= 0) return [];
+          return src.slice(0, remaining).map((w) => ({
             id: w.id,
             fr: w.fr || '',
                 audio: w.audio || '',
@@ -26,10 +30,26 @@
           }));
         } catch (e) { return []; }
       }
+      function todayIsoLocal() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
       window.syncDailyWordsToAndroid = function() {
         try {
+          const today = todayIsoLocal();
+          const lastDay = localStorage.getItem('talq_queue_day_v1') || '';
+          const rolledOver = lastDay !== today;
+          if (rolledOver) {
+            localStorage.setItem('talq_queue_day_v1', today);
+          }
           const batch = getUnmasteredTodayBatch();
           if (window.AndroidBridge && typeof window.AndroidBridge.saveDailyWords === 'function' && Array.isArray(batch)) {
+            if (rolledOver) {
+              window.AndroidBridge.saveDailyWords('[]');
+            }
             window.AndroidBridge.saveDailyWords(JSON.stringify(batch));
           }
           if (window.AndroidBridge && typeof window.AndroidBridge.syncDailyProgress === 'function') {
@@ -190,3 +210,4 @@
         setTimeout(initPopupIfRequested, 120);
       }
     })();
+  

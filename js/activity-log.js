@@ -6,6 +6,7 @@
   'use strict';
 
   var STORAGE_KEY = 'talq_activity_log_v1';
+  var _sessionSeed = Math.floor(Math.random() * 1000003) + 1;
   var MAX_HISTORY = 200;
 
   function emptyBucket() {
